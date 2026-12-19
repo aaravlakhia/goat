@@ -166,8 +166,8 @@
     const cv = fig.querySelector('canvas'), out = fig.querySelector('.readout');
     const bOne = fig.querySelector('[data-act="one"]'), bStream = fig.querySelector('[data-act="stream"]'), bWatch = fig.querySelector('[data-act="watch"]');
     const BINS = 64;
-    let watch = false, stream = false, count = 0, bins = new Float32Array(BINS), film = null, pend = [], acc = 0, flashT = 0, last = 0;
-    const v = CR.view(cv, () => { film = CR.film(v); count = 0; bins.fill(0); draw(); });
+    let watch = false, stream = false, count = 0, top = 1, bins = new Float32Array(BINS), film = null, pend = [], acc = 0, flashT = 0, last = 0;
+    const v = CR.view(cv, () => { film = CR.film(v); count = 0; top = 1; bins.fill(0); draw(); });
     const geo = () => { const w = v.w, h = v.h; return { w, h, gx: w * 0.06, wx: w * 0.34, sy: h * 0.075, sh: h * 0.035, x0: w * 0.78, x1: w * 0.82, hx: w * 0.845, hw: w * 0.13, top: h * 0.06, bot: h * 0.94 }; };
     const I = (u) => {
       if (watch) return 0.5 * (Math.exp(-(((u - 0.07) / 0.3) ** 2)) + Math.exp(-(((u + 0.07) / 0.3) ** 2)));
@@ -193,8 +193,9 @@
       c.globalAlpha = 1; if (film) c.drawImage(film.canvas, 0, 0, G.w, G.h);
       // histogram
       let mx = 1; for (let i = 0; i < BINS; i++) mx = Math.max(mx, bins[i]);
+      if (top < mx) top = mx;
       c.globalAlpha = 0.75;
-      for (let i = 0; i < BINS; i++) { const y = G.top + (i / BINS) * (G.bot - G.top); c.fillRect(G.hx, y, (bins[i] / mx) * G.hw, Math.max(1, (G.bot - G.top) / BINS - 1)); }
+      for (let i = 0; i < BINS; i++) { const y = G.top + (i / BINS) * (G.bot - G.top); c.fillRect(G.hx, y, Math.min(1, bins[i] / top) * G.hw, Math.max(1, (G.bot - G.top) / BINS - 1)); }
       c.globalAlpha = 0.6; c.font = CR.mono(11); c.textAlign = 'left'; c.fillText(`${count}`, G.hx, G.top - 6 > 10 ? G.top - 6 : 10);
       c.globalAlpha = 1;
       void half;
@@ -212,6 +213,7 @@
     }
     const anim = CR.anim(cv, (dt) => {
       flashT = Math.max(0, flashT - dt * 5);
+      { let mx = 1; for (let i = 0; i < BINS; i++) mx = Math.max(mx, bins[i]); top = Math.max(mx, CR.follow(top, mx * 1.15, dt, 3)); }
       if (stream) { acc += dt * 60; while (acc >= 1) { acc -= 1; land(); } flashT = 0.6; }
       for (let i = pend.length - 1; i >= 0; i--) if ((pend[i] -= dt) <= 0) { pend.splice(i, 1); land(); }
       draw();
@@ -226,7 +228,7 @@
     });
     bWatch.addEventListener('click', () => {
       watch = !watch; CR.press(bWatch, watch);
-      film = CR.film(v); bins.fill(0); count = 0; last = 0; draw();
+      film = CR.film(v); bins.fill(0); count = 0; last = 0; top = 1; draw();
       out.textContent = watch ? 'Now a detector at each slit tells you which one every electron uses. Fire again.' : 'Detectors off. Fire again.';
     });
   };
@@ -236,7 +238,7 @@
     const cv = fig.querySelector('canvas'), out = fig.querySelector('.readout');
     const bFire = fig.querySelector('[data-act="fire"]'), bReset = fig.querySelector('[data-act="reset"]');
     const sl = fig.querySelector('[data-in="rods"]'), o = fig.querySelector('output');
-    let nuc = [], ns = [], depth = 0, splits = 0, soaked = 0, lost = 0, film = null, live = false;
+    let nuc = [], ns = [], depth = 0, depthGoal = 0, splits = 0, soaked = 0, lost = 0, film = null, live = false;
     const v = CR.view(cv, () => { seedNuclei(); film = CR.film(v); draw(); });
     const RODS = 5;
     function seedNuclei() {
@@ -260,12 +262,13 @@
       nuc.forEach((n) => CR.drop(c, n.x, n.y, n.alive ? 2.7 : 1.2, n.alive ? 0.85 : 0.18));
       rodRects().forEach((r) => { if (r.h < 1) return; c.globalAlpha = 1; c.fillStyle = CR.col.ground; c.fillRect(r.x, r.y, r.w, r.h); c.fillStyle = CR.col.ink; c.globalAlpha = 0.7; c.strokeRect(r.x + 0.5, r.y - 1, r.w - 1, r.h + 0.5); });
       c.globalAlpha = 0.95; c.lineWidth = 1.2;
-      ns.forEach((n) => { c.beginPath(); c.arc(n.x, n.y, 2.4, 0, TAU); c.stroke(); });
+      ns.forEach((n) => { c.globalAlpha = 0.14; c.beginPath(); c.arc(n.x, n.y, 6, 0, TAU); c.fill(); c.globalAlpha = 0.95; c.beginPath(); c.arc(n.x, n.y, 2.4, 0, TAU); c.stroke(); });
       c.globalAlpha = 0.8; c.font = CR.mono(11); c.textAlign = 'right'; c.textBaseline = 'alphabetic';
       c.fillText(`splits ${splits}   soaked up ${soaked}   escaped ${lost}`, w - 10, h - 8);
       c.globalAlpha = 1;
     }
     const anim = CR.anim(cv, (dt) => {
+      depth = CR.follow(depth, depthGoal, dt, 6);
       const w = v.w, h = v.h, hit = Math.max(4.5, w * 0.0075), rr = rodRects();
       fade(film, w, h, dt * 0.8);
       film.ctx.fillStyle = CR.col.ink;
@@ -288,14 +291,14 @@
       ns.push(...born);
       film.ctx.globalAlpha = 1;
       draw();
-      if (!ns.length) {
+      if (!ns.length && live) {
         live = false;
         const left = nuc.filter((q) => q.alive).length;
         out.textContent = left === 0 ? `Every nucleus split: ${splits} in all.`
           : splits <= 1 ? `It fizzled after ${splits} split${splits === 1 ? '' : 's'}. ${soaked} neutrons soaked up by the rods, ${lost} escaped.`
           : `The reaction died out after ${splits} splits. ${soaked} neutrons soaked up by the rods, ${lost} escaped.`;
-        return false;
       }
+      if (!ns.length && !live && depth === depthGoal) return false;
     });
     bFire.addEventListener('click', () => {
       const sp = Math.max(110, v.w * 0.2), a = (Math.random() - 0.5) * 0.4;
@@ -306,9 +309,9 @@
     });
     bReset.addEventListener('click', () => { nuc.forEach((q) => { q.alive = true; }); ns = []; splits = soaked = lost = 0; film = CR.film(v); live = false; draw(); out.textContent = 'Fresh uranium. Fire one neutron.'; });
     sl.addEventListener('input', () => {
-      depth = +sl.value / 100;
-      o.textContent = depth === 0 ? 'out' : depth === 1 ? 'all the way in' : `${Math.round(depth * 100)}% in`;
-      draw();
+      depthGoal = +sl.value / 100;
+      o.textContent = depthGoal === 0 ? 'out' : depthGoal === 1 ? 'all the way in' : `${Math.round(depthGoal * 100)}% in`;
+      if (CR.reduced) { depth = depthGoal; draw(); } else anim.start();
     });
   };
 })();

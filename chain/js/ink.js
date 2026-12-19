@@ -74,14 +74,17 @@
   };
 
   // Runs step(dt) every frame while started and on screen. step returns false to stop.
+  // While it runs, the figure around it is marked live.
   CR.anim = (el, step) => {
     let on = false, vis = false, raf = 0, last = 0;
+    const fig = el.closest('.exp');
+    const mark = () => { if (fig) fig.classList.toggle('is-live', on); };
     const frame = (t) => {
       raf = 0;
       if (!on || !vis) return;
       const dt = Math.min(0.05, Math.max(0, (t - last) / 1000));
       last = t;
-      if (step(dt) === false) { on = false; return; }
+      if (step(dt) === false) { on = false; mark(); return; }
       raf = requestAnimationFrame(frame);
     };
     const go = () => { if (!raf && on && vis) { last = performance.now(); raf = requestAnimationFrame(frame); } };
@@ -89,10 +92,22 @@
       new IntersectionObserver((es) => { vis = es[es.length - 1].isIntersecting; go(); }, { rootMargin: '120px' }).observe(el);
     } else vis = true;
     return {
-      start() { on = true; go(); },
-      stop() { on = false; },
+      start() { on = true; mark(); go(); },
+      stop() { on = false; mark(); },
       get on() { return on; },
     };
+  };
+
+  // Eases x toward a target at a steady rate per second, the same at any frame rate.
+  CR.follow = (x, target, dt, rate) => {
+    const y = target + (x - target) * Math.exp(-rate * dt);
+    return Math.abs(y - target) < 1e-4 * (1 + Math.abs(target)) ? target : y;
+  };
+
+  // Paints a range input's filled part.
+  CR.fill = (input) => {
+    const a = +input.min || 0, b = +input.max || 100;
+    input.style.setProperty('--p', `${((+input.value - a) / (b - a || 1)) * 100}%`);
   };
 
   // One droplet of condensed vapour.
@@ -122,6 +137,81 @@
   CR.press = (btn, on) => btn && btn.setAttribute('aria-pressed', on ? 'true' : 'false');
   CR.$ = (root, sel) => root.querySelector(sel);
 
+  // Finishing touches that every figure shares.
+  function polish() {
+    // Sliders show how far along they are.
+    document.querySelectorAll('input[type="range"]').forEach((r) => { CR.fill(r); r.addEventListener('input', () => CR.fill(r)); });
+
+    // Readouts never jump the page up and down: each keeps the tallest height it has needed,
+    // and a new message eases in. Counters that only change their numbers stay still.
+    let width = innerWidth;
+    const outs = [...document.querySelectorAll('.exp .readout')];
+    const shape = (t) => t.replace(/[\d.,]+/g, '#');
+    outs.forEach((el) => {
+      let was = shape(el.textContent), tall = 0;
+      const keep = () => { const h = el.offsetHeight; if (h > tall) { tall = h; el.style.minHeight = h + 'px'; } };
+      el._keep = () => { tall = 0; el.style.minHeight = ''; keep(); };
+      keep();
+      new MutationObserver(() => {
+        const now = shape(el.textContent);
+        if (now !== was && !CR.reduced) { el.classList.remove('is-new'); void el.offsetWidth; el.classList.add('is-new'); }
+        was = now; keep();
+      }).observe(el, { childList: true, characterData: true, subtree: true });
+    });
+    addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; outs.forEach((el) => el._keep()); } });
+
+    // The year of each discovery, large, at the head of its chapter.
+    document.querySelectorAll('section.ch[data-year]').forEach((sec) => {
+      const side = sec.querySelector('.ch-in');
+      if (!side || side.querySelector('.ch-year')) return;
+      const y = document.createElement('p');
+      y.className = 'ch-year'; y.setAttribute('aria-hidden', 'true'); y.textContent = sec.dataset.year;
+      side.prepend(y);
+    });
+
+    rail();
+  }
+
+  // A thin bar that follows you down the page: the twelve discoveries as a chain, lit up to where you are.
+  function rail() {
+    const ch = document.getElementById('chamber'), secs = [...document.querySelectorAll('section.ch[data-year]')];
+    if (!ch || !secs.length) return;
+    const old = document.querySelector('.back'); if (old) old.remove();
+    const nav = document.createElement('nav');
+    nav.className = 'rail'; nav.setAttribute('aria-label', 'Chapters');
+    nav.innerHTML = '<a class="rail-up" href="#chamber" aria-label="Back to the chamber"><span aria-hidden="true">↑</span> <span class="rail-up-t" aria-hidden="true">Chamber</span></a><ol class="rail-dots"></ol><p class="rail-now" aria-hidden="true"><span class="rail-yr"></span> <span class="rail-nm"></span></p><span class="rail-bar" aria-hidden="true"></span>';
+    const ol = nav.querySelector('ol');
+    const links = secs.map((s) => {
+      const li = document.createElement('li'), a = document.createElement('a');
+      a.href = '#' + s.id; a.className = 'rail-dot';
+      a.setAttribute('aria-label', `${s.dataset.short}, ${s.dataset.year}`);
+      a.dataset.tip = `${s.dataset.short} ${s.dataset.year}`;
+      li.append(a); ol.append(li); return a;
+    });
+    document.body.append(nav);
+    const yr = nav.querySelector('.rail-yr'), nm = nav.querySelector('.rail-nm');
+    let cur = -1;
+    const set = (i) => {
+      if (i === cur) return; cur = i;
+      links.forEach((a, k) => { a.classList.toggle('is-past', k <= i); if (k === i) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+      const s = secs[Math.max(0, i)];
+      yr.textContent = i < 0 ? '' : s.dataset.year; nm.textContent = i < 0 ? '' : s.dataset.short;
+      nav.style.setProperty('--done', `${((i + 1) / secs.length) * 100}%`);
+    };
+    const pick = () => {
+      const mid = innerHeight * 0.4;
+      let i = -1;
+      secs.forEach((s, k) => { if (s.getBoundingClientRect().top < mid) i = k; });
+      set(i);
+    };
+    let queued = false;
+    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; pick(); }); } }, { passive: true });
+    pick();
+    if (window.IntersectionObserver) {
+      new IntersectionObserver((es) => nav.classList.toggle('is-on', !es[0].isIntersecting), { threshold: 0 }).observe(ch);
+    } else nav.classList.add('is-on');
+  }
+
   CR.start = () => {
     CR.readColors();
     if (CR.chamber) CR.chamber();
@@ -130,9 +220,6 @@
       if (!make) return;
       try { make(fig); } catch (err) { console.error(fig.dataset.exp, err); }
     });
-    const back = document.querySelector('.back'), ch = document.getElementById('chamber');
-    if (back && ch && window.IntersectionObserver) {
-      new IntersectionObserver((es) => back.classList.toggle('is-on', !es[0].isIntersecting), { threshold: 0 }).observe(ch);
-    }
+    polish();
   };
 })();

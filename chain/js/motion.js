@@ -124,12 +124,16 @@
         const fade = sh === cur ? 1 : 0.35 + 0.15 * (i / Math.max(1, shots.length - 1));
         const r = CR.rng(sh.seed);
         c.fillStyle = CR.col.ink;
-        for (let j = 1; j < sh.pts.length; j++) {
-          const a = sh.pts[j - 1], b = sh.pts[j];
+        const pts = sh === cur && !sh.end ? sh.pts.concat([[sh.x, sh.y]]) : sh.pts;
+        for (let j = 1; j < pts.length; j++) {
+          const a = pts[j - 1], b = pts[j];
           CR.track(c, cx + a[0] * k, cy - a[1] * k, cx + b[0] * k, cy - b[1] * k, r, { gap: 1.5, size: 1.15, alpha: 0.9 * fade, skip: 0.06 });
         }
-        const last = sh.pts[sh.pts.length - 1];
-        if (sh === cur) CR.drop(c, cx + last[0] * k, cy - last[1] * k, 3, 1);
+        if (sh === cur) {
+          const bx = cx + sh.x * k, by = cy - sh.y * k;
+          c.globalAlpha = 0.18; c.beginPath(); c.arc(bx, by, 7, 0, TAU); c.fill();
+          CR.drop(c, bx, by, 3.2, 1);
+        }
       });
       c.globalAlpha = 1;
     }
@@ -162,7 +166,7 @@
         let dA = ang - sh.prevAng; if (dA < -Math.PI) dA += TAU; if (dA > Math.PI) dA -= TAU;
         sh.theta += dA; sh.prevAng = ang;
         sh.maxR = Math.max(sh.maxR, r2);
-        if (sh.t - sh.lastPt >= 20) { sh.pts.push([sh.x, sh.y]); sh.lastPt = sh.t; }
+        if (sh.t - sh.lastPt >= 8) { sh.pts.push([sh.x, sh.y]); sh.lastPt = sh.t; }
         if (r2 < R) { sh.end = 'land'; }
         else if (sh.theta >= TAU) { sh.end = 'orbit'; sh.period = sh.t; }
         else if (r2 > viewR && sh.vx * sh.x + sh.vy * sh.y > 0) {
@@ -178,7 +182,8 @@
     const anim = CR.anim(cv, (dt) => {
       if (!cur) return false;
       const far = Math.hypot(cur.x, cur.y) > (Math.min(v.w, v.h) * 0.55) / geo().k;
-      step(cur, dt * (far ? 6000 : 900));
+      cur.warp = CR.follow(cur.warp, far ? 6000 : 900, dt, 2.5);
+      step(cur, dt * cur.warp);
       draw();
       if (cur.end) { out.textContent = describe(cur); cur = null; draw(); return false; }
     });
@@ -187,7 +192,7 @@
     speed.addEventListener('input', show);
     bFire.addEventListener('click', () => {
       const vel = +speed.value;
-      cur = { v: vel, x: 0, y: r0, vx: vel, vy: 0, t: 0, theta: 0, prevAng: 0, maxR: r0, pts: [[0, r0]], lastPt: 0, end: null, seed: seed++ };
+      cur = { v: vel, x: 0, y: r0, vx: vel, vy: 0, t: 0, theta: 0, prevAng: 0, maxR: r0, pts: [[0, r0]], lastPt: 0, end: null, seed: seed++, warp: 900 };
       shots.push(cur); if (shots.length > 4) shots.shift();
       out.textContent = 'Fired…';
       if (CR.reduced) { while (!cur.end) step(cur, 60); out.textContent = describe(cur); cur = null; draw(); return; }
@@ -199,7 +204,7 @@
   CR.exp.einstein = (fig) => {
     const cv = fig.querySelector('canvas'), out = fig.querySelector('.readout');
     const sl = fig.querySelector('[data-in="beta"]'), o = fig.querySelector('output');
-    let beta = +sl.value, rest = { y: 0, dir: 1, ticks: 0 }, mov = { y: 0, dir: 1, ticks: 0, x: 0, trail: [] }, seed = 3;
+    let goal = +sl.value, beta = goal, rest = { y: 0, dir: 1, ticks: 0 }, mov = { y: 0, dir: 1, ticks: 0, x: 0, trail: [], since: 1 }, seed = 3;
     const v = CR.view(cv, () => { mov.x = 0; mov.trail = []; draw(); });
     const geo = () => {
       const w = v.w, h = v.h, L = h * 0.5, base = h * 0.78, cpx = L / 0.9;
@@ -212,21 +217,24 @@
       return false;
     }
     function step(dt) {
+      beta = CR.follow(beta, goal, dt, 5);
       const G = geo(), vert = G.cpx * Math.sqrt(1 - beta * beta);
       stepClock(rest, G.cpx, dt, G.L);
       stepClock(mov, vert, dt, G.L);
       mov.x += beta * G.cpx * dt;
-      if (G.x0 + mov.x > G.x1) { mov.x = 0; mov.trail = []; seed++; }
+      mov.since += dt;
+      if (G.x0 + mov.x > G.x1) { mov.x = 0; mov.trail = []; mov.since = 0; seed++; }
       mov.trail.push([mov.x, mov.y]);
       if (mov.trail.length > 600) mov.trail.shift();
     }
-    function clock(c, x, y, G, label, ticks) {
-      c.globalAlpha = 0.9; c.fillRect(x - 18, G.base, 36, 2); c.fillRect(x - 18, G.base - G.L - 2, 36, 2);
-      c.globalAlpha = 0.65; c.font = CR.mono(11); c.textAlign = 'center';
+    function clock(c, x, y, G, label, ticks, a) {
+      c.globalAlpha = 0.9 * a; c.fillRect(x - 18, G.base, 36, 2); c.fillRect(x - 18, G.base - G.L - 2, 36, 2);
+      c.globalAlpha = 0.65 * a; c.font = CR.mono(11); c.textAlign = 'center';
       c.fillText(label, x, G.base + 20);
-      c.globalAlpha = 1; c.font = CR.mono(13);
+      c.globalAlpha = a; c.font = CR.mono(13);
       c.fillText(`${ticks} tick${ticks === 1 ? '' : 's'}`, x, G.base - G.L - 14);
-      CR.drop(c, x, G.base - y, 3.2, 1);
+      c.globalAlpha = 0.16 * a; c.beginPath(); c.arc(x, G.base - y, 8, 0, TAU); c.fill();
+      CR.drop(c, x, G.base - y, 3.2, a);
     }
     function draw() {
       const c = v.ctx, G = geo();
@@ -234,26 +242,26 @@
       c.fillStyle = CR.col.ink;
       c.globalAlpha = 0.18; c.fillRect(G.x0 - 24, G.base + 32, G.x1 - G.x0 + 48, 1);
       // the moving clock's light path, as a track
-      const r = CR.rng(seed);
+      const r = CR.rng(seed), fadeIn = Math.min(1, mov.since / 0.35), fadeOut = CR.clamp((G.x1 - G.x0 - mov.x) / 48, 0, 1), vis = fadeIn * fadeOut;
       for (let i = 1; i < mov.trail.length; i += 1) {
         const a = mov.trail[i - 1], b = mov.trail[i];
-        CR.track(c, G.x0 + a[0], G.base - a[1], G.x0 + b[0], G.base - b[1], r, { gap: 2, size: 0.7, alpha: 0.55, skip: 0.2 });
+        CR.track(c, G.x0 + a[0], G.base - a[1], G.x0 + b[0], G.base - b[1], r, { gap: 2, size: 0.7, alpha: 0.55 * vis, skip: 0.2 });
       }
-      clock(c, G.xr, rest.y, G, 'at rest', rest.ticks);
-      clock(c, G.x0 + mov.x, mov.y, G, 'moving', mov.ticks);
+      clock(c, G.xr, rest.y, G, 'at rest', rest.ticks, 1);
+      clock(c, G.x0 + mov.x, mov.y, G, 'moving', mov.ticks, vis);
       c.globalAlpha = 1;
     }
     const say = () => {
-      const g = 1 / Math.sqrt(1 - beta * beta);
-      o.textContent = `${beta.toFixed(2)} × light`;
-      out.textContent = beta === 0
+      const g = 1 / Math.sqrt(1 - goal * goal);
+      o.textContent = `${goal.toFixed(2)} × light`;
+      out.textContent = goal === 0
         ? 'Standing still, both clocks keep the same time.'
         : `The moving clock ticks once for every ${g.toFixed(2)} ticks of the clock at rest.`;
     };
     sl.addEventListener('input', () => {
-      beta = +sl.value; say();
-      rest = { y: 0, dir: 1, ticks: 0 }; mov = { y: 0, dir: 1, ticks: 0, x: 0, trail: [] };
-      if (CR.reduced) { for (let i = 0; i < 240; i++) step(1 / 60); draw(); }
+      goal = +sl.value; say();
+      rest.ticks = 0; mov.ticks = 0;
+      if (CR.reduced) { beta = goal; rest = { y: 0, dir: 1, ticks: 0 }; mov = { y: 0, dir: 1, ticks: 0, x: 0, trail: [], since: 1 }; for (let i = 0; i < 240; i++) step(1 / 60); draw(); }
     });
     const anim = CR.anim(cv, (dt) => { step(dt); draw(); });
     if (CR.reduced) { for (let i = 0; i < 240; i++) step(1 / 60); draw(); } else anim.start();

@@ -55,7 +55,7 @@
     <figure class="exp" data-exp="galileo">
       <div class="view"><canvas aria-hidden="true"></canvas></div>
       <div class="bar">
-        <button type="button" class="btn" data-act="drop">Drop</button>
+        <button type="button" class="btn btn-go" data-act="drop">Drop</button>
         <button type="button" class="btn" data-act="air" aria-pressed="true">Air</button>
       </div>
       <p class="readout" aria-live="polite">A lead ball and a cork ball of the same size, dropped from 20 metres.</p>
@@ -82,7 +82,7 @@
       <div class="view view-square"><canvas aria-hidden="true"></canvas></div>
       <div class="bar">
         <label class="slider">Speed <input type="range" min="3" max="12" step="0.1" value="7" data-in="speed"> <output>7.0 km/s</output></label>
-        <button type="button" class="btn" data-act="fire">Fire</button>
+        <button type="button" class="btn btn-go" data-act="fire">Fire</button>
       </div>
       <p class="readout" aria-live="polite">Pick a speed and fire.</p>
       <figcaption>The mountain is 300 km high, above the air, so nothing slows the ball. Mountain and Earth are drawn to scale.</figcaption>
@@ -159,7 +159,7 @@
     <figure class="exp" data-exp="curie">
       <div class="view"><canvas aria-hidden="true"></canvas></div>
       <div class="bar">
-        <button type="button" class="btn" data-act="start">Start the clock</button>
+        <button type="button" class="btn btn-go" data-act="start">Start the clock</button>
       </div>
       <p class="readout" aria-live="polite">400 atoms of a made-up element with a half-life of 4 seconds.</p>
       <figcaption>Each atom breaks apart at a random moment and throws out an alpha particle. Nobody can say which atom goes next; you can say when half of them will be gone.</figcaption>
@@ -216,7 +216,7 @@
           <button type="button" class="btn" data-model="pudding" aria-pressed="false">Thomson’s plum pudding</button>
           <button type="button" class="btn" data-model="nucleus" aria-pressed="true">Rutherford’s nucleus</button>
         </div>
-        <button type="button" class="btn" data-act="run" aria-pressed="false">Fire alpha particles</button>
+        <button type="button" class="btn btn-go" data-act="run" aria-pressed="false">Fire alpha particles</button>
       </div>
       <p class="readout">Fired: 0.</p>
       <figcaption>Here about 1 in 150 bounces back, so you can see it happen. Geiger and Marsden saw about 1 in 8,000.</figcaption>
@@ -271,7 +271,7 @@
     <figure class="exp" data-exp="debroglie">
       <div class="view"><canvas aria-hidden="true"></canvas></div>
       <div class="bar">
-        <button type="button" class="btn" data-act="one">Fire one electron</button>
+        <button type="button" class="btn btn-go" data-act="one">Fire one electron</button>
         <button type="button" class="btn" data-act="stream" aria-pressed="false">Fire a stream</button>
         <button type="button" class="btn" data-act="watch" aria-pressed="false">Watch the slits</button>
       </div>
@@ -304,7 +304,7 @@
           <button type="button" class="btn" data-sample="ccl4" aria-pressed="true">Carbon tetrachloride</button>
           <button type="button" class="btn" data-sample="benzene" aria-pressed="false">Benzene</button>
         </div>
-        <button type="button" class="btn" data-act="expose">Expose the plate</button>
+        <button type="button" class="btn btn-go" data-act="expose">Expose the plate</button>
       </div>
       <p class="readout" aria-live="polite">A green laser at 532 nm, aimed into the sample.</p>
       <figcaption>Almost all the light comes back unchanged and floods one line. The weak lines are drawn about a million times brighter than they are.</figcaption>
@@ -332,7 +332,7 @@
     <figure class="exp" data-exp="meitner">
       <div class="view"><canvas aria-hidden="true"></canvas></div>
       <div class="bar">
-        <button type="button" class="btn" data-act="fire">Fire a neutron</button>
+        <button type="button" class="btn btn-go" data-act="fire">Fire a neutron</button>
         <label class="slider">Control rods <input type="range" min="0" max="100" value="0" data-in="rods"> <output>out</output></label>
         <button type="button" class="btn" data-act="reset">New uranium</button>
       </div>
@@ -361,7 +361,7 @@
     <figure class="exp" data-exp="ligo">
       <div class="view"><canvas aria-hidden="true"></canvas></div>
       <div class="bar">
-        <button type="button" class="btn" data-act="play">Play the merger</button>
+        <button type="button" class="btn btn-go" data-act="play">Play the merger</button>
         <button type="button" class="btn" data-act="sound" aria-pressed="false">Sound</button>
       </div>
       <p class="readout" aria-live="polite">The last fifth of a second before the black holes merge.</p>
@@ -413,8 +413,6 @@
 </section>
 
 </main>
-
-<a class="back" href="#chamber" aria-label="Back to the chamber"><span class="back-long">Back to the chamber</span><span class="back-short" aria-hidden="true">Chamber ↑</span></a>
 
 <script src="js/ink.js"></script>
 <script src="js/chamber.js"></script>

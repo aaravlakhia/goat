@@ -6,8 +6,8 @@
   /* ---------- Faraday: a magnet, a coil and a galvanometer ---------- */
   CR.exp.faraday = (fig) => {
     const cv = fig.querySelector('canvas'), out = fig.querySelector('.readout'), sl = fig.querySelector('[data-in="pos"]');
-    sl.step = 5;
-    let pos = +sl.value / 1000, prevX = null, ang = 0, angV = 0, quiet = 0, said = '', drag = false, emfNow = 0;
+    sl.step = 1;
+    let pos = +sl.value / 1000, goal = pos, touched = false, prevX = null, ang = 0, angV = 0, quiet = 0, said = '', drag = false, emfNow = 0;
     const v = CR.view(cv, () => { prevX = null; draw(); });
     const geo = () => {
       const w = v.w, h = v.h, ml = w * 0.17, mh = Math.max(16, h * 0.08);
@@ -32,6 +32,7 @@
       c.font = CR.sans(Math.round(G.mh * 0.62), 700); c.textAlign = 'center'; c.textBaseline = 'middle';
       c.fillStyle = CR.col.panel; c.fillText('N', mx - G.ml / 4, G.y + 1);
       c.fillStyle = CR.col.ink; c.fillText('S', mx + G.ml / 4, G.y + 1);
+      if (!touched) { c.globalAlpha = 0.55; c.font = CR.mono(11); c.fillText('drag the magnet', mx, G.y + G.mh / 2 + 16); c.globalAlpha = 1; }
       c.globalAlpha = 0.85;
       xs.forEach((x) => { c.beginPath(); c.ellipse(x, G.y, G.cr * 0.32, G.cr, 0, -Math.PI / 2, Math.PI / 2); c.stroke(); });
       // wires down to the galvanometer
@@ -58,6 +59,7 @@
     function say(msg) { if (msg !== said) { said = msg; out.textContent = msg; } }
     const anim = CR.anim(cv, (dt) => {
       if (dt <= 0) return;
+      pos = CR.follow(pos, goal, dt, 14);
       const G = geo(), x = magX(G);
       if (prevX == null) prevX = x;
       const dPhi = flux(G, x) - flux(G, prevX), emf = -dPhi / dt, moving = Math.abs(x - prevX) > 0.01;
@@ -74,21 +76,21 @@
         if (quiet > 0.35 && said) say(Math.abs(flux(G, x)) > 0.5 ? 'Magnet resting inside the coil: no current.' : 'Magnet still: no current.');
       }
       draw();
-      if (!moving && !drag && Math.abs(ang) < 0.002 && Math.abs(angV) < 0.002 && quiet > 0.4) return false;
+      if (pos === goal && !moving && !drag && Math.abs(ang) < 0.002 && Math.abs(angV) < 0.002 && quiet > 0.4) return false;
     });
-    sl.addEventListener('input', () => { pos = +sl.value / 1000; anim.start(); });
+    sl.addEventListener('input', () => { goal = +sl.value / 1000; touched = true; anim.start(); });
     const toPos = (ev) => { const r = cv.getBoundingClientRect(), G = geo(); return CR.clamp((ev.clientX - r.left - G.x0) / (G.x1 - G.x0), 0, 1); };
     cv.addEventListener('pointerdown', (ev) => {
       const r = cv.getBoundingClientRect(), G = geo(), x = ev.clientX - r.left, y = ev.clientY - r.top;
       if (Math.abs(x - magX(G)) < G.ml / 2 + 14 && Math.abs(y - G.y) < G.mh + 18) {
-        drag = true; cv.setPointerCapture(ev.pointerId); cv.style.touchAction = 'none'; ev.preventDefault(); anim.start();
+        drag = true; touched = true; cv.style.cursor = 'grabbing'; cv.setPointerCapture(ev.pointerId); cv.style.touchAction = 'none'; ev.preventDefault(); anim.start();
       }
     });
     cv.addEventListener('pointermove', (ev) => {
-      if (drag) { pos = toPos(ev); sl.value = Math.round(pos * 1000); anim.start(); }
+      if (drag) { goal = toPos(ev); sl.value = Math.round(goal * 1000); CR.fill(sl); anim.start(); }
       else { const r = cv.getBoundingClientRect(), G = geo(); cv.style.cursor = Math.abs(ev.clientX - r.left - magX(G)) < G.ml / 2 + 14 && Math.abs(ev.clientY - r.top - G.y) < G.mh + 18 ? 'grab' : ''; }
     });
-    const end = () => { drag = false; cv.style.touchAction = ''; };
+    const end = () => { drag = false; cv.style.touchAction = ''; cv.style.cursor = ''; };
     cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
     void emfNow;
   };
@@ -98,8 +100,8 @@
     const cv = fig.querySelector('canvas'), out = fig.querySelector('.readout');
     const bShake = fig.querySelector('[data-act="shake"]'), bJolt = fig.querySelector('[data-act="jolt"]');
     const CAP = 1500, hx = new Float32Array(CAP), hy = new Float32Array(CAP), ht = new Float64Array(CAP);
-    let head = 0, count = 0, t = 0, shake = false, jolt = -1, drag = false, lastMove = -99, told = false;
-    let qx = 0, qy = 0, base = null;
+    let head = 0, count = 0, t = 0, shake = false, amp = 0, phase = 0, jolt = -1, drag = false, lastMove = -99, told = false;
+    let qx = 0, qy = 0, base = null, touched = false;
     const v = CR.view(cv, () => { base = null; count = 0; draw(); });
     const push = () => { hx[head] = qx; hy[head] = qy; ht[head] = t; head = (head + 1) % CAP; count = Math.min(CAP, count + 1); };
     const at = (tq) => {
@@ -129,31 +131,34 @@
       }
       c.globalAlpha = 1; c.fillStyle = CR.col.ink; c.beginPath(); c.arc(qx, qy, 7, 0, TAU); c.fill();
       c.fillStyle = CR.col.panel; c.fillRect(qx - 4, qy - 0.75, 8, 1.5); c.fillRect(qx - 0.75, qy - 4, 1.5, 8);
+      if (!touched) { c.font = CR.mono(11); c.textAlign = 'center'; const tw = c.measureText('drag the charge').width; c.fillStyle = CR.col.panel; c.globalAlpha = 0.92; c.fillRect(qx - tw / 2 - 6, qy + 16, tw + 12, 18); c.fillStyle = CR.col.ink; c.globalAlpha = 0.8; c.fillText('drag the charge', qx, qy + 29); c.globalAlpha = 1; }
     }
     const anim = CR.anim(cv, (dt) => {
       home(); t += dt;
-      if (shake) { qx = base[0]; qy = base[1] + Math.sin(t * TAU * 0.7) * v.h * 0.16; lastMove = t; }
+      amp = CR.follow(amp, shake ? 1 : 0, dt, 4);
+      if (amp > 0 && !drag) { phase += dt * TAU * 0.7; qx = base[0]; qy = base[1] + Math.sin(phase) * v.h * 0.16 * amp; lastMove = t; }
+      else if (!shake) phase = 0;
       if (jolt >= 0) {
-        jolt += dt; const j = jolt;
-        qy = base[1] - (j < 0.12 ? j / 0.12 : j < 0.24 ? 1 - (j - 0.12) / 0.12 : 0) * v.h * 0.18;
-        lastMove = t; if (j >= 0.24) { jolt = -1; qy = base[1]; }
+        jolt += dt; const j = Math.min(1, jolt / 0.32), bump = Math.sin(Math.PI * j) ** 2;
+        qy = base[1] - bump * v.h * 0.18;
+        lastMove = t; if (j >= 1) { jolt = -1; qy = base[1]; }
       }
       push(); draw();
-      if (!shake && jolt < 0 && !drag && t - lastMove > Math.hypot(v.w, v.h) / speed() + 0.2) return false;
+      if (!shake && amp === 0 && jolt < 0 && !drag && t - lastMove > Math.hypot(v.w, v.h) / speed() + 0.2) return false;
     });
     const tell = () => { if (!told) { told = true; out.textContent = 'However you move the charge, the kink travels outward at one speed. In Maxwell’s equations that speed is the speed of light.'; } };
-    bShake.addEventListener('click', () => { shake = !shake; CR.press(bShake, shake); if (!shake && base) { qx = base[0]; qy = base[1]; } tell(); anim.start(); });
-    bJolt.addEventListener('click', () => { shake = false; CR.press(bShake, false); home(); qx = base[0]; jolt = 0; tell(); anim.start(); });
+    bShake.addEventListener('click', () => { shake = !shake; CR.press(bShake, shake); tell(); anim.start(); });
+    bJolt.addEventListener('click', () => { shake = false; amp = 0; phase = 0; CR.press(bShake, false); home(); qx = base[0]; qy = base[1]; jolt = 0; tell(); anim.start(); });
     cv.addEventListener('pointerdown', (ev) => {
       home(); const r = cv.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
-      if (Math.hypot(x - qx, y - qy) < 30) { drag = true; shake = false; CR.press(bShake, false); cv.setPointerCapture(ev.pointerId); cv.style.touchAction = 'none'; ev.preventDefault(); anim.start(); }
+      if (Math.hypot(x - qx, y - qy) < 30) { drag = true; shake = false; amp = 0; jolt = -1; touched = true; cv.style.cursor = 'grabbing'; CR.press(bShake, false); cv.setPointerCapture(ev.pointerId); cv.style.touchAction = 'none'; ev.preventDefault(); anim.start(); }
     });
     cv.addEventListener('pointermove', (ev) => {
       const r = cv.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
       if (drag) { qx = CR.clamp(x, 12, v.w - 12); qy = CR.clamp(y, 12, v.h - 12); base = [qx, qy]; lastMove = t; tell(); anim.start(); }
       else cv.style.cursor = Math.hypot(x - qx, y - qy) < 30 ? 'grab' : '';
     });
-    const end = () => { drag = false; cv.style.touchAction = ''; };
+    const end = () => { drag = false; cv.style.touchAction = ''; cv.style.cursor = ''; };
     cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
   };
 
@@ -164,7 +169,7 @@
   CR.exp.bohr = (fig) => {
     const cv = fig.querySelector('canvas'), out = fig.querySelector('.readout');
     const btns = [...fig.querySelectorAll('[data-n]')];
-    let n = 3, from = 3, prog = 1, lines = [], photon = null;
+    let n = 3, from = 3, prog = 1, lines = [], photon = null, eAng = 0;
     const v = CR.view(cv, draw);
     const press = () => btns.forEach((b) => CR.press(b, +b.dataset.n === n));
     press();
@@ -184,7 +189,7 @@
       // orbits, radius growing as n²
       for (let k = 1; k <= 6; k++) { c.globalAlpha = k === n ? 0.7 : 0.22; c.beginPath(); c.arc(G.ox, G.oy, G.rmax * (k / 6) ** 2, 0, TAU); c.stroke(); }
       CR.drop(c, G.ox, G.oy, 2.2, 1);
-      const er = G.rmax * (lev / 6) ** 2, ea = performance.now() / 1000 * (2.4 / lev);
+      const er = G.rmax * (lev / 6) ** 2, ea = eAng;
       CR.drop(c, G.ox + Math.cos(ea) * er, G.oy + Math.sin(ea) * er, 3, 1);
       // energy ladder
       c.font = CR.mono(11); c.textBaseline = 'middle';
@@ -219,6 +224,7 @@
     }
     const anim = CR.anim(cv, (dt) => {
       if (prog < 1) prog = Math.min(1, prog + dt / 0.6);
+      { const e = prog < 1 ? 0.5 - Math.cos(Math.PI * prog) / 2 : 1; eAng += dt * (2.4 / (from + (n - from) * e)); }
       if (photon) {
         photon.p += dt / 0.8;
         if (photon.p >= 1) {
