@@ -168,7 +168,7 @@
     const BINS = 64;
     let watch = false, stream = false, count = 0, top = 1, bins = new Float32Array(BINS), film = null, pend = [], acc = 0, flashT = 0, last = 0;
     const v = CR.view(cv, () => { film = CR.film(v); count = 0; top = 1; bins.fill(0); draw(); });
-    const geo = () => { const w = v.w, h = v.h; return { w, h, gx: w * 0.06, wx: w * 0.34, sy: h * 0.075, sh: h * 0.035, x0: w * 0.78, x1: w * 0.82, hx: w * 0.845, hw: w * 0.13, top: h * 0.06, bot: h * 0.94 }; };
+    const geo = () => { const w = v.w, h = v.h; return { w, h, gx: w * 0.05, wx: w * 0.34, sy: h * 0.075, sh: h * 0.035, x0: w * 0.72, x1: w * 0.79, hx: w * 0.815, hw: w * 0.16, top: h * 0.1, bot: h * 0.9 }; };
     const I = (u) => {
       if (watch) return 0.5 * (Math.exp(-(((u - 0.07) / 0.3) ** 2)) + Math.exp(-(((u + 0.07) / 0.3) ** 2)));
       const e = Math.PI * u * 1.25, env = e === 0 ? 1 : (Math.sin(e) / e) ** 2;
@@ -180,14 +180,20 @@
       c.clearRect(0, 0, G.w, G.h);
       c.fillStyle = CR.col.ink;
       // gun and wall with two slits
-      c.globalAlpha = 0.85; c.fillRect(G.gx, mid - 8, 22, 16);
-      if (flashT > 0) CR.drop(c, G.gx + 26, mid, 4 * flashT, flashT);
-      c.globalAlpha = 0.8;
+      c.globalAlpha = 0.9; c.fillRect(G.gx, mid - 14, 34, 28); c.fillRect(G.gx + 34, mid - 5, 10, 10);
+      if (flashT > 0) { c.globalAlpha = 0.25 * flashT; c.beginPath(); c.arc(G.gx + 50, mid, 14 * flashT, 0, TAU); c.fill(); CR.drop(c, G.gx + 50, mid, 5 * flashT, flashT); }
+      // the beam spreading from the gun to the slits
+      c.globalAlpha = 0.07; c.beginPath(); c.moveTo(G.gx + 44, mid - 3); c.lineTo(G.wx, mid - G.sy * 2.2); c.lineTo(G.wx, mid + G.sy * 2.2); c.lineTo(G.gx + 44, mid + 3); c.fill();
+      c.globalAlpha = 0.85;
       const s1 = mid - G.sy, s2 = mid + G.sy;
-      c.fillRect(G.wx, G.top, 4, s1 - G.sh / 2 - G.top);
-      c.fillRect(G.wx, s1 + G.sh / 2, 4, s2 - s1 - G.sh);
-      c.fillRect(G.wx, s2 + G.sh / 2, 4, G.bot - s2 - G.sh / 2);
-      if (watch) { c.globalAlpha = 0.7; c.font = CR.mono(11); c.textAlign = 'center'; c.fillText('watching', G.wx + 2, G.top - 6 > 10 ? G.top - 6 : 10); CR.drop(c, G.wx + 16, s1, 2.4, 0.9); CR.drop(c, G.wx + 16, s2, 2.4, 0.9); }
+      c.fillRect(G.wx, G.top, 6, s1 - G.sh / 2 - G.top);
+      c.fillRect(G.wx, s1 + G.sh / 2, 6, s2 - s1 - G.sh);
+      c.fillRect(G.wx, s2 + G.sh / 2, 6, G.bot - s2 - G.sh / 2);
+      c.globalAlpha = 0.6; c.font = CR.mono(11); c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+      c.textAlign = 'left'; c.fillText('electron gun', G.gx, mid + 36); c.textAlign = 'center';
+      c.fillText('two slits', G.wx + 3, G.bot + 18 < G.h - 4 ? G.bot + 18 : G.h - 4);
+      c.fillText('screen', (G.x0 + G.x1) / 2, G.bot + 18 < G.h - 4 ? G.bot + 18 : G.h - 4);
+      if (watch) { c.globalAlpha = 0.85; c.font = CR.mono(11); c.textAlign = 'center'; c.fillText('watching', G.wx + 3, G.top - 8 > 12 ? G.top - 8 : 12); CR.drop(c, G.wx + 20, s1, 3.4, 0.95); CR.drop(c, G.wx + 20, s2, 3.4, 0.95); }
       // screen and the dots on it
       c.globalAlpha = 0.07; c.fillRect(G.x0, G.top, G.x1 - G.x0, G.bot - G.top);
       c.globalAlpha = 1; if (film) c.drawImage(film.canvas, 0, 0, G.w, G.h);
@@ -196,14 +202,14 @@
       if (top < mx) top = mx;
       c.globalAlpha = 0.75;
       for (let i = 0; i < BINS; i++) { const y = G.top + (i / BINS) * (G.bot - G.top); c.fillRect(G.hx, y, Math.min(1, bins[i] / top) * G.hw, Math.max(1, (G.bot - G.top) / BINS - 1)); }
-      c.globalAlpha = 0.6; c.font = CR.mono(11); c.textAlign = 'left'; c.fillText(`${count}`, G.hx, G.top - 6 > 10 ? G.top - 6 : 10);
+      c.globalAlpha = 0.7; c.font = CR.mono(11); c.textAlign = 'right'; c.fillText(`${count} electrons`, G.w - 10, G.top - 8 > 12 ? G.top - 8 : 12);
       c.globalAlpha = 1;
       void half;
     }
     function land() {
       const G = geo(), u = sample(), y = (G.top + G.bot) / 2 + u * ((G.bot - G.top) / 2);
       film.ctx.fillStyle = CR.col.ink;
-      CR.drop(film.ctx, G.x0 + Math.random() * (G.x1 - G.x0), y, 0.9, 0.85);
+      CR.drop(film.ctx, G.x0 + Math.random() * (G.x1 - G.x0), y, 1.3, 0.85);
       film.ctx.globalAlpha = 1;
       bins[CR.clamp(Math.floor(((u + 1) / 2) * BINS), 0, BINS - 1)]++;
       count++;

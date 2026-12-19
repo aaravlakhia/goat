@@ -36,7 +36,7 @@
       c.globalAlpha = 0.85;
       xs.forEach((x) => { c.beginPath(); c.ellipse(x, G.y, G.cr * 0.32, G.cr, 0, -Math.PI / 2, Math.PI / 2); c.stroke(); });
       // wires down to the galvanometer
-      const gx = G.w * 0.32, gy = G.h * 0.9, gr = Math.min(G.h * 0.28, G.w * 0.16);
+      const gx = G.w * 0.32, gy = G.h * 0.84, gr = Math.min(G.h * 0.28, G.w * 0.16);
       c.globalAlpha = 0.45; c.beginPath();
       c.moveTo(xs[0], G.y + G.cr); c.lineTo(xs[0], G.h * 0.62); c.lineTo(gx - gr * 0.5, G.h * 0.62); c.lineTo(gx - gr * 0.5, gy - 4);
       c.moveTo(xs[loops - 1], G.y + G.cr); c.lineTo(xs[loops - 1], G.h * 0.66); c.lineTo(gx + gr * 0.5, G.h * 0.66); c.lineTo(gx + gr * 0.5, gy - 4);
@@ -52,7 +52,7 @@
       c.globalAlpha = 1; c.lineWidth = 2; c.beginPath(); c.moveTo(gx, gy); c.lineTo(gx + Math.cos(na) * (gr - 4), gy + Math.sin(na) * (gr - 4)); c.stroke();
       CR.drop(c, gx, gy, 3, 1);
       c.globalAlpha = 0.6; c.font = CR.mono(11); c.textBaseline = 'alphabetic';
-      c.fillText('galvanometer', gx, gy + 2 - gr - 10 > 12 ? gy - gr - 10 : 12);
+      c.textBaseline = 'top'; c.fillText('galvanometer', gx, gy + 10);
       c.globalAlpha = 1;
     }
 
@@ -194,7 +194,7 @@
       // energy ladder
       c.font = CR.mono(11); c.textBaseline = 'middle';
       c.globalAlpha = 0.35; c.setLineDash([3, 4]); c.beginPath(); c.moveTo(G.lx0, G.ly0); c.lineTo(G.lx1, G.ly0); c.stroke(); c.setLineDash([]);
-      c.textAlign = 'left'; c.globalAlpha = 0.55; c.fillText('0 eV, free', G.lx1 + 8, G.ly0);
+      c.textAlign = 'left'; c.globalAlpha = 0.55; c.textBaseline = 'bottom'; c.fillText('0 eV, free', G.lx1 + 8, G.ly0 + 2); c.textBaseline = 'middle';
       let lastY = G.ly0;
       for (let k = 1; k <= 6; k++) {
         const y = ly(G, k);
@@ -205,20 +205,31 @@
       }
       CR.drop(c, (G.lx0 + G.lx1) / 2, G.ly0 + (E(lev) / -13.6) * (G.ly1 - G.ly0), 3.4, 1);
       // the plate
-      c.globalAlpha = 0.08; c.fillRect(G.px0, G.py, G.px1 - G.px0, G.ph);
+      { const gr = c.createLinearGradient(G.px0, 0, G.px1, 0);
+        for (let l = 380; l <= 700; l += 20) gr.addColorStop((l - 380) / 320, CR.wl(l));
+        c.globalAlpha = 0.13; c.fillStyle = gr; c.fillRect(G.px0, G.py, G.px1 - G.px0, G.ph); c.fillStyle = CR.col.ink; }
       c.globalAlpha = 0.4; c.strokeRect(G.px0 + 0.5, G.py + 0.5, G.px1 - G.px0 - 1, G.ph - 1);
       c.textAlign = 'center'; c.textBaseline = 'alphabetic';
-      for (const l of [400, 500, 600, 700]) { const x = px(G, l); c.globalAlpha = 0.45; c.fillRect(Math.round(x), G.py + G.ph, 1, 5); c.globalAlpha = 0.6; c.fillText(`${l} nm`, x, G.py + G.ph + 18); }
-      lines.forEach((ln) => { const x = px(G, ln.l); c.globalAlpha = Math.min(1, 0.45 + ln.k * 0.15); c.fillRect(Math.round(x) - 1, G.py + 2, 2.5, G.ph - 4); });
+      for (const l of [400, 500, 600, 700]) { const x = px(G, l); c.globalAlpha = 0.45; c.fillRect(Math.round(x), G.py + G.ph, 1, 5); c.globalAlpha = 0.6; c.fillText(`${l} nm`, CR.clamp(x, 32, G.w - 32), G.py + G.ph + 18); }
+      lines.forEach((ln) => {
+        const x = px(G, ln.l), k = Math.min(1, 0.5 + ln.k * 0.15);
+        c.fillStyle = CR.wl(ln.l);
+        c.globalAlpha = 0.22 * k; c.fillRect(Math.round(x) - 6, G.py + 2, 12, G.ph - 4);
+        c.globalAlpha = 0.45 * k; c.fillRect(Math.round(x) - 3, G.py + 2, 6, G.ph - 4);
+        c.globalAlpha = k; c.fillRect(Math.round(x) - 1.5, G.py + 2, 3, G.ph - 4);
+        c.globalAlpha = 0.9; c.textAlign = 'center'; c.fillText(`${Math.round(ln.l)}`, x, G.py - 7);
+      });
+      c.fillStyle = CR.col.ink;
       // the photon on its way
       if (photon) {
         const p = photon.p, onPlate = photon.l >= 380 && photon.l <= 700;
         const tx = onPlate ? px(G, photon.l) : photon.l < 380 ? -20 : G.w + 20, ty = onPlate ? G.py : G.py - 20;
         const sx = (G.lx0 + G.lx1) / 2, sy = ly(G, photon.to), x = sx + (tx - sx) * p, y = sy + (ty - sy) * p;
         const dx = tx - sx, dy = ty - sy, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
-        c.globalAlpha = 1; c.lineWidth = 1.4; c.beginPath();
+        c.strokeStyle = onPlate ? CR.wl(photon.l) : CR.col.ink;
+        c.globalAlpha = onPlate ? 1 : 0.55; c.lineWidth = 2; c.beginPath();
         for (let i = 0; i <= 30; i++) { const u = i / 30 - 0.5, wob = Math.sin(u * 30) * 4 * (1 - Math.abs(u) * 2); const qx = x + (dx / L) * u * 40 + nx * wob, qy = y + (dy / L) * u * 40 + ny * wob; if (i) c.lineTo(qx, qy); else c.moveTo(qx, qy); }
-        c.stroke();
+        c.stroke(); c.strokeStyle = CR.col.ink;
       }
       c.globalAlpha = 1;
     }
@@ -281,12 +292,17 @@
       // laser, sample, the light going to the plate
       const sy = G.h * 0.22, cx = G.w * 0.5;
       c.globalAlpha = 0.9; c.fillRect(G.w * 0.06, sy - 9, G.w * 0.12, 18);
+      c.fillStyle = CR.wl(532); c.globalAlpha = 1; c.fillRect(G.w * 0.18 - 4, sy - 4, 4, 8); c.fillStyle = CR.col.ink;
       c.globalAlpha = 0.6; c.font = CR.mono(11); c.textAlign = 'left'; c.textBaseline = 'alphabetic';
       c.fillText('laser, 532 nm', G.w * 0.06, sy - 16);
-      c.globalAlpha = t >= 0 && !done ? 0.9 : 0.4; c.fillRect(G.w * 0.18, sy - 0.75, cx - 18 - G.w * 0.18, 1.5);
+      { const on = t >= 0 && !done; c.fillStyle = CR.wl(532);
+        if (on) { c.globalAlpha = 0.18; c.fillRect(G.w * 0.18, sy - 4, cx - 18 - G.w * 0.18, 8); }
+        c.globalAlpha = on ? 1 : 0.45; c.fillRect(G.w * 0.18, sy - 1, cx - 18 - G.w * 0.18, 2); c.fillStyle = CR.col.ink; }
       c.globalAlpha = 0.6; c.strokeRect(cx - 18.5, sy - 18.5, 36, 36);
-      c.textAlign = 'center'; c.fillText(SAMPLES[key].name.toLowerCase(), cx, sy - 26);
-      if (t >= 0 && !done) { const r = CR.rng(seed++); for (let i = 0; i < 26; i++) CR.drop(c, cx + (r() - 0.5) * 30, sy + (r() - 0.5) * 30, 0.6 + r() * 0.8, 0.3 + r() * 0.6); }
+      { const nm = SAMPLES[key].name.toLowerCase(), tw = c.measureText(nm).width, lw = c.measureText('laser, 532 nm').width;
+        if (cx - tw / 2 > G.w * 0.06 + lw + 12) { c.textAlign = 'center'; c.fillText(nm, cx, sy - 26); }
+        else { c.textAlign = 'left'; c.fillText(nm, cx + 10, sy + 40); c.textAlign = 'center'; } }
+      if (t >= 0 && !done) { const r = CR.rng(seed++); c.fillStyle = CR.wl(532); for (let i = 0; i < 26; i++) CR.drop(c, cx + (r() - 0.5) * 30, sy + (r() - 0.5) * 30, 0.6 + r() * 0.9, 0.3 + r() * 0.6); c.fillStyle = CR.col.ink; }
       c.globalAlpha = 0.3; c.setLineDash([2, 4]); c.beginPath(); c.moveTo(cx, sy + 18); c.lineTo(cx, G.py - 8); c.stroke(); c.setLineDash([]);
       // plate
       c.globalAlpha = 0.07; c.fillRect(G.x0, G.py, G.x1 - G.x0, G.ph);
@@ -310,11 +326,11 @@
     }
     function expose(dt) {
       const G = geo(), c = plate.ctx, r = Math.random, ls = lines(), tot = ls.reduce((s, x) => s + x.w, 0);
-      c.fillStyle = CR.col.ink;
       const count = Math.round(dt * 900);
       for (let i = 0; i < count; i++) {
         let l = 532;
         if (r() > 0.55) { let pick = r() * tot; for (const x of ls) { pick -= x.w; if (pick <= 0) { l = x.l; break; } } }
+        c.fillStyle = CR.wl(l);
         CR.drop(c, lx(G, l) + CR.gauss(r) * 0.9, G.py + 3 + r() * (G.ph - 6), 0.5 + r() * 0.5, 0.25 + r() * 0.4);
       }
       c.globalAlpha = 1;

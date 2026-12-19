@@ -45,20 +45,20 @@
 
     const v = CR.view(cv, draw);
     function draw() {
-      const c = v.ctx, w = v.w, h = v.h, top = 30, bot = 34, s = (h - top - bot) / H;
-      const xs = [w * 0.42, w * 0.66], rad = Math.max(6, Math.min(10, s * 0.45));
+      const c = v.ctx, w = v.w, h = v.h, top = 40, bot = 30, s = (h - top - bot) / H;
+      const xs = [w * 0.42, w * 0.68], rad = Math.max(7, Math.min(15, s * 0.62));
       c.clearRect(0, 0, w, h);
       c.fillStyle = CR.col.ink; c.strokeStyle = CR.col.ink;
       // ruler
       c.font = CR.mono(11); c.textAlign = 'right'; c.textBaseline = 'middle';
       for (let m = 0; m <= H; m++) {
         const y = top + m * s;
-        c.globalAlpha = m % 5 ? 0.25 : 0.55; c.fillRect(48, Math.round(y), m % 5 ? 6 : 12, 1);
-        if (m % 5 === 0) { c.globalAlpha = 0.6; c.fillText(m === 0 ? '0 m' : m === H ? `${H} m` : String(m), 42, y); }
+        c.globalAlpha = m % 5 ? 0.25 : 0.55; c.fillRect(56, Math.round(y), m % 5 ? 6 : 12, 1);
+        if (m % 5 === 0) { c.globalAlpha = 0.6; c.fillText(m === 0 ? '0 m' : m === H ? `${H} m` : String(m), 50, y); }
       }
-      c.globalAlpha = 0.5; c.fillRect(48, top + H * s + rad, w - 72, 1);
+      c.globalAlpha = 0.5; c.fillRect(56, top + H * s + rad, w - 80, 1);
       c.textAlign = 'center'; c.globalAlpha = 0.75;
-      kinds.forEach((k, i) => c.fillText(k.name, xs[i], 14));
+      kinds.forEach((k, i) => c.fillText(k.name, xs[i], 16));
       // strobe exposures
       shots.forEach((sh, j) => sh.forEach((y, i) => {
         if (j > 0 && shots[j - 1][i] >= H) return;
@@ -70,7 +70,7 @@
       for (let i = 0; i < r.length; i++) {
         const y0 = shots[i][0], y1 = shots[i + 1][0], gy = top + ((y0 + y1) / 2) * s;
         if ((y1 - y0) * s < 12 && i > 0) continue;
-        if (gy - lastY < 13) continue;
+        if (gy - lastY < 17) continue;
         c.fillText(show(r[i]), xs[0] - rad - 8, gy); lastY = gy;
       }
       balls.forEach((b, i) => CR.drop(c, xs[i], top + b.y * s, rad, 1));
@@ -207,8 +207,8 @@
     let goal = +sl.value, beta = goal, rest = { y: 0, dir: 1, ticks: 0 }, mov = { y: 0, dir: 1, ticks: 0, x: 0, trail: [], since: 1 }, seed = 3;
     const v = CR.view(cv, () => { mov.x = 0; mov.trail = []; draw(); });
     const geo = () => {
-      const w = v.w, h = v.h, L = h * 0.5, base = h * 0.78, cpx = L / 0.9;
-      return { w, h, L, base, cpx, xr: Math.max(60, w * 0.14), x0: w * 0.3, x1: w - 40 };
+      const w = v.w, h = v.h, L = h * 0.56, base = h * 0.8, cpx = L / 0.9;
+      return { w, h, L, base, cpx, xr: Math.max(70, w * 0.13), x0: w * 0.32, x1: w - 50 };
     };
     function stepClock(cl, rate, dt, L) {
       cl.y += cl.dir * rate * dt;
@@ -228,24 +228,26 @@
       if (mov.trail.length > 600) mov.trail.shift();
     }
     function clock(c, x, y, G, label, ticks, a) {
-      c.globalAlpha = 0.9 * a; c.fillRect(x - 18, G.base, 36, 2); c.fillRect(x - 18, G.base - G.L - 2, 36, 2);
+      c.globalAlpha = 0.95 * a; c.fillRect(x - 30, G.base, 60, 3); c.fillRect(x - 30, G.base - G.L - 3, 60, 3);
+      c.globalAlpha = 0.2 * a; c.fillRect(x - 30, G.base + 3, 60, 6); c.fillRect(x - 30, G.base - G.L - 9, 60, 6);
       c.globalAlpha = 0.65 * a; c.font = CR.mono(11); c.textAlign = 'center';
-      c.fillText(label, x, G.base + 20);
+      c.fillText(label, x, G.base + 28);
       c.globalAlpha = a; c.font = CR.mono(13);
-      c.fillText(`${ticks} tick${ticks === 1 ? '' : 's'}`, x, G.base - G.L - 14);
-      c.globalAlpha = 0.16 * a; c.beginPath(); c.arc(x, G.base - y, 8, 0, TAU); c.fill();
-      CR.drop(c, x, G.base - y, 3.2, a);
+      c.fillText(`${ticks} tick${ticks === 1 ? '' : 's'}`, x, G.base - G.L - 18);
+      c.globalAlpha = 0.12 * a; c.beginPath(); c.arc(x, G.base - y, 13, 0, TAU); c.fill();
+      c.globalAlpha = 0.25 * a; c.beginPath(); c.arc(x, G.base - y, 7, 0, TAU); c.fill();
+      CR.drop(c, x, G.base - y, 4.2, a);
     }
     function draw() {
       const c = v.ctx, G = geo();
       c.clearRect(0, 0, G.w, G.h);
       c.fillStyle = CR.col.ink;
-      c.globalAlpha = 0.18; c.fillRect(G.x0 - 24, G.base + 32, G.x1 - G.x0 + 48, 1);
+      c.globalAlpha = 0.18; c.fillRect(G.x0 - 36, G.base + 40, G.x1 - G.x0 + 72, 1);
       // the moving clock's light path, as a track
       const r = CR.rng(seed), fadeIn = Math.min(1, mov.since / 0.35), fadeOut = CR.clamp((G.x1 - G.x0 - mov.x) / 48, 0, 1), vis = fadeIn * fadeOut;
       for (let i = 1; i < mov.trail.length; i += 1) {
         const a = mov.trail[i - 1], b = mov.trail[i];
-        CR.track(c, G.x0 + a[0], G.base - a[1], G.x0 + b[0], G.base - b[1], r, { gap: 2, size: 0.7, alpha: 0.55 * vis, skip: 0.2 });
+        CR.track(c, G.x0 + a[0], G.base - a[1], G.x0 + b[0], G.base - b[1], r, { gap: 1.6, size: 1.1, alpha: 0.85 * vis, skip: 0.12 });
       }
       clock(c, G.xr, rest.y, G, 'at rest', rest.ticks, 1);
       clock(c, G.x0 + mov.x, mov.y, G, 'moving', mov.ticks, vis);

@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0c0c0d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=STIX+Two+Text:ital,wght@0,400;1,400&amp;display=swap">
 <link rel="stylesheet" href="css/style.css">
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -49,10 +49,8 @@
     <p class="ch-meta">1638 · <i>Two New Sciences</i>, printed in Leiden while Galileo was under house arrest outside Florence</p>
     <h2 id="galileo-h" tabindex="-1">Galileo Galilei</h2>
     <p class="ch-find">Everything falls the same way.</p>
-    <p>A falling stone was too fast for any clock Galileo had, so he slowed the fall down. He rolled a bronze ball along a groove in a sloping wooden beam and timed it by weighing the water that ran out of a tank while it rolled.</p>
-    <p>In equal stretches of time the ball covered distances in the ratio 1, 3, 5, 7: the odd numbers, whatever the slope and whatever the ball. Heavy and light things fall alike. What holds the light ones back is the air.</p>
-    <p>In 1971 the astronaut David Scott dropped a hammer and a falcon feather on the Moon, where there is no air. They landed together.</p>
     <figure class="exp" data-exp="galileo">
+      <p class="law"><span class="eq"><i>d</i> = ½ <i>g</i> <i>t</i>²</span> <span class="gloss">Distance grows with the square of the time, so each flash adds the next odd number.</span></p>
       <div class="view"><canvas aria-hidden="true"></canvas></div>
       <div class="bar">
         <button type="button" class="btn btn-go" data-act="drop">Drop</button>
@@ -61,6 +59,9 @@
       <p class="readout" aria-live="polite">A lead ball and a cork ball of the same size, dropped from 20 metres.</p>
       <figcaption>A strobe photograph: the light flashes every fifth of a second and each flash leaves a picture of the balls. Turn the air off to drop them as on the Moon.</figcaption>
     </figure>
+    <p>A falling stone was too fast for any clock Galileo had, so he slowed the fall down. He rolled a bronze ball along a groove in a sloping wooden beam and timed it by weighing the water that ran out of a tank while it rolled.</p>
+    <p>In equal stretches of time the ball covered distances in the ratio 1, 3, 5, 7: the odd numbers, whatever the slope and whatever the ball. Heavy and light things fall alike. What holds the light ones back is the air.</p>
+    <p>In 1971 the astronaut David Scott dropped a hammer and a falcon feather on the Moon, where there is no air. They landed together.</p>
   </div>
   <div class="ch-out"><p class="side-h">Set off</p><ul class="setoff"></ul></div>
 </section>
@@ -76,9 +77,8 @@
     <p class="ch-meta">1687 · <i>Principia</i>, London</p>
     <h2 id="newton-h" tabindex="-1">Isaac Newton</h2>
     <p class="ch-find">The Moon is falling, for the same reason as an apple.</p>
-    <p>Newton took Galileo’s two results and asked how far up the Earth’s pull reaches. He tested it on the Moon. The Moon is 60 Earth radii away. If the pull weakens with the square of the distance, the Moon should fall 3,600 times more gently than an apple: about 1.4 millimetres in each second, just enough to bend its straight path into a circle round the Earth. It does.</p>
-    <p>In a draft for the <i>Principia</i> he pictured a cannon on a very high mountain. Fire the ball faster and it lands further away, until the ground curves away beneath it as fast as it falls.</p>
     <figure class="exp" data-exp="newton">
+      <p class="law"><span class="eq"><i>F</i> = <i>G</i><i>M</i><i>m</i> ⁄ <i>r</i>²</span> <span class="gloss">One pull for the apple, the Moon and the cannonball.</span></p>
       <div class="view view-square"><canvas aria-hidden="true"></canvas></div>
       <div class="bar">
         <label class="slider">Speed <input type="range" min="3" max="12" step="0.1" value="7" data-in="speed"> <output>7.0 km/s</output></label>
@@ -87,6 +87,8 @@
       <p class="readout" aria-live="polite">Pick a speed and fire.</p>
       <figcaption>The mountain is 300 km high, above the air, so nothing slows the ball. Mountain and Earth are drawn to scale.</figcaption>
     </figure>
+    <p>Newton took Galileo’s two results and asked how far up the Earth’s pull reaches. He tested it on the Moon. The Moon is 60 Earth radii away. If the pull weakens with the square of the distance, the Moon should fall 3,600 times more gently than an apple: about 1.4 millimetres in each second, just enough to bend its straight path into a circle round the Earth. It does.</p>
+    <p>In a draft for the <i>Principia</i> he pictured a cannon on a very high mountain. Fire the ball faster and it lands further away, until the ground curves away beneath it as fast as it falls.</p>
   </div>
   <div class="ch-out"><p class="side-h">Set off</p><ul class="setoff"></ul></div>
 </section>
@@ -102,10 +104,8 @@
     <p class="ch-meta">1831 · Royal Institution, London</p>
     <h2 id="faraday-h" tabindex="-1">Michael Faraday</h2>
     <p class="ch-find">A moving magnet makes an electric current.</p>
-    <p>Faraday left school at thirteen and learned his science from the books he bound as an apprentice. If a current could push a magnet, as Ørsted had shown, he wanted a magnet to push a current.</p>
-    <p>On 17 October 1831 he pushed a bar magnet into a coil of wire and the needle of his galvanometer kicked. Pulling it out kicked the needle the other way. With the magnet resting inside the coil, nothing happened at all.</p>
-    <p>He knew almost no mathematics. He pictured the space round a magnet filled with lines of force, and the current came whenever the wire cut through them.</p>
     <figure class="exp" data-exp="faraday">
+      <p class="law"><span class="eq">ℰ = −<i>d</i>Φ ⁄ <i>dt</i></span> <span class="gloss">The current comes from the change in the magnet’s field through the coil, not the field itself.</span></p>
       <div class="view"><canvas aria-hidden="true"></canvas></div>
       <div class="bar">
         <label class="slider">Magnet <input type="range" min="0" max="1000" value="80" data-in="pos"></label>
@@ -113,6 +113,9 @@
       <p class="readout" aria-live="polite">Drag the magnet, or use the slider.</p>
       <figcaption>The needle measures the current in the coil. Only movement counts.</figcaption>
     </figure>
+    <p>Faraday left school at thirteen and learned his science from the books he bound as an apprentice. If a current could push a magnet, as Ørsted had shown, he wanted a magnet to push a current.</p>
+    <p>On 17 October 1831 he pushed a bar magnet into a coil of wire and the needle of his galvanometer kicked. Pulling it out kicked the needle the other way. With the magnet resting inside the coil, nothing happened at all.</p>
+    <p>He knew almost no mathematics. He pictured the space round a magnet filled with lines of force, and the current came whenever the wire cut through them.</p>
   </div>
   <div class="ch-out"><p class="side-h">Set off</p><ul class="setoff"></ul></div>
 </section>
@@ -128,9 +131,8 @@
     <p class="ch-meta">1865 · <i>A Dynamical Theory of the Electromagnetic Field</i>, London</p>
     <h2 id="maxwell-h" tabindex="-1">James Clerk Maxwell</h2>
     <p class="ch-find">Light is a wave of electricity and magnetism.</p>
-    <p>At 24, Maxwell wrote a paper called <i>On Faraday’s Lines of Force</i> that turned Faraday’s pictures into equations. Ten years later the finished equations predicted something nobody had asked for: a ripple of electric and magnetic field that travels on its own.</p>
-    <p>Its speed came out of two numbers measured with magnets and electric charge, nothing to do with light: about 310,000 km per second. Light had been measured at close to that. “We can scarcely avoid the inference,” he had written in 1862, “that light consists in the transverse undulations of the same medium which is the cause of electric and magnetic phenomena.”</p>
     <figure class="exp" data-exp="maxwell">
+      <p class="law"><span class="eq"><i>c</i> = 1 ⁄ √(<i>μ</i><sub>0</sub><i>ε</i><sub>0</sub>)</span> <span class="gloss">Two constants measured with coils and jars on a bench give the speed of light.</span></p>
       <div class="view"><canvas aria-hidden="true" tabindex="-1"></canvas></div>
       <div class="bar">
         <button type="button" class="btn" data-act="shake" aria-pressed="false">Shake the charge</button>
@@ -139,6 +141,8 @@
       <p class="readout" aria-live="polite">Drag the charge, or give it a jolt.</p>
       <figcaption>Each field line points back to where the charge was when the news left it. The news spreads at one fixed speed.</figcaption>
     </figure>
+    <p>At 24, Maxwell wrote a paper called <i>On Faraday’s Lines of Force</i> that turned Faraday’s pictures into equations. Ten years later the finished equations predicted something nobody had asked for: a ripple of electric and magnetic field that travels on its own.</p>
+    <p>Its speed came out of two numbers measured with magnets and electric charge, nothing to do with light: about 310,000 km per second. Light had been measured at close to that. “We can scarcely avoid the inference,” he had written in 1862, “that light consists in the transverse undulations of the same medium which is the cause of electric and magnetic phenomena.”</p>
   </div>
   <div class="ch-out"><p class="side-h">Set off</p><ul class="setoff"></ul></div>
 </section>
@@ -154,9 +158,8 @@
     <p class="ch-meta">1898 · A shed at the School of Physics and Chemistry, Paris</p>
     <h2 id="curie-h" tabindex="-1">Marie Curie</h2>
     <p class="ch-find">Some atoms break apart on their own.</p>
-    <p>Marie Curie chose Becquerel’s uranium rays for her doctorate and measured them with an electrometer that Pierre Curie and his brother had built. The strength of the rays depended only on how much uranium there was. Wet, dry, heated or mixed into another compound, it made no difference. So the rays came from inside the atoms. She called it radioactivity.</p>
-    <p>Pitchblende ore gave off more rays than its uranium could explain. In 1898 Marie and Pierre found two new elements hidden in it, polonium and radium. It took them four more years and tonnes of ore to purify a tenth of a gram of radium.</p>
     <figure class="exp" data-exp="curie">
+      <p class="law"><span class="eq"><i>N</i> = <i>N</i><sub>0</sub> (½)<sup><i>t</i> ⁄ <i>T</i></sup></span> <span class="gloss">Half are left after one half-life <i>T</i>, a quarter after two.</span></p>
       <div class="view"><canvas aria-hidden="true"></canvas></div>
       <div class="bar">
         <button type="button" class="btn btn-go" data-act="start">Start the clock</button>
@@ -164,6 +167,8 @@
       <p class="readout" aria-live="polite">400 atoms of a made-up element with a half-life of 4 seconds.</p>
       <figcaption>Each atom breaks apart at a random moment and throws out an alpha particle. Nobody can say which atom goes next; you can say when half of them will be gone.</figcaption>
     </figure>
+    <p>Marie Curie chose Becquerel’s uranium rays for her doctorate and measured them with an electrometer that Pierre Curie and his brother had built. The strength of the rays depended only on how much uranium there was. Wet, dry, heated or mixed into another compound, it made no difference. So the rays came from inside the atoms. She called it radioactivity.</p>
+    <p>Pitchblende ore gave off more rays than its uranium could explain. In 1898 Marie and Pierre found two new elements hidden in it, polonium and radium. It took them four more years and tonnes of ore to purify a tenth of a gram of radium.</p>
   </div>
   <div class="ch-out"><p class="side-h">Set off</p><ul class="setoff"></ul></div>
 </section>
@@ -182,9 +187,8 @@
     <p class="ch-meta">1905 · <i>On the Electrodynamics of Moving Bodies</i>, written while he worked at the patent office in Bern</p>
     <h2 id="einstein-h" tabindex="-1">Albert Einstein</h2>
     <p class="ch-find">Moving clocks run slow.</p>
-    <p>The paper opens with a magnet and a coil. Push the magnet into the coil, or the coil onto the magnet: Faraday gets the same current either way, yet the theory of the day explained the two cases differently. Einstein thought one explanation should do.</p>
-    <p>He kept two rules. Galileo’s: the laws of physics are the same for anyone moving steadily. Maxwell’s: light always travels at the same speed. To keep both, time itself has to stretch, and Newton’s mechanics has to change at high speed. He was 26, and checked patent applications six days a week.</p>
     <figure class="exp" data-exp="einstein">
+      <p class="law"><span class="eq">Δ<i>t</i> = Δ<i>t</i><sub>0</sub> ⁄ √(1 − <i>v</i>² ⁄ <i>c</i>²)</span> <span class="gloss">At 0.6 <i>c</i> the square root is 0.8, so one tick on the moving clock takes 1.25 ticks at rest.</span></p>
       <div class="view"><canvas aria-hidden="true"></canvas></div>
       <div class="bar">
         <label class="slider">Speed <input type="range" min="0" max="0.99" step="0.01" value="0.6" data-in="beta"> <output>0.60 × light</output></label>
@@ -192,6 +196,8 @@
       <p class="readout" aria-live="polite">The moving clock ticks once for every 1.25 ticks of the clock at rest.</p>
       <figcaption>Two light clocks. Each ticks when its light goes up and comes back. Seen from the platform, the moving clock’s light has further to go.</figcaption>
     </figure>
+    <p>The paper opens with a magnet and a coil. Push the magnet into the coil, or the coil onto the magnet: Faraday gets the same current either way, yet the theory of the day explained the two cases differently. Einstein thought one explanation should do.</p>
+    <p>He kept two rules. Galileo’s: the laws of physics are the same for anyone moving steadily. Maxwell’s: light always travels at the same speed. To keep both, time itself has to stretch, and Newton’s mechanics has to change at high speed. He was 26, and checked patent applications six days a week.</p>
   </div>
   <div class="ch-out"><p class="side-h">Set off</p><ul class="setoff"></ul></div>
 </section>
@@ -207,9 +213,8 @@
     <p class="ch-meta">1911 · University of Manchester</p>
     <h2 id="rutherford-h" tabindex="-1">Ernest Rutherford</h2>
     <p class="ch-find">An atom is almost empty, with a tiny heavy nucleus.</p>
-    <p>Rutherford had named two kinds of radioactive rays, alpha and beta. In 1909 his assistant Hans Geiger and Ernest Marsden, a 20-year-old student, fired alpha particles at thin gold foil and counted the flashes they made on a screen, in the dark, through a microscope. Most went straight through. About one in 8,000 bounced back.</p>
-    <p>“It was almost as incredible as if you fired a 15-inch shell at a piece of tissue paper and it came back and hit you.” The only way to throw back a heavy alpha particle was to hit something smaller and much heavier: all the atom’s positive charge, and nearly all its mass, packed into a nucleus about a hundred-thousandth of the atom’s width.</p>
     <figure class="exp" data-exp="rutherford">
+      <p class="law"><span class="eq"><i>N</i>(<i>θ</i>) ∝ 1 ⁄ sin⁴(<i>θ</i> ⁄ 2)</span> <span class="gloss">Large angles are rare, but with a nucleus they happen at all.</span></p>
       <div class="view"><canvas aria-hidden="true"></canvas></div>
       <div class="bar">
         <div class="seg" role="group" aria-label="Model of the atom">
@@ -221,6 +226,8 @@
       <p class="readout">Fired: 0.</p>
       <figcaption>Here about 1 in 150 bounces back, so you can see it happen. Geiger and Marsden saw about 1 in 8,000.</figcaption>
     </figure>
+    <p>Rutherford had named two kinds of radioactive rays, alpha and beta. In 1909 his assistant Hans Geiger and Ernest Marsden, a 20-year-old student, fired alpha particles at thin gold foil and counted the flashes they made on a screen, in the dark, through a microscope. Most went straight through. About one in 8,000 bounced back.</p>
+    <p>“It was almost as incredible as if you fired a 15-inch shell at a piece of tissue paper and it came back and hit you.” The only way to throw back a heavy alpha particle was to hit something smaller and much heavier: all the atom’s positive charge, and nearly all its mass, packed into a nucleus about a hundred-thousandth of the atom’s width.</p>
   </div>
   <div class="ch-out"><p class="side-h">Set off</p><ul class="setoff"></ul></div>
 </section>
@@ -236,10 +243,8 @@
     <p class="ch-meta">1913 · Copenhagen, after a spell in Rutherford’s laboratory in Manchester</p>
     <h2 id="bohr-h" tabindex="-1">Niels Bohr</h2>
     <p class="ch-find">Electrons can only sit on certain levels.</p>
-    <p>Rutherford’s atom had a flaw. An electron circling a nucleus should give off light all the time, lose energy and spiral inwards in a fraction of a second. Atoms don’t.</p>
-    <p>Bohr, 27, ruled it out by decree: an electron may only sit on certain levels, and gives out light only when it drops from one to another. The size of the drop sets the colour.</p>
-    <p>Hydrogen’s colours had been measured for decades, and in 1885 a schoolteacher, Johann Balmer, found a formula for them without knowing why it worked. Bohr’s levels gave Balmer’s formula, constant and all, from the charge and mass of the electron.</p>
     <figure class="exp" data-exp="bohr">
+      <p class="law"><span class="eq">1 ⁄ <i>λ</i> = <i>R</i> (1 ⁄ <i>m</i>² − 1 ⁄ <i>n</i>²)</span> <span class="gloss">Every line on the plate comes from one jump, from level <i>n</i> down to level <i>m</i>.</span></p>
       <div class="view"><canvas aria-hidden="true"></canvas></div>
       <div class="bar">
         <div class="seg" role="group" aria-label="Move the electron to level">
@@ -249,6 +254,9 @@
       <p class="readout" aria-live="polite">The electron is on level 3. Pick another level.</p>
       <figcaption>Left, the orbits to scale. Middle, the energy of each level. Below, a photographic plate of visible light, from violet at 380 nm to red at 700 nm.</figcaption>
     </figure>
+    <p>Rutherford’s atom had a flaw. An electron circling a nucleus should give off light all the time, lose energy and spiral inwards in a fraction of a second. Atoms don’t.</p>
+    <p>Bohr, 27, ruled it out by decree: an electron may only sit on certain levels, and gives out light only when it drops from one to another. The size of the drop sets the colour.</p>
+    <p>Hydrogen’s colours had been measured for decades, and in 1885 a schoolteacher, Johann Balmer, found a formula for them without knowing why it worked. Bohr’s levels gave Balmer’s formula, constant and all, from the charge and mass of the electron.</p>
   </div>
   <div class="ch-out"><p class="side-h">Set off</p><ul class="setoff"></ul></div>
 </section>
@@ -265,10 +273,8 @@
     <p class="ch-meta">1924 · Doctoral thesis, University of Paris</p>
     <h2 id="debroglie-h" tabindex="-1">Louis de Broglie</h2>
     <p class="ch-find">Matter is a wave too.</p>
-    <p>De Broglie took a degree in history before he turned to physics. In his doctoral thesis he asked whether Einstein’s idea worked the other way round: if light, a wave, comes as particles, are electrons also waves?</p>
-    <p>It explained Bohr’s levels. An electron’s wave has to fit round its orbit a whole number of times, or it cancels itself out. So only certain orbits are allowed.</p>
-    <p>His examiners weren’t sure what to make of it and sent a copy to Einstein, who backed it. In 1927 electrons fired at a nickel crystal bounced off in the pattern only a wave makes.</p>
     <figure class="exp" data-exp="debroglie">
+      <p class="law"><span class="eq"><i>λ</i> = <i>h</i> ⁄ <i>p</i></span> <span class="gloss">Anything with momentum <i>p</i> has a wavelength. For these electrons it is far shorter than light’s.</span></p>
       <div class="view"><canvas aria-hidden="true"></canvas></div>
       <div class="bar">
         <button type="button" class="btn btn-go" data-act="one">Fire one electron</button>
@@ -278,6 +284,9 @@
       <p class="readout" aria-live="polite">Electrons on the screen: 0.</p>
       <figcaption>Electrons go through two slits one at a time, and each lands as a single dot. Watching which slit each one uses changes the result.</figcaption>
     </figure>
+    <p>De Broglie took a degree in history before he turned to physics. In his doctoral thesis he asked whether Einstein’s idea worked the other way round: if light, a wave, comes as particles, are electrons also waves?</p>
+    <p>It explained Bohr’s levels. An electron’s wave has to fit round its orbit a whole number of times, or it cancels itself out. So only certain orbits are allowed.</p>
+    <p>His examiners weren’t sure what to make of it and sent a copy to Einstein, who backed it. In 1927 electrons fired at a nickel crystal bounced off in the pattern only a wave makes.</p>
   </div>
   <div class="ch-out"><p class="side-h">Set off</p><ul class="setoff"></ul></div>
 </section>
@@ -294,10 +303,8 @@
     <p class="ch-meta">1928 · Indian Association for the Cultivation of Science, Calcutta</p>
     <h2 id="raman-h" tabindex="-1">C. V. Raman</h2>
     <p class="ch-find">Light can come back a different colour.</p>
-    <p>On a ship to Europe in 1921 Raman doubted the textbook reason the sea is blue, and began studying how light scatters off molecules.</p>
-    <p>In Calcutta he and K. S. Krishnan let sunlight of a single colour into a flask of liquid. A faint glow came out in a colour that had not gone in. A tiny share of the light, a few photons in ten million, had come back changed.</p>
-    <p>The change matches one step of the molecule’s vibration, so every substance leaves its own pattern of lines. He announced it on 28 February 1928. India keeps that day as National Science Day.</p>
     <figure class="exp" data-exp="raman">
+      <p class="law"><span class="eq">Δ<i class="tl">ν</i> = 1 ⁄ <i>λ</i><sub>laser</sub> − 1 ⁄ <i>λ</i><sub>line</sub></span> <span class="gloss">The shift, in cm⁻¹, is a vibration of the molecule, so each substance has its own lines.</span></p>
       <div class="view"><canvas aria-hidden="true"></canvas></div>
       <div class="bar">
         <div class="seg" role="group" aria-label="Sample">
@@ -309,6 +316,9 @@
       <p class="readout" aria-live="polite">A green laser at 532 nm, aimed into the sample.</p>
       <figcaption>Almost all the light comes back unchanged and floods one line. The weak lines are drawn about a million times brighter than they are.</figcaption>
     </figure>
+    <p>On a ship to Europe in 1921 Raman doubted the textbook reason the sea is blue, and began studying how light scatters off molecules.</p>
+    <p>In Calcutta he and K. S. Krishnan let sunlight of a single colour into a flask of liquid. A faint glow came out in a colour that had not gone in. A tiny share of the light, a few photons in ten million, had come back changed.</p>
+    <p>The change matches one step of the molecule’s vibration, so every substance leaves its own pattern of lines. He announced it on 28 February 1928. India keeps that day as National Science Day.</p>
   </div>
   <div class="ch-out"><p class="side-h">Set off</p><ul class="setoff"></ul></div>
 </section>
@@ -326,10 +336,8 @@
     <p class="ch-meta">1938 · Kungälv, Sweden, in the snow</p>
     <h2 id="meitner-h" tabindex="-1">Lise Meitner</h2>
     <p class="ch-find">A uranium nucleus can split in two.</p>
-    <p>Meitner had worked in Berlin for 31 years when she fled Nazi Germany in July 1938, with ten marks in her purse. In December her colleague Otto Hahn wrote to her: neutrons fired at uranium were making barium, an element about half as heavy. He couldn’t explain it.</p>
-    <p>Over Christmas, walking in the snow with her nephew Otto Frisch, she worked it out on scraps of paper. The nucleus is like a wobbling drop of liquid; a neutron sets it stretching until it splits. The two halves weigh about a fifth of a proton less than the uranium did, and E = mc² turns that missing mass into the energy of the split.</p>
-    <p>Within months others found that each split throws out two or three neutrons, which can split more nuclei. Hahn received the Nobel Prize alone.</p>
     <figure class="exp" data-exp="meitner">
+      <p class="law"><span class="eq"><i>E</i> = Δ<i>m</i> <i>c</i>²</span> <span class="gloss">Each split loses about a fifth of a proton’s mass and releases about 200 MeV.</span></p>
       <div class="view"><canvas aria-hidden="true"></canvas></div>
       <div class="bar">
         <button type="button" class="btn btn-go" data-act="fire">Fire a neutron</button>
@@ -339,6 +347,9 @@
       <p class="readout" aria-live="polite">Fire one neutron into the uranium.</p>
       <figcaption>Each split throws out two or three neutrons. Lower the rods to soak them up before they reach another nucleus.</figcaption>
     </figure>
+    <p>Meitner had worked in Berlin for 31 years when she fled Nazi Germany in July 1938, with ten marks in her purse. In December her colleague Otto Hahn wrote to her: neutrons fired at uranium were making barium, an element about half as heavy. He couldn’t explain it.</p>
+    <p>Over Christmas, walking in the snow with her nephew Otto Frisch, she worked it out on scraps of paper. The nucleus is like a wobbling drop of liquid; a neutron sets it stretching until it splits. The two halves weigh about a fifth of a proton less than the uranium did, and E = mc² turns that missing mass into the energy of the split.</p>
+    <p>Within months others found that each split throws out two or three neutrons, which can split more nuclei. Hahn received the Nobel Prize alone.</p>
   </div>
   <div class="ch-out"><p class="side-h">Set off</p><ul class="setoff"></ul></div>
 </section>
@@ -355,10 +366,8 @@
     <p class="ch-meta">2015 · Hanford, Washington, and Livingston, Louisiana</p>
     <h2 id="ligo-h" tabindex="-1">Weiss, Thorne, Barish and LIGO</h2>
     <p class="ch-find">Space itself can ripple.</p>
-    <p>In 1916 Einstein’s theory of gravity predicted that heavy objects whirling round each other send out ripples in space. He expected them to be far too small ever to measure.</p>
-    <p>LIGO measures with light. Each detector splits a laser beam down two arms 4 km long and brings it back together. If a ripple stretches one arm and squeezes the other, the light waves stop cancelling. The change in length it had to catch was about 1/400 of the width of a proton.</p>
-    <p>On 14 September 2015 both detectors, 3,000 km apart, caught the same chirp 7 milliseconds apart: two black holes, 36 and 29 times the mass of the Sun, merging 1.3 billion years ago. Rainer Weiss, Kip Thorne and Barry Barish shared the 2017 Nobel Prize for it.</p>
     <figure class="exp" data-exp="ligo">
+      <p class="law"><span class="eq"><i>h</i> = Δ<i>L</i> ⁄ <i>L</i> ≈ 10⁻²¹</span> <span class="gloss">The 4 km arms changed length by about 4 × 10⁻¹⁸ m, a few hundred times less than the width of a proton.</span></p>
       <div class="view"><canvas aria-hidden="true"></canvas></div>
       <div class="bar">
         <button type="button" class="btn btn-go" data-act="play">Play the merger</button>
@@ -367,6 +376,9 @@
       <p class="readout" aria-live="polite">The last fifth of a second before the black holes merge.</p>
       <figcaption>Played 12 times slower, and the sound two octaves higher, so you can hear it. The arms are drawn stretched about 10²¹ times.</figcaption>
     </figure>
+    <p>In 1916 Einstein’s theory of gravity predicted that heavy objects whirling round each other send out ripples in space. He expected them to be far too small ever to measure.</p>
+    <p>LIGO measures with light. Each detector splits a laser beam down two arms 4 km long and brings it back together. If a ripple stretches one arm and squeezes the other, the light waves stop cancelling. The change in length it had to catch was about 1/400 of the width of a proton.</p>
+    <p>On 14 September 2015 both detectors, 3,000 km apart, caught the same chirp 7 milliseconds apart: two black holes, 36 and 29 times the mass of the Sun, merging 1.3 billion years ago. Rainer Weiss, Kip Thorne and Barry Barish shared the 2017 Nobel Prize for it.</p>
   </div>
   <div class="ch-out"><p class="side-h">Set off</p><ul class="setoff"></ul></div>
 </section>

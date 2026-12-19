@@ -14,7 +14,24 @@
     for (const k of ['ground', 'panel', 'ink', 'dim', 'faint']) CR.col[k] = cs.getPropertyValue('--' + k).trim();
   };
 
-  CR.mono = (px) => `400 ${px}px "IBM Plex Mono", ui-monospace, monospace`;
+  // Labels inside the experiments are set a size up from the code that asks for them,
+  // so they still read on a classroom projector.
+  CR.mono = (px) => `400 ${Math.round(px * 1.2)}px "IBM Plex Mono", ui-monospace, monospace`;
+
+  // The colour of light of wavelength l nanometres, as near as a screen can show it.
+  // Only light gets colour on this page: everything else is the white of a cloud-chamber track.
+  CR.wl = (l, a = 1) => {
+    let r = 0, g = 0, b = 0;
+    if (l >= 380 && l < 440) { r = (440 - l) / 60; b = 1; }
+    else if (l >= 440 && l < 490) { g = (l - 440) / 50; b = 1; }
+    else if (l >= 490 && l < 510) { g = 1; b = (510 - l) / 20; }
+    else if (l >= 510 && l < 580) { r = (l - 510) / 70; g = 1; }
+    else if (l >= 580 && l < 645) { r = 1; g = (645 - l) / 65; }
+    else if (l >= 645 && l <= 780) { r = 1; }
+    const f = l < 380 || l > 780 ? 0 : l < 420 ? 0.45 + 0.55 * (l - 380) / 40 : l > 700 ? 0.45 + 0.55 * (780 - l) / 80 : 1;
+    const ch = (x) => Math.round(255 * (0.12 + 0.88 * Math.pow(x * f, 0.8)));
+    return `rgba(${ch(r)},${ch(g)},${ch(b)},${a})`;
+  };
   CR.sans = (px, w = 600) => `${w} ${px}px Archivo, "Arial Narrow", sans-serif`;
 
   // mulberry32
