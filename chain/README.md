@@ -31,7 +31,7 @@ After the chapters: where the tracks go after 2015, four questions to argue abou
 
 The page is a cloud chamber: a black floor, white droplet tracks and a lamp at one side. C. T. R. Wilson built the first one in 1911, the year of Rutherford’s nucleus, to make the paths of single particles visible. Tracks are built from droplets, with the occasional delta ray curling off. When a discovery fires it leaves a star of short tracks, the mark a nucleus leaves when it breaks up in a photographic emulsion. Stray tracks from background radiation cross the chamber and fade, as they do in a real one.
 
-The only colour on the page is the colour of light itself: the lines on Bohr's plate, Raman's green laser and the lines it exposes, each drawn at its real wavelength. Everything else stays the white of a track.
+The chamber is printed in false colour, the way bubble-chamber photographs are, with one colour for each branch of physics: amber for motion and gravity, cyan for electricity and light, coral for the atom and violet for quantum physics. Each track takes the colour of the discovery it comes from, and each chapter and its experiment wear their branch's colour. Light keeps its own colour: the lines on Bohr's plate and Raman's laser and lines are drawn at their real wavelengths.
 
 Each chapter opens with its experiment, headed by the equation the experiment runs on and a line on what it means. The readouts come from the same physics: Galileo's flashes give 1, 3, 5, 7 because the code steps *d* = ½*gt*² exactly, Newton's ball is pulled by *GMm*/*r*², and Bohr's lines come from the Rydberg formula.
 

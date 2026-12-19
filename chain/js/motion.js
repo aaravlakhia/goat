@@ -5,6 +5,7 @@
 
   /* ---------- Galileo: a strobe photograph of two falling balls ---------- */
   CR.exp.galileo = (fig) => {
+    const INK = CR.inkOf(fig);
     const cv = fig.querySelector('canvas'), out = fig.querySelector('.readout');
     const bDrop = fig.querySelector('[data-act="drop"]'), bAir = fig.querySelector('[data-act="air"]');
     const g = 9.81, H = 20, FLASH = 0.2, SLOW = 0.5, R = 0.02;
@@ -48,7 +49,7 @@
       const c = v.ctx, w = v.w, h = v.h, top = 40, bot = 30, s = (h - top - bot) / H;
       const xs = [w * 0.42, w * 0.68], rad = Math.max(7, Math.min(15, s * 0.62));
       c.clearRect(0, 0, w, h);
-      c.fillStyle = CR.col.ink; c.strokeStyle = CR.col.ink;
+      c.fillStyle = INK; c.strokeStyle = INK;
       // ruler
       c.font = CR.mono(11); c.textAlign = 'right'; c.textBaseline = 'middle';
       for (let m = 0; m <= H; m++) {
@@ -104,6 +105,7 @@
 
   /* ---------- Newton: the cannon on the mountain ---------- */
   CR.exp.newton = (fig) => {
+    const INK = CR.inkOf(fig);
     const cv = fig.querySelector('canvas'), out = fig.querySelector('.readout');
     const speed = fig.querySelector('[data-in="speed"]'), o = fig.querySelector('output'), bFire = fig.querySelector('[data-act="fire"]');
     const GM = 398600.4, R = 6371, r0 = R + 300;
@@ -114,7 +116,7 @@
     function draw() {
       const c = v.ctx, w = v.w, h = v.h, { cx, cy, k } = geo();
       c.clearRect(0, 0, w, h);
-      c.fillStyle = CR.col.ink; c.strokeStyle = CR.col.ink;
+      c.fillStyle = INK; c.strokeStyle = INK;
       c.globalAlpha = 0.07; c.beginPath(); c.arc(cx, cy, R * k, 0, TAU); c.fill();
       c.globalAlpha = 0.55; c.lineWidth = 1; c.stroke();
       // the mountain, to scale
@@ -123,7 +125,7 @@
       shots.forEach((sh, i) => {
         const fade = sh === cur ? 1 : 0.35 + 0.15 * (i / Math.max(1, shots.length - 1));
         const r = CR.rng(sh.seed);
-        c.fillStyle = CR.col.ink;
+        c.fillStyle = INK;
         const pts = sh === cur && !sh.end ? sh.pts.concat([[sh.x, sh.y]]) : sh.pts;
         for (let j = 1; j < pts.length; j++) {
           const a = pts[j - 1], b = pts[j];
@@ -202,6 +204,7 @@
 
   /* ---------- Einstein: two light clocks ---------- */
   CR.exp.einstein = (fig) => {
+    const INK = CR.inkOf(fig);
     const cv = fig.querySelector('canvas'), out = fig.querySelector('.readout');
     const sl = fig.querySelector('[data-in="beta"]'), o = fig.querySelector('output');
     let goal = +sl.value, beta = goal, rest = { y: 0, dir: 1, ticks: 0 }, mov = { y: 0, dir: 1, ticks: 0, x: 0, trail: [], since: 1 }, seed = 3;
@@ -241,7 +244,7 @@
     function draw() {
       const c = v.ctx, G = geo();
       c.clearRect(0, 0, G.w, G.h);
-      c.fillStyle = CR.col.ink;
+      c.fillStyle = INK;
       c.globalAlpha = 0.18; c.fillRect(G.x0 - 36, G.base + 40, G.x1 - G.x0 + 72, 1);
       // the moving clock's light path, as a track
       const r = CR.rng(seed), fadeIn = Math.min(1, mov.since / 0.35), fadeOut = CR.clamp((G.x1 - G.x0 - mov.x) / 48, 0, 1), vis = fadeIn * fadeOut;
@@ -272,6 +275,7 @@
 
   /* ---------- LIGO: the last fifth of a second ---------- */
   CR.exp.ligo = (fig) => {
+    const INK = CR.inkOf(fig);
     const cv = fig.querySelector('canvas'), out = fig.querySelector('.readout');
     const bPlay = fig.querySelector('[data-act="play"]'), bSound = fig.querySelector('[data-act="sound"]');
     const SR = 4000, DUR = 0.23, SLOW = 12, FMAX = 250;
@@ -291,7 +295,7 @@
     function draw() {
       const c = v.ctx, w = v.w, h = v.h, i = Math.min(n - 1, Math.floor(pos * SR));
       c.clearRect(0, 0, w, h);
-      c.fillStyle = CR.col.ink; c.strokeStyle = CR.col.ink;
+      c.fillStyle = INK; c.strokeStyle = INK;
       const plotTop = h * 0.66, plotH = h * 0.24, mid = plotTop + plotH / 2;
       // the two black holes
       const bx = w * 0.25, by = h * 0.33, f = fS[i];
@@ -301,7 +305,7 @@
         [[36, -29 / 65], [29, 36 / 65]].forEach(([mass, arm]) => {
           const x = bx + Math.cos(a) * sep * arm, y = by + Math.sin(a) * sep * arm * 0.45, r = mass / 3.2;
           c.globalAlpha = 1; c.fillStyle = CR.col.panel; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill();
-          c.fillStyle = CR.col.ink; c.globalAlpha = 0.9; c.lineWidth = 1.3; c.stroke();
+          c.fillStyle = INK; c.globalAlpha = 0.9; c.lineWidth = 1.3; c.stroke();
         });
       } else {
         const r = 62 / 3.2, ring = 1 + 0.08 * hS[i];

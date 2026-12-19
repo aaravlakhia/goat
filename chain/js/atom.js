@@ -11,6 +11,7 @@
 
   /* ---------- Curie: 400 atoms and a half-life ---------- */
   CR.exp.curie = (fig) => {
+    const INK = CR.inkOf(fig);
     const cv = fig.querySelector('canvas'), out = fig.querySelector('.readout'), bStart = fig.querySelector('[data-act="start"]');
     const T = 4, LAM = Math.LN2 / T, END = 7 * T;
     let atoms = [], t = -1, hist = [], said = 0, film = null;
@@ -27,7 +28,7 @@
     function draw() {
       const c = v.ctx, w = v.w, h = v.h;
       c.clearRect(0, 0, w, h);
-      c.fillStyle = CR.col.ink; c.strokeStyle = CR.col.ink;
+      c.fillStyle = INK; c.strokeStyle = INK;
       if (film) c.drawImage(film.canvas, 0, 0, w, h);
       atoms.forEach((a) => CR.drop(c, a.x, a.y, a.alive ? 2 : 1.2, a.alive ? 0.9 : 0.22));
       // the graph
@@ -52,7 +53,7 @@
     const decayOne = (a) => {
       a.alive = false;
       const r = Math.random, ang = r() * TAU, len = 10 + r() * 14;
-      film.ctx.fillStyle = CR.col.ink;
+      film.ctx.fillStyle = INK;
       CR.track(film.ctx, a.x, a.y, a.x + Math.cos(ang) * len, a.y + Math.sin(ang) * len, r, { gap: 1.1, size: 1.35, alpha: 0.9 });
     };
     const report = () => {
@@ -91,6 +92,7 @@
 
   /* ---------- Rutherford: alpha particles at a gold foil ---------- */
   CR.exp.rutherford = (fig) => {
+    const INK = CR.inkOf(fig);
     const cv = fig.querySelector('canvas'), out = fig.querySelector('.readout');
     const mBtns = [...fig.querySelectorAll('[data-model]')], bRun = fig.querySelector('[data-act="run"]');
     let model = 'nucleus', run = false, ps = [], spawn = 0, fired = 0, turned = 0, back = 0, film = null, tick = 0;
@@ -99,7 +101,7 @@
     function draw() {
       const c = v.ctx, G = geo();
       c.clearRect(0, 0, G.w, G.h);
-      c.fillStyle = CR.col.ink; c.strokeStyle = CR.col.ink;
+      c.fillStyle = INK; c.strokeStyle = INK;
       if (film) c.drawImage(film.canvas, 0, 0, G.w, G.h);
       // the foil: a column of gold atoms
       for (let i = 0; i < G.n; i++) {
@@ -130,7 +132,7 @@
         }
       }
       fade(film, G.w, G.h, dt * 2.2);
-      film.ctx.fillStyle = CR.col.ink;
+      film.ctx.fillStyle = INK;
       for (let i = ps.length - 1; i >= 0; i--) {
         const p = ps[i], x0 = p.x, y0 = p.y;
         p.x += p.vx * dt; p.y += p.vy * dt;
@@ -163,6 +165,7 @@
 
   /* ---------- de Broglie: electrons through two slits, one at a time ---------- */
   CR.exp.debroglie = (fig) => {
+    const INK = CR.inkOf(fig);
     const cv = fig.querySelector('canvas'), out = fig.querySelector('.readout');
     const bOne = fig.querySelector('[data-act="one"]'), bStream = fig.querySelector('[data-act="stream"]'), bWatch = fig.querySelector('[data-act="watch"]');
     const BINS = 64;
@@ -178,7 +181,7 @@
     function draw() {
       const c = v.ctx, G = geo(), mid = (G.top + G.bot) / 2, half = (G.bot - G.top) / 2;
       c.clearRect(0, 0, G.w, G.h);
-      c.fillStyle = CR.col.ink;
+      c.fillStyle = INK;
       // gun and wall with two slits
       c.globalAlpha = 0.9; c.fillRect(G.gx, mid - 14, 34, 28); c.fillRect(G.gx + 34, mid - 5, 10, 10);
       if (flashT > 0) { c.globalAlpha = 0.25 * flashT; c.beginPath(); c.arc(G.gx + 50, mid, 14 * flashT, 0, TAU); c.fill(); CR.drop(c, G.gx + 50, mid, 5 * flashT, flashT); }
@@ -208,7 +211,7 @@
     }
     function land() {
       const G = geo(), u = sample(), y = (G.top + G.bot) / 2 + u * ((G.bot - G.top) / 2);
-      film.ctx.fillStyle = CR.col.ink;
+      film.ctx.fillStyle = INK;
       CR.drop(film.ctx, G.x0 + Math.random() * (G.x1 - G.x0), y, 1.3, 0.85);
       film.ctx.globalAlpha = 1;
       bins[CR.clamp(Math.floor(((u + 1) / 2) * BINS), 0, BINS - 1)]++;
@@ -241,6 +244,7 @@
 
   /* ---------- Meitner: a chain reaction with control rods ---------- */
   CR.exp.meitner = (fig) => {
+    const INK = CR.inkOf(fig);
     const cv = fig.querySelector('canvas'), out = fig.querySelector('.readout');
     const bFire = fig.querySelector('[data-act="fire"]'), bReset = fig.querySelector('[data-act="reset"]');
     const sl = fig.querySelector('[data-in="rods"]'), o = fig.querySelector('output');
@@ -263,10 +267,10 @@
     function draw() {
       const c = v.ctx, w = v.w, h = v.h;
       c.clearRect(0, 0, w, h);
-      c.fillStyle = CR.col.ink; c.strokeStyle = CR.col.ink;
+      c.fillStyle = INK; c.strokeStyle = INK;
       if (film) c.drawImage(film.canvas, 0, 0, w, h);
       nuc.forEach((n) => CR.drop(c, n.x, n.y, n.alive ? 2.7 : 1.2, n.alive ? 0.85 : 0.18));
-      rodRects().forEach((r) => { if (r.h < 1) return; c.globalAlpha = 1; c.fillStyle = CR.col.ground; c.fillRect(r.x, r.y, r.w, r.h); c.fillStyle = CR.col.ink; c.globalAlpha = 0.7; c.strokeRect(r.x + 0.5, r.y - 1, r.w - 1, r.h + 0.5); });
+      rodRects().forEach((r) => { if (r.h < 1) return; c.globalAlpha = 1; c.fillStyle = CR.col.ground; c.fillRect(r.x, r.y, r.w, r.h); c.fillStyle = INK; c.globalAlpha = 0.7; c.strokeRect(r.x + 0.5, r.y - 1, r.w - 1, r.h + 0.5); });
       c.globalAlpha = 0.95; c.lineWidth = 1.2;
       ns.forEach((n) => { c.globalAlpha = 0.14; c.beginPath(); c.arc(n.x, n.y, 6, 0, TAU); c.fill(); c.globalAlpha = 0.95; c.beginPath(); c.arc(n.x, n.y, 2.4, 0, TAU); c.stroke(); });
       c.globalAlpha = 0.8; c.font = CR.mono(11); c.textAlign = 'right'; c.textBaseline = 'alphabetic';
@@ -277,7 +281,7 @@
       depth = CR.follow(depth, depthGoal, dt, 6);
       const w = v.w, h = v.h, hit = Math.max(4.5, w * 0.0075), rr = rodRects();
       fade(film, w, h, dt * 0.8);
-      film.ctx.fillStyle = CR.col.ink;
+      film.ctx.fillStyle = INK;
       const born = [];
       for (let k = ns.length - 1; k >= 0; k--) {
         const n = ns[k];

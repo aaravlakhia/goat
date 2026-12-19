@@ -5,6 +5,7 @@
 
   /* ---------- Faraday: a magnet, a coil and a galvanometer ---------- */
   CR.exp.faraday = (fig) => {
+    const INK = CR.inkOf(fig);
     const cv = fig.querySelector('canvas'), out = fig.querySelector('.readout'), sl = fig.querySelector('[data-in="pos"]');
     sl.step = 1;
     let pos = +sl.value / 1000, goal = pos, touched = false, prevX = null, ang = 0, angV = 0, quiet = 0, said = '', drag = false, emfNow = 0;
@@ -19,7 +20,7 @@
     function draw() {
       const c = v.ctx, G = geo();
       c.clearRect(0, 0, G.w, G.h);
-      c.fillStyle = CR.col.ink; c.strokeStyle = CR.col.ink; c.lineWidth = 1.2;
+      c.fillStyle = INK; c.strokeStyle = INK; c.lineWidth = 1.2;
       // coil: back halves first, then the magnet, then the front halves
       const loops = 10, xs = [];
       for (let i = 0; i < loops; i++) xs.push(G.xc - G.cl / 2 + (i + 0.5) * (G.cl / loops));
@@ -31,7 +32,7 @@
       c.strokeRect(mx - G.ml / 2 + 0.5, G.y - G.mh / 2 + 0.5, G.ml - 1, G.mh - 1);
       c.font = CR.sans(Math.round(G.mh * 0.62), 700); c.textAlign = 'center'; c.textBaseline = 'middle';
       c.fillStyle = CR.col.panel; c.fillText('N', mx - G.ml / 4, G.y + 1);
-      c.fillStyle = CR.col.ink; c.fillText('S', mx + G.ml / 4, G.y + 1);
+      c.fillStyle = INK; c.fillText('S', mx + G.ml / 4, G.y + 1);
       if (!touched) { c.globalAlpha = 0.55; c.font = CR.mono(11); c.fillText('drag the magnet', mx, G.y + G.mh / 2 + 16); c.globalAlpha = 1; }
       c.globalAlpha = 0.85;
       xs.forEach((x) => { c.beginPath(); c.ellipse(x, G.y, G.cr * 0.32, G.cr, 0, -Math.PI / 2, Math.PI / 2); c.stroke(); });
@@ -97,6 +98,7 @@
 
   /* ---------- Maxwell: news of a moving charge, spreading at one speed ---------- */
   CR.exp.maxwell = (fig) => {
+    const INK = CR.inkOf(fig);
     const cv = fig.querySelector('canvas'), out = fig.querySelector('.readout');
     const bShake = fig.querySelector('[data-act="shake"]'), bJolt = fig.querySelector('[data-act="jolt"]');
     const CAP = 1500, hx = new Float32Array(CAP), hy = new Float32Array(CAP), ht = new Float64Array(CAP);
@@ -118,7 +120,7 @@
       home();
       const c = v.ctx, w = v.w, h = v.h, cs = speed(), Rm = Math.hypot(w, h);
       c.clearRect(0, 0, w, h);
-      c.strokeStyle = CR.col.ink; c.lineWidth = 1; c.globalAlpha = 0.6;
+      c.strokeStyle = INK; c.lineWidth = 1; c.globalAlpha = 0.6;
       for (let k = 0; k < 24; k++) {
         const a = (k / 24) * TAU + 0.07, ca = Math.cos(a), sa = Math.sin(a);
         c.beginPath();
@@ -129,9 +131,9 @@
         }
         c.stroke();
       }
-      c.globalAlpha = 1; c.fillStyle = CR.col.ink; c.beginPath(); c.arc(qx, qy, 7, 0, TAU); c.fill();
+      c.globalAlpha = 1; c.fillStyle = INK; c.beginPath(); c.arc(qx, qy, 7, 0, TAU); c.fill();
       c.fillStyle = CR.col.panel; c.fillRect(qx - 4, qy - 0.75, 8, 1.5); c.fillRect(qx - 0.75, qy - 4, 1.5, 8);
-      if (!touched) { c.font = CR.mono(11); c.textAlign = 'center'; const tw = c.measureText('drag the charge').width; c.fillStyle = CR.col.panel; c.globalAlpha = 0.92; c.fillRect(qx - tw / 2 - 6, qy + 16, tw + 12, 18); c.fillStyle = CR.col.ink; c.globalAlpha = 0.8; c.fillText('drag the charge', qx, qy + 29); c.globalAlpha = 1; }
+      if (!touched) { c.font = CR.mono(11); c.textAlign = 'center'; const tw = c.measureText('drag the charge').width; c.fillStyle = CR.col.panel; c.globalAlpha = 0.92; c.fillRect(qx - tw / 2 - 6, qy + 16, tw + 12, 18); c.fillStyle = INK; c.globalAlpha = 0.8; c.fillText('drag the charge', qx, qy + 29); c.globalAlpha = 1; }
     }
     const anim = CR.anim(cv, (dt) => {
       home(); t += dt;
@@ -167,6 +169,7 @@
   const colourName = (l) => (l < 380 ? 'ultraviolet' : l < 450 ? 'violet' : l < 495 ? 'blue' : l < 570 ? 'green' : l < 590 ? 'yellow' : l < 620 ? 'orange' : l <= 750 ? 'red' : 'infrared');
 
   CR.exp.bohr = (fig) => {
+    const INK = CR.inkOf(fig);
     const cv = fig.querySelector('canvas'), out = fig.querySelector('.readout');
     const btns = [...fig.querySelectorAll('[data-n]')];
     let n = 3, from = 3, prog = 1, lines = [], photon = null, eAng = 0;
@@ -184,7 +187,7 @@
     function draw() {
       const c = v.ctx, G = geo();
       c.clearRect(0, 0, G.w, G.h);
-      c.fillStyle = CR.col.ink; c.strokeStyle = CR.col.ink; c.lineWidth = 1;
+      c.fillStyle = INK; c.strokeStyle = INK; c.lineWidth = 1;
       const ease = prog < 1 ? 0.5 - Math.cos(Math.PI * prog) / 2 : 1, lev = from + (n - from) * ease;
       // orbits, radius growing as n²
       for (let k = 1; k <= 6; k++) { c.globalAlpha = k === n ? 0.7 : 0.22; c.beginPath(); c.arc(G.ox, G.oy, G.rmax * (k / 6) ** 2, 0, TAU); c.stroke(); }
@@ -207,7 +210,7 @@
       // the plate
       { const gr = c.createLinearGradient(G.px0, 0, G.px1, 0);
         for (let l = 380; l <= 700; l += 20) gr.addColorStop((l - 380) / 320, CR.wl(l));
-        c.globalAlpha = 0.13; c.fillStyle = gr; c.fillRect(G.px0, G.py, G.px1 - G.px0, G.ph); c.fillStyle = CR.col.ink; }
+        c.globalAlpha = 0.13; c.fillStyle = gr; c.fillRect(G.px0, G.py, G.px1 - G.px0, G.ph); c.fillStyle = INK; }
       c.globalAlpha = 0.4; c.strokeRect(G.px0 + 0.5, G.py + 0.5, G.px1 - G.px0 - 1, G.ph - 1);
       c.textAlign = 'center'; c.textBaseline = 'alphabetic';
       for (const l of [400, 500, 600, 700]) { const x = px(G, l); c.globalAlpha = 0.45; c.fillRect(Math.round(x), G.py + G.ph, 1, 5); c.globalAlpha = 0.6; c.fillText(`${l} nm`, CR.clamp(x, 32, G.w - 32), G.py + G.ph + 18); }
@@ -219,17 +222,17 @@
         c.globalAlpha = k; c.fillRect(Math.round(x) - 1.5, G.py + 2, 3, G.ph - 4);
         c.globalAlpha = 0.9; c.textAlign = 'center'; c.fillText(`${Math.round(ln.l)}`, x, G.py - 7);
       });
-      c.fillStyle = CR.col.ink;
+      c.fillStyle = INK;
       // the photon on its way
       if (photon) {
         const p = photon.p, onPlate = photon.l >= 380 && photon.l <= 700;
         const tx = onPlate ? px(G, photon.l) : photon.l < 380 ? -20 : G.w + 20, ty = onPlate ? G.py : G.py - 20;
         const sx = (G.lx0 + G.lx1) / 2, sy = ly(G, photon.to), x = sx + (tx - sx) * p, y = sy + (ty - sy) * p;
         const dx = tx - sx, dy = ty - sy, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
-        c.strokeStyle = onPlate ? CR.wl(photon.l) : CR.col.ink;
+        c.strokeStyle = onPlate ? CR.wl(photon.l) : INK;
         c.globalAlpha = onPlate ? 1 : 0.55; c.lineWidth = 2; c.beginPath();
         for (let i = 0; i <= 30; i++) { const u = i / 30 - 0.5, wob = Math.sin(u * 30) * 4 * (1 - Math.abs(u) * 2); const qx = x + (dx / L) * u * 40 + nx * wob, qy = y + (dy / L) * u * 40 + ny * wob; if (i) c.lineTo(qx, qy); else c.moveTo(qx, qy); }
-        c.stroke(); c.strokeStyle = CR.col.ink;
+        c.stroke(); c.strokeStyle = INK;
       }
       c.globalAlpha = 1;
     }
@@ -270,6 +273,7 @@
     benzene: { name: 'Benzene', range: [500, 645], st: [[606, 0.12], [849, 0.06], [992, 1], [1178, 0.18], [1586, 0.1], [3062, 0.55]], anti: [[992, 0.12]] },
   };
   CR.exp.raman = (fig) => {
+    const INK = CR.inkOf(fig);
     const cv = fig.querySelector('canvas'), out = fig.querySelector('.readout');
     const bExp = fig.querySelector('[data-act="expose"]'), sBtns = [...fig.querySelectorAll('[data-sample]')];
     const K0 = 1e7 / 532;
@@ -288,21 +292,21 @@
       const c = v.ctx, G = geo();
       if (!plate) newPlate();
       c.clearRect(0, 0, G.w, G.h);
-      c.fillStyle = CR.col.ink; c.strokeStyle = CR.col.ink; c.lineWidth = 1;
+      c.fillStyle = INK; c.strokeStyle = INK; c.lineWidth = 1;
       // laser, sample, the light going to the plate
       const sy = G.h * 0.22, cx = G.w * 0.5;
       c.globalAlpha = 0.9; c.fillRect(G.w * 0.06, sy - 9, G.w * 0.12, 18);
-      c.fillStyle = CR.wl(532); c.globalAlpha = 1; c.fillRect(G.w * 0.18 - 4, sy - 4, 4, 8); c.fillStyle = CR.col.ink;
+      c.fillStyle = CR.wl(532); c.globalAlpha = 1; c.fillRect(G.w * 0.18 - 4, sy - 4, 4, 8); c.fillStyle = INK;
       c.globalAlpha = 0.6; c.font = CR.mono(11); c.textAlign = 'left'; c.textBaseline = 'alphabetic';
       c.fillText('laser, 532 nm', G.w * 0.06, sy - 16);
       { const on = t >= 0 && !done; c.fillStyle = CR.wl(532);
         if (on) { c.globalAlpha = 0.18; c.fillRect(G.w * 0.18, sy - 4, cx - 18 - G.w * 0.18, 8); }
-        c.globalAlpha = on ? 1 : 0.45; c.fillRect(G.w * 0.18, sy - 1, cx - 18 - G.w * 0.18, 2); c.fillStyle = CR.col.ink; }
+        c.globalAlpha = on ? 1 : 0.45; c.fillRect(G.w * 0.18, sy - 1, cx - 18 - G.w * 0.18, 2); c.fillStyle = INK; }
       c.globalAlpha = 0.6; c.strokeRect(cx - 18.5, sy - 18.5, 36, 36);
       { const nm = SAMPLES[key].name.toLowerCase(), tw = c.measureText(nm).width, lw = c.measureText('laser, 532 nm').width;
         if (cx - tw / 2 > G.w * 0.06 + lw + 12) { c.textAlign = 'center'; c.fillText(nm, cx, sy - 26); }
         else { c.textAlign = 'left'; c.fillText(nm, cx + 10, sy + 40); c.textAlign = 'center'; } }
-      if (t >= 0 && !done) { const r = CR.rng(seed++); c.fillStyle = CR.wl(532); for (let i = 0; i < 26; i++) CR.drop(c, cx + (r() - 0.5) * 30, sy + (r() - 0.5) * 30, 0.6 + r() * 0.9, 0.3 + r() * 0.6); c.fillStyle = CR.col.ink; }
+      if (t >= 0 && !done) { const r = CR.rng(seed++); c.fillStyle = CR.wl(532); for (let i = 0; i < 26; i++) CR.drop(c, cx + (r() - 0.5) * 30, sy + (r() - 0.5) * 30, 0.6 + r() * 0.9, 0.3 + r() * 0.6); c.fillStyle = INK; }
       c.globalAlpha = 0.3; c.setLineDash([2, 4]); c.beginPath(); c.moveTo(cx, sy + 18); c.lineTo(cx, G.py - 8); c.stroke(); c.setLineDash([]);
       // plate
       c.globalAlpha = 0.07; c.fillRect(G.x0, G.py, G.x1 - G.x0, G.ph);

@@ -26,6 +26,12 @@
       <button type="button" class="btn" data-act="whole">Show the whole photograph</button>
       <button type="button" class="btn" data-act="reset" hidden>Clear</button>
     </div>
+    <ul class="key" aria-label="Colours in the chamber">
+      <li style="--accent: var(--motion)">Motion and gravity</li>
+      <li style="--accent: var(--em)">Electricity and light</li>
+      <li style="--accent: var(--atom)">The atom</li>
+      <li style="--accent: var(--quantum)">Quantum</li>
+    </ul>
     <p class="rodnote" hidden>Pick a discovery to push a rod into it. A rod soaks up whatever reaches it, so nothing that needed it can fire. This shows what these twelve leaned on, not what history would have done: someone else might have got there.</p>
     <p class="status" role="status"></p>
   </div>
@@ -38,11 +44,11 @@
 
 <main>
 
-<section class="ch" id="galileo" data-year="1638" data-lane="0.34" data-short="Galileo" aria-labelledby="galileo-h">
+<section class="ch" id="galileo" data-field="motion" data-year="1638" data-lane="0.34" data-short="Galileo" aria-labelledby="galileo-h">
   <div class="ch-in">
     <p class="side-h">Arrived</p>
     <ul class="arrived">
-      <li data-from="aristotle" data-year="1600" data-lane="0.34" data-short="Aristotle" data-outside><span class="who">Aristotle, about 350 BC</span> <span class="why">Heavy things fall faster. For nearly two thousand years most scholars took his word for it.</span></li>
+      <li data-from="aristotle" data-field="motion" data-year="1600" data-lane="0.34" data-short="Aristotle" data-outside><span class="who">Aristotle, about 350 BC</span> <span class="why">Heavy things fall faster. For nearly two thousand years most scholars took his word for it.</span></li>
     </ul>
   </div>
   <div class="ch-main">
@@ -66,7 +72,7 @@
   <div class="ch-out"><p class="side-h">Set off</p><ul class="setoff"></ul></div>
 </section>
 
-<section class="ch" id="newton" data-year="1687" data-lane="0.2" data-short="Newton" aria-labelledby="newton-h">
+<section class="ch" id="newton" data-field="motion" data-year="1687" data-lane="0.2" data-short="Newton" aria-labelledby="newton-h">
   <div class="ch-in">
     <p class="side-h">Arrived</p>
     <ul class="arrived">
@@ -93,11 +99,11 @@
   <div class="ch-out"><p class="side-h">Set off</p><ul class="setoff"></ul></div>
 </section>
 
-<section class="ch" id="faraday" data-year="1831" data-lane="0.62" data-short="Faraday" aria-labelledby="faraday-h">
+<section class="ch" id="faraday" data-field="em" data-year="1831" data-lane="0.62" data-short="Faraday" aria-labelledby="faraday-h">
   <div class="ch-in">
     <p class="side-h">Arrived</p>
     <ul class="arrived">
-      <li data-from="oersted" data-year="1820" data-lane="1.08" data-short="Ørsted" data-outside><span class="who">Hans Christian Ørsted, 1820</span> <span class="why">A current in a wire turns a compass needle lying beside it.</span></li>
+      <li data-from="oersted" data-field="em" data-year="1820" data-lane="1.08" data-short="Ørsted" data-outside><span class="who">Hans Christian Ørsted, 1820</span> <span class="why">A current in a wire turns a compass needle lying beside it.</span></li>
     </ul>
   </div>
   <div class="ch-main">
@@ -120,7 +126,7 @@
   <div class="ch-out"><p class="side-h">Set off</p><ul class="setoff"></ul></div>
 </section>
 
-<section class="ch" id="maxwell" data-year="1865" data-lane="0.5" data-short="Maxwell" aria-labelledby="maxwell-h">
+<section class="ch" id="maxwell" data-field="em" data-year="1865" data-lane="0.5" data-short="Maxwell" aria-labelledby="maxwell-h">
   <div class="ch-in">
     <p class="side-h">Arrived</p>
     <ul class="arrived">
@@ -147,11 +153,11 @@
   <div class="ch-out"><p class="side-h">Set off</p><ul class="setoff"></ul></div>
 </section>
 
-<section class="ch" id="curie" data-year="1898" data-lane="0.86" data-short="Curie" aria-labelledby="curie-h">
+<section class="ch" id="curie" data-field="atom" data-year="1898" data-lane="0.86" data-short="Curie" aria-labelledby="curie-h">
   <div class="ch-in">
     <p class="side-h">Arrived</p>
     <ul class="arrived">
-      <li data-from="becquerel" data-year="1896" data-lane="1.08" data-short="Becquerel" data-outside><span class="who">Henri Becquerel, 1896</span> <span class="why">Uranium fogs a photographic plate wrapped in black paper.</span></li>
+      <li data-from="becquerel" data-field="atom" data-year="1896" data-lane="1.08" data-short="Becquerel" data-outside><span class="who">Henri Becquerel, 1896</span> <span class="why">Uranium fogs a photographic plate wrapped in black paper.</span></li>
     </ul>
   </div>
   <div class="ch-main">
@@ -173,7 +179,7 @@
   <div class="ch-out"><p class="side-h">Set off</p><ul class="setoff"></ul></div>
 </section>
 
-<section class="ch" id="einstein" data-year="1905" data-lane="0.3" data-short="Einstein" aria-labelledby="einstein-h">
+<section class="ch" id="einstein" data-field="motion" data-year="1905" data-lane="0.3" data-short="Einstein" aria-labelledby="einstein-h">
   <div class="ch-in">
     <p class="side-h">Arrived</p>
     <ul class="arrived">
@@ -202,7 +208,7 @@
   <div class="ch-out"><p class="side-h">Set off</p><ul class="setoff"></ul></div>
 </section>
 
-<section class="ch" id="rutherford" data-year="1911" data-lane="0.72" data-short="Rutherford" aria-labelledby="rutherford-h">
+<section class="ch" id="rutherford" data-field="atom" data-year="1911" data-lane="0.72" data-short="Rutherford" aria-labelledby="rutherford-h">
   <div class="ch-in">
     <p class="side-h">Arrived</p>
     <ul class="arrived">
@@ -232,7 +238,7 @@
   <div class="ch-out"><p class="side-h">Set off</p><ul class="setoff"></ul></div>
 </section>
 
-<section class="ch" id="bohr" data-year="1913" data-lane="0.9" data-short="Bohr" aria-labelledby="bohr-h">
+<section class="ch" id="bohr" data-field="quantum" data-year="1913" data-lane="0.9" data-short="Bohr" aria-labelledby="bohr-h">
   <div class="ch-in">
     <p class="side-h">Arrived</p>
     <ul class="arrived">
@@ -261,7 +267,7 @@
   <div class="ch-out"><p class="side-h">Set off</p><ul class="setoff"></ul></div>
 </section>
 
-<section class="ch" id="debroglie" data-year="1924" data-lane="0.6" data-short="de Broglie" aria-labelledby="debroglie-h">
+<section class="ch" id="debroglie" data-field="quantum" data-year="1924" data-lane="0.6" data-short="de Broglie" aria-labelledby="debroglie-h">
   <div class="ch-in">
     <p class="side-h">Arrived</p>
     <ul class="arrived">
@@ -291,7 +297,7 @@
   <div class="ch-out"><p class="side-h">Set off</p><ul class="setoff"></ul></div>
 </section>
 
-<section class="ch" id="raman" data-year="1928" data-lane="0.44" data-short="Raman" aria-labelledby="raman-h">
+<section class="ch" id="raman" data-field="em" data-year="1928" data-lane="0.44" data-short="Raman" aria-labelledby="raman-h">
   <div class="ch-in">
     <p class="side-h">Arrived</p>
     <ul class="arrived">
@@ -323,7 +329,7 @@
   <div class="ch-out"><p class="side-h">Set off</p><ul class="setoff"></ul></div>
 </section>
 
-<section class="ch" id="meitner" data-year="1938" data-lane="0.78" data-short="Meitner" aria-labelledby="meitner-h">
+<section class="ch" id="meitner" data-field="atom" data-year="1938" data-lane="0.78" data-short="Meitner" aria-labelledby="meitner-h">
   <div class="ch-in">
     <p class="side-h">Arrived</p>
     <ul class="arrived">
@@ -354,7 +360,7 @@
   <div class="ch-out"><p class="side-h">Set off</p><ul class="setoff"></ul></div>
 </section>
 
-<section class="ch" id="ligo" data-year="2015" data-lane="0.3" data-short="LIGO" aria-labelledby="ligo-h">
+<section class="ch" id="ligo" data-field="motion" data-year="2015" data-lane="0.3" data-short="LIGO" aria-labelledby="ligo-h">
   <div class="ch-in">
     <p class="side-h">Arrived</p>
     <ul class="arrived">

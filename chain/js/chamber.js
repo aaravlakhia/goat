@@ -22,13 +22,13 @@
     /* ---------- the chain, read from the page ---------- */
     const N = {}, E = [], real = [];
     document.querySelectorAll('section.ch').forEach((s) => {
-      const n = { id: s.id, year: +s.dataset.year, lane: +s.dataset.lane, name: s.dataset.short,
+      const n = { id: s.id, year: +s.dataset.year, lane: +s.dataset.lane, name: s.dataset.short, field: s.dataset.field,
         find: (s.querySelector('.ch-find') || {}).textContent || '', ins: [], outs: [], sec: s };
       N[n.id] = n; real.push(n);
     });
     real.forEach((n) => n.sec.querySelectorAll('.arrived li[data-from]').forEach((li) => {
       const f = li.dataset.from;
-      if (!N[f]) N[f] = { id: f, year: +li.dataset.year, lane: +li.dataset.lane, name: li.dataset.short, outside: true, ins: [], outs: [] };
+      if (!N[f]) N[f] = { id: f, year: +li.dataset.year, lane: +li.dataset.lane, name: li.dataset.short, field: li.dataset.field, outside: true, ins: [], outs: [] };
       const e = { from: N[f], to: n, peak: li.dataset.peak != null ? +li.dataset.peak : null, i: E.length };
       E.push(e); N[f].outs.push(e); n.ins.push(e);
     }));
@@ -41,6 +41,8 @@
       E.push(e); src.outs.push(e);
     });
     const ordered = Object.values(N).sort((a, b) => a.year - b.year);
+    // Each branch of physics has its own colour, as in a false-colour bubble-chamber print.
+    Object.values(N).forEach((n) => { n.col = CR.field(n.field); });
 
     // The "Set off" lists in each chapter come from the same links.
     real.forEach((n) => {
@@ -146,15 +148,16 @@
 
     function advance(to, quiet) {
       const c = film.ctx;
-      c.fillStyle = CR.col.ink;
       for (const e of E) {
         if (!fired[e.from.id] || to <= e.from.year) continue;
+        c.fillStyle = e.from.col;
         const u = Math.min(1, (to - e.from.year) / (e.to.year - e.from.year));
         while (e.k < e.drops.length && e.drops[e.k].u <= u) { const d = e.drops[e.k++]; CR.drop(c, d.x, d.y, d.r, d.a); }
       }
       for (const n of real) {
         if (n.done || !fired[n.id] || to < n.year) continue;
         n.done = true;
+        c.fillStyle = n.col;
         for (const d of n.star) CR.drop(c, d.x, d.y, d.r, d.a);
         if (!quiet) onFire(n);
       }
@@ -203,7 +206,8 @@
       // nuclei
       for (const n of real) {
         const p = n.p;
-        if (n.done) { CR.drop(c, p.x, p.y, 2.2, 1); continue; }
+        c.fillStyle = n.col; c.strokeStyle = n.col;
+        if (n.done) { c.globalAlpha = 0.18; c.beginPath(); c.arc(p.x, p.y, 7, 0, 6.2832); c.fill(); CR.drop(c, p.x, p.y, 2.4, 1); continue; }
         const dark = clock != null && clock >= n.year;
         c.globalAlpha = dark ? 0.45 : 0.85; c.lineWidth = 1.2;
         c.beginPath(); c.arc(p.x, p.y, 6.5, 0, 6.2832); c.stroke();
@@ -221,6 +225,7 @@
           c.fillStyle = CR.col.ink;
         }
       }
+      c.fillStyle = CR.col.ink; c.strokeStyle = CR.col.ink;
 
       // now
       if (running && clock != null && clock <= T1 + 2) {
@@ -241,6 +246,7 @@
     function onFire(n) {
       flash = CR.reduced ? 0 : 1;
       ro.box.hidden = false;
+      ro.box.style.setProperty('--accent', n.col);
       ro.year.textContent = String(n.year);
       ro.name.textContent = n.name;
       ro.find.textContent = n.find;
@@ -256,6 +262,7 @@
       const lit = real.filter((n) => fired[n.id]), dark = real.filter((n) => !fired[n.id]);
       const burst = lit.filter((n) => n.year >= 1898 && n.year <= 1938).length;
       ro.box.hidden = false;
+      ro.box.style.removeProperty('--accent');
       ro.year.textContent = 'The whole photograph';
       ro.name.textContent = `${lit.length} of 12`;
       if (!dark.length) {
@@ -328,6 +335,7 @@
       b.innerHTML = `<span class="nm"></span><span class="yr"></span>`;
       b.querySelector('.nm').textContent = n.name;
       b.querySelector('.yr').textContent = n.year;
+      b.style.setProperty('--accent', n.col);
       b.addEventListener('click', () => go(n));
       nav.append(b);
       return b;
@@ -337,6 +345,7 @@
       const s = document.createElement('span');
       s.className = 'node is-out'; s.setAttribute('aria-hidden', 'true');
       s.textContent = `${n.name} ${n.year}`;
+      s.style.setProperty('--accent', n.col);
       nav.append(s);
       return { n, el: s };
     });

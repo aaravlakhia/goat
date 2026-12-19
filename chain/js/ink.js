@@ -11,11 +11,15 @@
   CR.col = {};
   CR.readColors = () => {
     const cs = getComputedStyle(document.documentElement);
-    for (const k of ['ground', 'panel', 'ink', 'dim', 'faint']) CR.col[k] = cs.getPropertyValue('--' + k).trim();
+    for (const k of ['ground', 'panel', 'ink', 'dim', 'faint', 'motion', 'em', 'atom', 'quantum']) CR.col[k] = cs.getPropertyValue('--' + k).trim();
   };
 
   // Labels inside the experiments are set a size up from the code that asks for them,
   // so they still read on a classroom projector.
+  // The colour of a branch of physics, and the colour an experiment draws in.
+  CR.field = (f) => CR.col[f] || CR.col.ink;
+  CR.inkOf = (el) => { const s = el.closest('[data-field]'); return s ? CR.field(s.dataset.field) : CR.col.ink; };
+
   CR.mono = (px) => `400 ${Math.round(px * 1.2)}px "IBM Plex Mono", ui-monospace, monospace`;
 
   // The colour of light of wavelength l nanometres, as near as a screen can show it.
@@ -186,6 +190,17 @@
       side.prepend(y);
     });
 
+    const fieldOf = {};
+    document.querySelectorAll('section.ch[data-field]').forEach((sec) => { fieldOf[sec.id] = sec.dataset.field; });
+    document.querySelectorAll('li[data-from]').forEach((li) => {
+      const f = li.dataset.field || fieldOf[li.dataset.from];
+      if (f) li.style.setProperty('--accent', `var(--${f})`);
+    });
+    document.querySelectorAll('.setoff a[href^="#"]').forEach((a) => {
+      const f = fieldOf[a.getAttribute('href').slice(1)];
+      if (f) a.closest('li').style.setProperty('--accent', `var(--${f})`);
+    });
+
     rail();
   }
 
@@ -203,6 +218,7 @@
       a.href = '#' + s.id; a.className = 'rail-dot';
       a.setAttribute('aria-label', `${s.dataset.short}, ${s.dataset.year}`);
       a.dataset.tip = `${s.dataset.short} ${s.dataset.year}`;
+      if (s.dataset.field) a.style.setProperty('--accent', `var(--${s.dataset.field})`);
       li.append(a); ol.append(li); return a;
     });
     document.body.append(nav);
@@ -213,6 +229,7 @@
       links.forEach((a, k) => { a.classList.toggle('is-past', k <= i); if (k === i) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
       const s = secs[Math.max(0, i)];
       yr.textContent = i < 0 ? '' : s.dataset.year; nm.textContent = i < 0 ? '' : s.dataset.short;
+      nav.style.setProperty('--accent', i < 0 ? 'var(--ink)' : `var(--${s.dataset.field})`);
       nav.style.setProperty('--done', `${((i + 1) / secs.length) * 100}%`);
     };
     const pick = () => {
