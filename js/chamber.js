@@ -69,9 +69,12 @@
     /* ---------- geometry ---------- */
     let W = 0, H = 0, vert = false, m = { l: 56, r: 40, t: 48, b: 56 }, film = null, gap = [0, 0];
     const setMode = () => {
-      vert = innerWidth < 1000 || innerHeight < 600 || innerHeight > innerWidth * 1.05;
+      vert = innerWidth < 1100 || innerHeight < 600 || innerHeight > innerWidth * 1.05;
       ch.classList.toggle('is-v', vert);
       ch.classList.toggle('is-h', !vert);
+      // The readout lives in the panel beside the plate on wide screens, and in the chamber's gap on narrow ones.
+      const home = vert ? stage : intro;
+      if (ro.box.parentNode !== home) home.append(ro.box);
     };
     setMode();
     const P = (year, lane) => {
@@ -366,13 +369,8 @@
     function placeLabels() {
       const sr = stage.getBoundingClientRect();
       const obst = [];
-      if (!vert) {
-        const ir = intro.getBoundingClientRect();
-        obst.push({ x: ir.left - sr.left - 8, y: ir.top - sr.top - 8, w: ir.width + 16, h: ir.height + 16 });
-        obst.push({ x: gap[0] - 8, y: H * 0.62, w: gap[1] + 16, h: H * 0.38 });
-      } else {
-        obst.push({ x: 0, y: gap[0], w: W, h: gap[1] });
-      }
+      if (vert) obst.push({ x: 0, y: gap[0], w: W, h: gap[1] });
+      void sr;
       real.forEach((n) => obst.push({ x: n.p.x - 13, y: n.p.y - 13, w: 26, h: 26 }));
       const over = (a, b) => Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
       const crowd = (n) => real.filter((o) => o !== n && Math.hypot(o.p.x - n.p.x, o.p.y - n.p.y) < 90).length;
@@ -405,7 +403,7 @@
     /* ---------- layout ---------- */
     function relayout() {
       W = v.w; H = v.h;
-      m = vert ? { l: 34, r: 34, t: 36, b: 36 } : { l: 56, r: 44, t: 52, b: 56 };
+      m = vert ? { l: 34, r: 34, t: 36, b: 36 } : { l: 44, r: 48, t: 46, b: 52 };
       const a = along(P(1697, 0)), b = along(P(1818, 0));
       gap = [a, b - a];
       ch.style.setProperty('--gap-a', a + 'px');
