@@ -1,6 +1,6 @@
 # The Shape of Numbers
 
-> Also in this repository: **[Chain Reaction](physics/)**, twelve physicists, twelve discoveries and twelve live experiments.
+> Also in this repository: **[Chain Reaction](chain/)**, twelve discoveries in physics set at their true distance in time, each one firing only when the ideas it needed have reached it. An earlier version is in [`physics/`](physics/).
 
 Six live, interactive experiments in mathematics. Each one turns a short equation into a picture that is computed on your device as you watch.
 
