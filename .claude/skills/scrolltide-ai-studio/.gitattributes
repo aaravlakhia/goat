@@ -1,0 +1,2 @@
+library/*.md -text
+library/INDEX.md text eol=lf
