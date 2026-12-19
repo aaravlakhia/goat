@@ -3,568 +3,440 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The Shape of Numbers</title>
-<meta name="description" content="Six live, interactive experiments in mathematics: the Mandelbrot set, Fourier circles, chaos, the golden angle, prime spirals, and finding π by chance.">
+<title>Chain Reaction</title>
+<meta name="description" content="Twelve discoveries in physics, from 1638 to 2015, set at their true distance in time. Each one fires only when the ideas it needed have reached it.">
+<meta name="theme-color" content="#0b0d14">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
-<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=STIX+Two+Text:ital,wght@0,400;1,400&amp;display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+<a class="skip" href="#galileo">Skip to the first discovery</a>
 
-<a class="skip" href="#mandelbrot">Skip to the first experiment</a>
-
-<header class="masthead">
-  <div class="masthead-inner">
-    <a class="wordmark" href="#top">The Shape <i>of</i> Numbers</a>
-    <nav aria-label="Experiments">
-      <ol>
-        <li><a class="navlink" href="#mandelbrot"><span class="num">§1</span>Mandelbrot</a></li>
-        <li><a class="navlink" href="#fourier"><span class="num">§2</span>Fourier</a></li>
-        <li><a class="navlink" href="#chaos"><span class="num">§3</span>Chaos</a></li>
-        <li><a class="navlink" href="#sunflower"><span class="num">§4</span>Sunflower</a></li>
-        <li><a class="navlink" href="#primes"><span class="num">§5</span>Primes</a></li>
-        <li><a class="navlink" href="#buffon"><span class="num">§6</span>π by chance</a></li>
-      </ol>
-    </nav>
+<header class="chamber" id="chamber">
+  <div class="intro">
+    <h1>Chain Reaction</h1>
+    <p class="lede">Twelve discoveries in physics, set at their true distance in time. Each one can only happen once every idea it needed has reached it.</p>
+    <p class="spark">The first neutron is a mistake. Aristotle, about 350 BC: heavy things fall faster. Galileo set out to prove him wrong.</p>
+    <div class="controls">
+      <button type="button" class="btn btn-fire" data-act="fire">Fire the first neutron</button>
+      <button type="button" class="btn" data-act="rods" aria-pressed="false">Control rods</button>
+      <button type="button" class="btn" data-act="whole">Show the whole photograph</button>
+      <button type="button" class="btn" data-act="reset" hidden>Clear</button>
+    </div>
+    <ul class="key" aria-label="Colours in the chamber">
+      <li style="--accent: var(--motion)">Motion and gravity</li>
+      <li style="--accent: var(--em)">Electricity and light</li>
+      <li style="--accent: var(--atom)">The atom</li>
+      <li style="--accent: var(--quantum)">Quantum</li>
+    </ul>
+    <p class="rodnote" hidden>Pick a discovery to push a rod into it. A rod soaks up whatever reaches it, so nothing that needed it can fire. This shows what these twelve leaned on, not what history would have done: someone else might have got there.</p>
+    <p class="status" role="status"></p>
+  </div>
+  <div class="stage">
+    <canvas class="film" aria-hidden="true"></canvas>
+    <div class="readout" aria-hidden="true"><span class="ro-year"></span><span class="ro-name"></span><span class="ro-find"></span><span class="ro-next"></span></div>
+    <nav class="nodes" aria-label="The twelve discoveries"></nav>
   </div>
 </header>
 
-<main class="page" id="top">
-  <div class="wrap">
+<main>
 
-    <!-- ============ Hero ============ -->
-    <section class="hero" aria-labelledby="title">
-      <div class="hero-copy">
-        <p class="kicker label">Six live experiments in mathematics</p>
-        <h1 id="title">The Shape <i>of</i> Numbers</h1>
-        <p class="lede">A few symbols on a page can hide a whole world. Here are six short pieces of math. Each one draws something nobody could draw by hand: an infinitely detailed coastline, a picture made of spinning circles, a butterfly of chaos, a sunflower, a spiral of primes, and π falling out of a pile of needles.</p>
-        <p class="hero-note"><span class="label">Live</span><span>Nothing on this page is an image or a video. Every picture is being calculated on your device as you watch.</span></p>
-        <div class="hero-actions">
-          <a class="cta cta--solid" href="#mandelbrot">Start exploring <span aria-hidden="true">↓</span></a>
-          <a class="cta" href="#colophon">How it was made</a>
-        </div>
-      </div>
-
-      <figure class="fig">
-        <div class="plate">
-          <div class="stage" id="hero-stage">
-            <canvas id="hero-canvas" role="img" aria-label="An animated zoom into Seahorse Valley on the edge of the Mandelbrot set, showing spirals of blue, white, yellow and red."></canvas>
-          </div>
-          <div class="readout" aria-live="off">
-            <span>zoom <b id="hero-zoom">×1</b></span>
-            <span>iterations <b id="hero-iter">140</b></span>
-            <span>center <b id="hero-center">−0.6 + 0i</b></span>
-            <button class="btn" id="hero-play" type="button" style="margin-left:auto">Pause</button>
-          </div>
-        </div>
-        <figcaption><b>Plate 0.</b> A continuous dive into Seahorse Valley, on the edge of the Mandelbrot set. At its deepest the view is about 15,000 times narrower than the whole set.</figcaption>
-      </figure>
-    </section>
-
-    <!-- ============ Contents ============ -->
-    <section class="contents" aria-labelledby="contents-title">
-      <div class="contents-head">
-        <h2 class="label" id="contents-title">Contents</h2>
-        <p>Every experiment is interactive. Tap, drag and slide.</p>
-      </div>
-      <ol class="toc">
-        <li><a href="#mandelbrot">
-          <span class="toc-top"><span class="toc-num">§1</span><span class="toc-eq"><var>z</var> ↦ <var>z</var>² + <var>c</var></span></span>
-          <span class="toc-title">The Mandelbrot Set</span>
-          <span class="toc-desc">Infinite detail from one line of algebra.</span>
-        </a></li>
-        <li><a href="#fourier">
-          <span class="toc-top"><span class="toc-num">§2</span><span class="toc-eq">Σ <var>c<sub>n</sub></var><var>e</var><sup><var>int</var></sup></span></span>
-          <span class="toc-title">Drawing with Circles</span>
-          <span class="toc-desc">Any shape, rebuilt from spinning wheels.</span>
-        </a></li>
-        <li><a href="#chaos">
-          <span class="toc-top"><span class="toc-num">§3</span><span class="toc-eq"><var>σ</var>(<var>y</var> − <var>x</var>)</span></span>
-          <span class="toc-title">The Butterfly Effect</span>
-          <span class="toc-desc">Why a tiny error ruins next week's forecast.</span>
-        </a></li>
-        <li><a href="#sunflower">
-          <span class="toc-top"><span class="toc-num">§4</span><span class="toc-eq">137.508°</span></span>
-          <span class="toc-title">The Sunflower's Secret</span>
-          <span class="toc-desc">The most irrational angle in nature.</span>
-        </a></li>
-        <li><a href="#primes">
-          <span class="toc-top"><span class="toc-num">§5</span><span class="toc-eq">(<var>p</var>, <var>p</var>)</span></span>
-          <span class="toc-title">Spirals of Primes</span>
-          <span class="toc-desc">Hidden order in random-looking numbers.</span>
-        </a></li>
-        <li><a href="#buffon">
-          <span class="toc-top"><span class="toc-num">§6</span><span class="toc-eq">2<var>N</var> ⁄ <var>C</var></span></span>
-          <span class="toc-title">Finding π by Chance</span>
-          <span class="toc-desc">Estimating π by dropping needles.</span>
-        </a></li>
-      </ol>
-    </section>
-
-    <!-- ============ §1 Mandelbrot ============ -->
-    <section class="exp" id="mandelbrot" aria-labelledby="mandelbrot-title">
-      <header class="exp-head">
-        <div>
-          <p class="exp-num label">§1 · Fractals</p>
-          <h2 id="mandelbrot-title">The Mandelbrot Set</h2>
-          <p class="byline">Benoît Mandelbrot · IBM · 1980</p>
-        </div>
-        <p class="equation" aria-label="z maps to z squared plus c"><var>z</var> ↦ <var>z</var><sup>2</sup> + <var>c</var></p>
-      </header>
-
-      <div class="exp-body">
-        <div class="exp-text">
-          <p>Pick a point <var>c</var> on the plane. Start with <var>z</var> = 0, then keep replacing <var>z</var> with <var>z</var>² + <var>c</var>. For some points the numbers stay small forever. Those points make up the Mandelbrot set, shown here in black.</p>
-          <p>For every other point, the numbers eventually rush off toward infinity. The color shows how many steps that took. The edge between the two is infinitely detailed: zoom in anywhere along it and you find spirals, seahorses, lightning bolts and tiny copies of the whole set. Nobody designed any of it. It all comes from one line of algebra.</p>
-
-          <div class="tryit">
-            <h3 class="label">Try this</h3>
-            <ul>
-              <li>Tap or click anywhere on the plate to zoom in there. Drag with a mouse to move around.</li>
-              <li>With a mouse, hover over a point to see its orbit, the path <var>z</var> takes as the rule repeats. Inside the set the orbit circles forever. Outside, it escapes.</li>
-              <li>Press <b>A tiny copy</b> to find a miniature Mandelbrot set hiding on the needle to the left.</li>
-            </ul>
-          </div>
-
-          <details class="math">
-            <summary>The math behind it</summary>
-            <div class="math-body">
-              <p><b>Why stop at 2?</b> Once |<var>z</var>| is bigger than 2, squaring it always makes it grow faster than adding <var>c</var> can pull it back, so it is certain to escape. The program can stop counting there.</p>
-              <p><b>Smooth colors.</b> Counting whole steps gives hard color bands. The shader uses a fractional count, <var>n</var> + 1 − log₂(ln |<var>z</var>|), which blends one band into the next.</p>
-              <p><b>Why the zoom stops.</b> Graphics cards use 32-bit numbers with about 7 significant digits. Past roughly 25,000× zoom, neighboring pixels round to the same number and the picture turns to blocks. Deep-zoom videos use special software with hundreds of digits.</p>
-            </div>
-          </details>
-        </div>
-
-        <figure class="fig">
-          <div class="plate">
-            <div class="stage stage--grab" id="mandel-stage" tabindex="0" aria-label="Mandelbrot explorer. Click to zoom in. Arrow keys move, plus and minus keys zoom." aria-describedby="mandel-status">
-              <canvas id="mandel-canvas"></canvas>
-              <canvas id="mandel-overlay" class="overlay" aria-hidden="true"></canvas>
-            </div>
-            <div class="readout">
-              <span>zoom <b id="mandel-zoom">×1</b></span>
-              <span>iterations <b id="mandel-iter">140</b></span>
-              <span>center <b id="mandel-center">−0.6 + 0i</b></span>
-              <span class="wide" id="mandel-status" aria-live="polite">Click anywhere to zoom in.</span>
-            </div>
-            <div class="controls">
-              <div class="group" role="group" aria-label="Zoom">
-                <button class="btn" type="button" id="mandel-in" aria-label="Zoom in">Zoom in +</button>
-                <button class="btn" type="button" id="mandel-out" aria-label="Zoom out">Zoom out −</button>
-              </div>
-              <div class="group" role="group" aria-label="Places to visit">
-                <span class="group-label">Visit</span>
-                <button class="btn" type="button" data-mandel-go data-cx="-0.6" data-cy="0" data-w="3.4">Whole set</button>
-                <button class="btn" type="button" data-mandel-go data-cx="-0.74364" data-cy="0.13182" data-w="0.012">Seahorse Valley</button>
-                <button class="btn" type="button" data-mandel-go data-cx="0.2855" data-cy="0.0115" data-w="0.04">Elephant Valley</button>
-                <button class="btn" type="button" data-mandel-go data-cx="-1.7704" data-cy="0" data-w="0.07">A tiny copy</button>
-              </div>
-            </div>
-          </div>
-          <figcaption><b>Fig. 1.</b> The Mandelbrot set, drawn by a WebGL shader. Your graphics card runs the rule for every pixel at once, up to 1,800 times each.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- ============ §2 Fourier ============ -->
-    <section class="exp exp--flip" id="fourier" aria-labelledby="fourier-title">
-      <header class="exp-head">
-        <div>
-          <p class="exp-num label">§2 · Waves</p>
-          <h2 id="fourier-title">Drawing with Circles</h2>
-          <p class="byline">Joseph Fourier · Paris · 1807</p>
-        </div>
-        <p class="equation" aria-label="f of t equals the sum of c n times e to the 2 pi i n t"><var>f</var>(<var>t</var>) = <span class="dim">Σ</span> <var>c<sub>n</sub></var> <var>e</var><sup>2π<var>int</var></sup></p>
-      </header>
-
-      <div class="exp-body">
-        <div class="exp-text">
-          <p>Fourier made a claim that sounded absurd: any repeating pattern, however jagged, can be built by adding up simple waves. Seen from above, a wave is just a circle turning at a steady speed.</p>
-          <p>Chain circles together, each one riding on the rim of the one before, and the tip of the last circle can trace any closed shape. A close cousin of this idea compresses the music on your phone (MP3) and the photos you send (JPEG), and lets MRI scanners turn radio signals into pictures of the inside of your body.</p>
-
-          <div class="tryit">
-            <h3 class="label">Try this</h3>
-            <ul>
-              <li>Slide the number of circles down to 3. You get a wobbly blob. Slide it back up and the shape snaps into focus.</li>
-              <li>Pick <b>Star</b> or <b>Square</b>. Sharp corners need far more circles than smooth curves.</li>
-              <li>Press <b>Draw your own</b> and sketch any single loop, such as the first letter of your name.</li>
-            </ul>
-          </div>
-
-          <details class="math">
-            <summary>The math behind it</summary>
-            <div class="math-body">
-              <p>The outline is sampled at 256 evenly spaced points, each treated as a complex number <var>x</var> + <var>iy</var>. A discrete Fourier transform turns those 256 points into 255 circles, each with a size, a starting angle and a whole-number speed <var>n</var>.</p>
-              <p>The circles are sorted largest first. That is why the first handful do most of the work and the rest only add fine detail.</p>
-            </div>
-          </details>
-        </div>
-
-        <figure class="fig">
-          <div class="plate">
-            <div class="stage" id="fourier-stage" aria-label="Fourier epicycles drawing a shape. In drawing mode, draw a loop here with your mouse or finger.">
-              <canvas id="fourier-canvas"></canvas>
-            </div>
-            <div class="readout">
-              <span class="wide" id="fourier-note" aria-live="polite">A heart, rebuilt from spinning circles.</span>
-            </div>
-            <div class="controls">
-              <label class="slider" for="fourier-count">
-                <span class="group-label">Circles</span>
-                <input type="range" id="fourier-count" min="1" max="120" step="1" value="30">
-                <output id="fourier-count-out" for="fourier-count">30</output>
-              </label>
-              <div class="group" role="group" aria-label="Shape">
-                <button class="btn" type="button" data-fourier-shape="heart" aria-pressed="true">Heart</button>
-                <button class="btn" type="button" data-fourier-shape="star" aria-pressed="false">Star</button>
-                <button class="btn" type="button" data-fourier-shape="square" aria-pressed="false">Square</button>
-                <button class="btn btn--primary" type="button" id="fourier-draw">Draw your own</button>
-              </div>
-              <button class="btn" type="button" id="fourier-play" style="margin-left:auto">Pause</button>
-            </div>
-          </div>
-          <figcaption><b>Fig. 2.</b> Epicycles from a discrete Fourier transform, computed in your browser from the shape's 256 sample points. The faint line is the original outline.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- ============ §3 Chaos ============ -->
-    <section class="exp" id="chaos" aria-labelledby="chaos-title">
-      <header class="exp-head">
-        <div>
-          <p class="exp-num label">§3 · Chaos</p>
-          <h2 id="chaos-title">The Butterfly Effect</h2>
-          <p class="byline">Edward Lorenz · MIT · 1963</p>
-        </div>
-        <div class="equation equation--stack" aria-label="The Lorenz equations: dx by dt equals sigma times y minus x; dy by dt equals x times rho minus z, minus y; dz by dt equals x y minus beta z.">
-          <span><span class="frac"><span>d<var>x</var></span><span>d<var>t</var></span></span> = <var>σ</var>(<var>y</var> − <var>x</var>)</span>
-          <span><span class="frac"><span>d<var>y</var></span><span>d<var>t</var></span></span> = <var>x</var>(<var>ρ</var> − <var>z</var>) − <var>y</var></span>
-          <span><span class="frac"><span>d<var>z</var></span><span>d<var>t</var></span></span> = <var>xy</var> − <var>βz</var></span>
-        </div>
-      </header>
-
-      <div class="exp-body">
-        <div class="exp-text">
-          <p>In 1961 the meteorologist Edward Lorenz reran a weather simulation. To save time he typed in a number from a printout, 0.506, instead of the 0.506127 stored in the computer. That tiny difference grew until the forecast was completely different.</p>
-          <p>He boiled the problem down to these three equations. On the plate, two paths start one millionth of a unit apart. For a while they move as one. Then they split and never agree again, though both stay on the same butterfly-shaped track, now called the Lorenz attractor. This is why detailed weather forecasts lose their accuracy after a week or two.</p>
-
-          <div class="tryit">
-            <h3 class="label">Try this</h3>
-            <ul>
-              <li>Watch the chart. On a log scale the gap climbs in a straight line, which is the signature of exponential growth.</li>
-              <li>Switch the starting gap to <b>10⁻⁹</b>, a thousand times smaller. The paths stay together longer, but only by about 7 time units. Better measurements buy surprisingly little.</li>
-              <li>Drag the plate sideways to turn the attractor in 3D.</li>
-            </ul>
-          </div>
-
-          <details class="math">
-            <summary>The math behind it</summary>
-            <div class="math-body">
-              <p>These are Lorenz's original values: <var>σ</var> = 10, <var>ρ</var> = 28, <var>β</var> = 8⁄3. The equations are solved with the fourth-order Runge–Kutta method, 250 small steps per unit of time.</p>
-              <p>The gap grows roughly like <var>e</var><sup>0.9<var>t</var></sup>. The number 0.906 is the system's largest Lyapunov exponent. Shrinking the starting error 1,000 times delays the split by only ln(1000) ⁄ 0.906 ≈ 7.6 time units.</p>
-            </div>
-          </details>
-        </div>
-
-        <figure class="fig">
-          <div class="plate">
-            <div class="stage stage--grab stage--pan-y" id="lorenz-stage" tabindex="0" aria-label="Two paths tracing the Lorenz attractor in 3D. Drag or use the arrow keys to rotate.">
-              <canvas id="lorenz-canvas"></canvas>
-            </div>
-            <div class="chart" id="lorenz-chart-box">
-              <p class="chart-title">Gap between the paths over time · log scale</p>
-              <canvas id="lorenz-chart" role="img" aria-label="Line chart of the distance between the two paths over time, on a logarithmic scale."></canvas>
-            </div>
-            <div class="readout">
-              <span>time <b id="lorenz-time">0.0</b></span>
-              <span>gap <b id="lorenz-gap">10⁻⁶</b></span>
-              <span class="legend"><span><i class="swatch" style="background:var(--plate-red)"></i>Path A</span><span><i class="swatch" style="background:var(--plate-blue)"></i>Path B</span></span>
-              <span class="wide" id="lorenz-state" aria-live="polite">The two paths are moving together.</span>
-            </div>
-            <div class="controls">
-              <div class="group" role="group" aria-label="Starting gap">
-                <span class="group-label">Starting gap</span>
-                <button class="btn" type="button" data-lorenz-gap="3" aria-pressed="false">10⁻³</button>
-                <button class="btn" type="button" data-lorenz-gap="6" aria-pressed="true">10⁻⁶</button>
-                <button class="btn" type="button" data-lorenz-gap="9" aria-pressed="false">10⁻⁹</button>
-              </div>
-              <button class="btn" type="button" id="lorenz-restart">Restart</button>
-              <button class="btn" type="button" id="lorenz-play" style="margin-left:auto">Pause</button>
-            </div>
-          </div>
-          <figcaption><b>Fig. 3.</b> The Lorenz attractor, integrated live. Earlier runs stay on the chart in gray so you can compare starting gaps.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- ============ §4 Sunflower ============ -->
-    <section class="exp exp--flip" id="sunflower" aria-labelledby="sunflower-title">
-      <header class="exp-head">
-        <div>
-          <p class="exp-num label">§4 · Nature</p>
-          <h2 id="sunflower-title">The Sunflower's Secret</h2>
-          <p class="byline">Helmut Vogel's model · 1979</p>
-        </div>
-        <p class="equation" aria-label="theta equals 360 degrees divided by phi squared, about 137.508 degrees"><var>θ</var> = 360° ⁄ <var>φ</var><sup>2</sup> <span class="dim">≈ 137.508°</span></p>
-      </header>
-
-      <div class="exp-body">
-        <div class="exp-text">
-          <p>A sunflower grows its seeds from the center outward, each new seed at a fixed turn from the one before. Which angle packs the most seeds with no wasted space?</p>
-          <p>If the turn is a simple fraction of a circle, like 2⁄5, the seeds line up in straight spokes with gaps between them. The best angle is the one furthest from every simple fraction. That is the golden angle, 137.508°, built from the golden ratio <var>φ</var> = (1 + √5) ⁄ 2. Count the spirals it makes and you find neighboring Fibonacci numbers such as 21, 34 and 55, the same numbers you can count on real sunflowers, pinecones and pineapples.</p>
-
-          <div class="tryit">
-            <h3 class="label">Try this</h3>
-            <ul>
-              <li>Drag the angle a fraction of a degree away from 137.508°. The perfect packing breaks into spokes.</li>
-              <li>Press <b>2⁄5 turn</b> for 5 straight arms, or <b>8⁄21 turn</b> for 21.</li>
-              <li>Press <b>Sweep</b> to glide slowly through nearby angles.</li>
-            </ul>
-          </div>
-
-          <details class="math">
-            <summary>The math behind it</summary>
-            <div class="math-body">
-              <p>Seed <var>n</var> sits at angle <var>n</var> × <var>θ</var> and distance <var>c</var>√<var>n</var> from the center. The square root gives every seed the same area.</p>
-              <p><var>φ</var> is called the "most irrational" number because its continued fraction is all ones: 1 + 1 ⁄ (1 + 1 ⁄ (1 + …)). Fractions approximate it worse than any other number, so the seeds never line up. Its best approximations are ratios of Fibonacci numbers, 13⁄8, 21⁄13, 34⁄21, and those are the spiral counts you see.</p>
-            </div>
-          </details>
-        </div>
-
-        <figure class="fig">
-          <div class="plate">
-            <div class="stage stage--square" id="phyllo-stage">
-              <canvas id="phyllo-canvas" role="img" aria-label="Seeds arranged by the golden angle, forming interlocking spirals."></canvas>
-            </div>
-            <div class="readout">
-              <span>turn <b id="phyllo-turn">0.381966</b></span>
-              <span>seeds <b id="phyllo-seeds">1,000</b></span>
-              <span>spiral families <b id="phyllo-families">21 · 34 · 55</b></span>
-              <span class="legend"><span><i class="swatch" style="background:var(--plate-red)"></i>Winds clockwise</span><span><i class="swatch" style="background:var(--plate-blue)"></i>Counterclockwise</span><span><i class="swatch" style="background:var(--plate-ink)"></i>Straight spoke</span></span>
-            </div>
-            <div class="controls">
-              <label class="slider" for="phyllo-angle">
-                <span class="group-label">Angle</span>
-                <input type="range" id="phyllo-angle" min="130" max="145" step="0.001" value="137.508">
-                <output id="phyllo-angle-out" for="phyllo-angle">137.508°</output>
-              </label>
-              <label class="slider" for="phyllo-count">
-                <span class="group-label">Seeds</span>
-                <input type="range" id="phyllo-count" min="50" max="2500" step="10" value="1000">
-                <output id="phyllo-count-out" for="phyllo-count">1,000</output>
-              </label>
-              <div class="group" role="group" aria-label="Preset angles">
-                <button class="btn" type="button" data-phyllo-angle="golden">Golden</button>
-                <button class="btn" type="button" data-phyllo-angle="144">2⁄5 turn</button>
-                <button class="btn" type="button" data-phyllo-angle="137.142857142857">8⁄21 turn</button>
-                <button class="btn" type="button" data-phyllo-angle="137.3">137.3°</button>
-              </div>
-              <label class="check" for="phyllo-spirals"><input type="checkbox" id="phyllo-spirals" checked>Trace spirals</label>
-              <button class="btn" type="button" id="phyllo-sweep" aria-pressed="false" style="margin-left:auto">Sweep</button>
-            </div>
-          </div>
-          <figcaption><b>Fig. 4.</b> Vogel's sunflower model. The program checks which seeds sit next to each other and traces the spiral families it finds.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- ============ §5 Primes ============ -->
-    <section class="exp" id="primes" aria-labelledby="primes-title">
-      <header class="exp-head">
-        <div>
-          <p class="exp-num label">§5 · Number theory</p>
-          <h2 id="primes-title">Spirals of Primes</h2>
-          <p class="byline">Explained by Grant Sanderson (3Blue1Brown) · 2019</p>
-        </div>
-        <p class="equation" aria-label="r and theta both equal p">(<var>r</var>, <var>θ</var>) = (<var>p</var>, <var>p</var>)</p>
-      </header>
-
-      <div class="exp-body">
-        <div class="exp-text">
-          <p>Prime numbers have no divisors except 1 and themselves: 2, 3, 5, 7, 11, 13 and so on. They seem to turn up at random. Here is an odd way to plot them: put each whole number <var>n</var> at distance <var>n</var> from the center, turned <var>n</var> radians around, then keep only the primes.</p>
-          <p>Zoom out and spirals appear. Zoom out further and they straighten into rays. The cause is how well fractions approximate 2π. Because 44⁄7 is close to 2π, numbers 44 apart land almost in line. Because 710⁄113 is even closer, numbers 710 apart form nearly straight rays. Some spirals stay empty because their numbers all share a factor with 44 or 710, so they can't be prime. That leaves primes on 20 of the 44 spirals and 280 of the 710 rays.</p>
-
-          <div class="tryit">
-            <h3 class="label">Try this</h3>
-            <ul>
-              <li>Press <b>Zoom out</b> and watch. Around 3,000 you can count the spirals. Keep going past 50,000 for the rays.</li>
-              <li>Switch to <b>All numbers</b>. The spirals come from the plotting method itself; primes only decide which ones are empty.</li>
-              <li>Slide all the way in to read the first primes by name.</li>
-            </ul>
-          </div>
-
-          <details class="math">
-            <summary>The math behind it</summary>
-            <div class="math-body">
-              <p>44 radians is 7 full turns plus 0.0177 radians. So <var>n</var> and <var>n</var> + 44 sit at almost the same angle, and each group of numbers with the same remainder when divided by 44 forms a slowly curving spiral. Numbers with an even remainder, or a remainder of 11 or 33, are divisible by 2 or 11. That rules out 24 of the 44 spirals.</p>
-              <p>710 radians is 113 turns plus only 0.00006 radians, so those groups curve so slowly they look straight. 710 = 2 × 5 × 71, which leaves 280 remainders that primes can use.</p>
-              <p>The primes are found with the Sieve of Eratosthenes: all 25,997 primes below 300,000 in a few milliseconds.</p>
-            </div>
-          </details>
-        </div>
-
-        <figure class="fig">
-          <div class="plate">
-            <div class="stage stage--square" id="primes-stage">
-              <canvas id="primes-canvas" role="img" aria-label="Prime numbers plotted in polar coordinates, forming spirals."></canvas>
-            </div>
-            <div class="readout">
-              <span>numbers <b id="primes-range">1 to 6,000</b></span>
-              <span>primes shown <b id="primes-count">783</b></span>
-              <span class="legend"><span><i class="swatch" style="background:var(--plate-yellow)"></i>Prime</span><span id="primes-legend-other" hidden><i class="swatch" style="background:#4a5d8a"></i>Not prime</span></span>
-              <span class="wide" id="primes-pattern" aria-live="polite">44 spirals, and primes fill only 20 of them.</span>
-            </div>
-            <div class="controls">
-              <label class="slider" for="primes-zoom">
-                <span class="group-label">Zoom</span>
-                <input type="range" id="primes-zoom" min="0" max="1000" step="1" value="610">
-                <output id="primes-zoom-out" for="primes-zoom">6,000</output>
-              </label>
-              <div class="group" role="group" aria-label="Which numbers to show">
-                <button class="btn" type="button" data-primes-mode="primes" aria-pressed="true">Primes only</button>
-                <button class="btn" type="button" data-primes-mode="all" aria-pressed="false">All numbers</button>
-              </div>
-              <button class="btn btn--primary" type="button" id="primes-play" style="margin-left:auto">Zoom out</button>
-            </div>
-          </div>
-          <figcaption><b>Fig. 5.</b> Every prime up to the edge of the plate, placed at distance <var>p</var> and angle <var>p</var> radians.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- ============ §6 Buffon ============ -->
-    <section class="exp exp--flip" id="buffon" aria-labelledby="buffon-title">
-      <header class="exp-head">
-        <div>
-          <p class="exp-num label">§6 · Probability</p>
-          <h2 id="buffon-title">Finding π by Chance</h2>
-          <p class="byline">Georges-Louis Leclerc, Comte de Buffon · 1777</p>
-        </div>
-        <p class="equation" aria-label="pi is approximately 2 N over C"><var>π</var> ≈ 2<var>N</var> ⁄ <var>C</var></p>
-      </header>
-
-      <div class="exp-body">
-        <div class="exp-text">
-          <p>Drop a needle on a floor of wooden planks, where the needle is exactly as long as a plank is wide. What is the chance it lands across a crack? Buffon worked out the answer: 2⁄π.</p>
-          <p>So π is hiding in a game of chance. Drop <var>N</var> needles, count the <var>C</var> that cross a line, and 2<var>N</var> ÷ <var>C</var> creeps toward 3.14159. It gets there slowly: each extra correct digit takes roughly 100 times as many needles. In 1901 the Italian mathematician Mario Lazzarini claimed 3.1415929 from just 3,408 needles, correct to six decimal places. That is so unlikely that most historians think he stopped when the answer looked good.</p>
-
-          <div class="tryit">
-            <h3 class="label">Try this</h3>
-            <ul>
-              <li>Drop one needle at a time and see how wild the early guesses are.</li>
-              <li>Press <b>Rain</b> and watch the estimate settle onto the π line in the chart.</li>
-              <li>Watch the yellow digits. They show how much of your estimate is right.</li>
-            </ul>
-          </div>
-
-          <details class="math">
-            <summary>The math behind it</summary>
-            <div class="math-body">
-              <p>A needle of length ℓ at angle <var>θ</var> crosses a line when its center lies within (ℓ⁄2) sin <var>θ</var> of one. Averaging sin <var>θ</var> over every possible angle gives 2⁄π, so the chance of a crossing is 2ℓ ⁄ (π<var>d</var>). With ℓ = <var>d</var>, that is 2⁄π.</p>
-              <p>Using randomness to calculate a number is called a Monte Carlo method. Scientists use it to simulate everything from nuclear reactors to the spread of diseases.</p>
-            </div>
-          </details>
-        </div>
-
-        <figure class="fig">
-          <div class="plate">
-            <div class="stage" id="buffon-stage">
-              <canvas id="buffon-canvas" role="img" aria-label="Needles dropped at random on a floor of parallel planks."></canvas>
-            </div>
-            <div class="estimate">
-              <span class="estimate-value" id="buffon-estimate" aria-live="polite">π ≈ –</span>
-              <span class="estimate-note" id="buffon-stats">No needles dropped yet.</span>
-            </div>
-            <div class="chart" id="buffon-chart-box">
-              <p class="chart-title">Estimate after each drop · log scale</p>
-              <canvas id="buffon-chart" role="img" aria-label="Line chart of the estimate of pi as more needles are dropped."></canvas>
-            </div>
-            <div class="controls">
-              <div class="group" role="group" aria-label="Drop needles">
-                <button class="btn" type="button" data-buffon-drop="1">Drop 1</button>
-                <button class="btn" type="button" data-buffon-drop="100">Drop 100</button>
-                <button class="btn" type="button" data-buffon-drop="1000">Drop 1,000</button>
-                <button class="btn btn--primary" type="button" id="buffon-rain" aria-pressed="false">Rain</button>
-                <button class="btn" type="button" id="buffon-reset">Reset</button>
-              </div>
-              <span class="legend" style="margin-left:auto"><span><i class="swatch" style="background:var(--plate-red)"></i>Crosses a line</span><span><i class="swatch" style="background:var(--plate-blue)"></i>Misses</span></span>
-            </div>
-          </div>
-          <figcaption><b>Fig. 6.</b> Buffon's needles, dropped with your browser's random number generator. Every drop updates the estimate and the chart.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- ============ Colophon ============ -->
-    <section class="colophon" id="colophon" aria-labelledby="colophon-title">
-      <div class="colophon-grid">
-        <div class="colophon-intro">
-          <p class="exp-num label">Colophon</p>
-          <h2 id="colophon-title">How it was made</h2>
-          <p>This site is nearly 4,000 lines of hand-written HTML, CSS and JavaScript, with no frameworks, libraries, images or videos. Every picture is computed on your device.</p>
-          <p>Each experiment is built on a different technique from computer science.</p>
-        </div>
-        <dl class="techniques">
-          <div class="technique">
-            <dt><span>§1 · GPU programming</span>WebGL fragment shader</dt>
-            <dd>A small program that runs on the graphics card, once for every pixel, all in parallel.</dd>
-          </div>
-          <div class="technique">
-            <dt><span>§2 · Signal processing</span>Discrete Fourier transform</dt>
-            <dd>Turns 256 points of a drawing into 255 rotating circles.</dd>
-          </div>
-          <div class="technique">
-            <dt><span>§3 · Numerical methods</span>Runge–Kutta integration</dt>
-            <dd>Steps three differential equations forward 250 times per unit of time.</dd>
-          </div>
-          <div class="technique">
-            <dt><span>§4 · Computational geometry</span>Neighbor search</dt>
-            <dd>Finds which seeds touch, then groups them into spiral families.</dd>
-          </div>
-          <div class="technique">
-            <dt><span>§5 · Algorithms</span>Sieve of Eratosthenes</dt>
-            <dd>Crosses out multiples to find every prime below 300,000.</dd>
-          </div>
-          <div class="technique">
-            <dt><span>§6 · Statistics</span>Monte Carlo simulation</dt>
-            <dd>Uses thousands of random trials to estimate a number.</dd>
-          </div>
-        </dl>
-      </div>
-
-      <div class="sources">
-        <h3 class="label">Sources</h3>
-        <ol>
-          <li>Mandelbrot, B. B. (1980). Fractal aspects of the iteration of <var>z</var> ↦ <var>λz</var>(1 − <var>z</var>) for complex <var>λ</var> and <var>z</var>. <i>Annals of the New York Academy of Sciences</i>, 357, 249–259.</li>
-          <li>Fourier, J. (1822). <i>Théorie analytique de la chaleur</i>. Paris: Firmin Didot.</li>
-          <li>Lorenz, E. N. (1963). Deterministic nonperiodic flow. <i>Journal of the Atmospheric Sciences</i>, 20(2), 130–141.</li>
-          <li>Gleick, J. (1987). <i>Chaos: Making a New Science</i>. New York: Viking. (The 0.506 story.)</li>
-          <li>Vogel, H. (1979). A better way to construct the sunflower head. <i>Mathematical Biosciences</i>, 44(3–4), 179–189.</li>
-          <li>Sanderson, G. (2019). <i>Why do prime numbers make these spirals?</i> 3Blue1Brown.</li>
-          <li>Buffon, G.-L. L., Comte de (1777). Essai d'arithmétique morale. <i>Supplément à l'Histoire naturelle</i>, vol. 4.</li>
-          <li>Further reading: <a href="https://en.wikipedia.org/wiki/Mandelbrot_set">Mandelbrot set</a>, <a href="https://en.wikipedia.org/wiki/Fourier_series">Fourier series</a>, <a href="https://en.wikipedia.org/wiki/Lorenz_system">Lorenz system</a>, <a href="https://en.wikipedia.org/wiki/Golden_angle">Golden angle</a>, <a href="https://en.wikipedia.org/wiki/Buffon%27s_needle_problem">Buffon's needle problem</a> (Wikipedia).</li>
-        </ol>
-      </div>
-    </section>
-
-    <footer class="site-footer">
-      <p><a class="wordmark" href="#top">The Shape <i>of</i> Numbers</a></p>
-      <p>Designed and coded by <b>@aaravlakhia</b> · 2026</p>
-      <p><a href="#top">Back to the top ↑</a></p>
-    </footer>
-
+<section class="ch" id="galileo" data-field="motion" data-year="1638" data-lane="0.34" data-short="Galileo" aria-labelledby="galileo-h">
+  <div class="ch-in">
+    <p class="side-h">Arrived</p>
+    <ul class="arrived">
+      <li data-from="aristotle" data-field="motion" data-year="1600" data-lane="0.34" data-short="Aristotle" data-outside><span class="who">Aristotle, about 350 BC</span> <span class="why">Heavy things fall faster. For nearly two thousand years most scholars took his word for it.</span></li>
+    </ul>
   </div>
+  <div class="ch-main">
+    <p class="ch-meta">1638 · <i>Two New Sciences</i>, printed in Leiden while Galileo was under house arrest outside Florence</p>
+    <h2 id="galileo-h" tabindex="-1">Galileo Galilei</h2>
+    <p class="ch-find">Everything falls the same way.</p>
+    <figure class="exp" data-exp="galileo">
+      <p class="law"><span class="eq"><i>d</i> = ½ <i>g</i> <i>t</i>²</span> <span class="gloss">Distance grows with the square of the time, so each flash adds the next odd number.</span></p>
+      <div class="view"><canvas aria-hidden="true"></canvas></div>
+      <div class="bar">
+        <button type="button" class="btn btn-go" data-act="drop">Drop</button>
+        <button type="button" class="btn" data-act="air" aria-pressed="true">Air</button>
+      </div>
+      <p class="readout" aria-live="polite">A lead ball and a cork ball of the same size, dropped from 20 metres.</p>
+      <figcaption>A strobe photograph: the light flashes every fifth of a second and each flash leaves a picture of the balls. Turn the air off to drop them as on the Moon.</figcaption>
+    </figure>
+    <p>A falling stone was too fast for any clock Galileo had, so he slowed the fall down. He rolled a bronze ball along a groove in a sloping wooden beam and timed it by weighing the water that ran out of a tank while it rolled.</p>
+    <p>In equal stretches of time the ball covered distances in the ratio 1, 3, 5, 7: the odd numbers, whatever the slope and whatever the ball. Heavy and light things fall alike. What holds the light ones back is the air.</p>
+    <p>In 1971 the astronaut David Scott dropped a hammer and a falcon feather on the Moon, where there is no air. They landed together.</p>
+  </div>
+  <div class="ch-out"><p class="side-h">Set off</p><ul class="setoff"></ul></div>
+</section>
+
+<section class="ch" id="newton" data-field="motion" data-year="1687" data-lane="0.2" data-short="Newton" aria-labelledby="newton-h">
+  <div class="ch-in">
+    <p class="side-h">Arrived</p>
+    <ul class="arrived">
+      <li data-from="galileo"><a class="who" href="#galileo">Galileo, 1638</a> <span class="why">Motion carries on by itself unless something stops it, and falling speeds up at a steady rate.</span></li>
+    </ul>
+  </div>
+  <div class="ch-main">
+    <p class="ch-meta">1687 · <i>Principia</i>, London</p>
+    <h2 id="newton-h" tabindex="-1">Isaac Newton</h2>
+    <p class="ch-find">The Moon is falling, for the same reason as an apple.</p>
+    <figure class="exp" data-exp="newton">
+      <p class="law"><span class="eq"><i>F</i> = <i>G</i><i>M</i><i>m</i> ⁄ <i>r</i>²</span> <span class="gloss">One pull for the apple, the Moon and the cannonball.</span></p>
+      <div class="view view-square"><canvas aria-hidden="true"></canvas></div>
+      <div class="bar">
+        <label class="slider">Speed <input type="range" min="3" max="12" step="0.1" value="7" data-in="speed"> <output>7.0 km/s</output></label>
+        <button type="button" class="btn btn-go" data-act="fire">Fire</button>
+      </div>
+      <p class="readout" aria-live="polite">Pick a speed and fire.</p>
+      <figcaption>The mountain is 300 km high, above the air, so nothing slows the ball. Mountain and Earth are drawn to scale.</figcaption>
+    </figure>
+    <p>Newton took Galileo’s two results and asked how far up the Earth’s pull reaches. He tested it on the Moon. The Moon is 60 Earth radii away. If the pull weakens with the square of the distance, the Moon should fall 3,600 times more gently than an apple: about 1.4 millimetres in each second, just enough to bend its straight path into a circle round the Earth. It does.</p>
+    <p>In a draft for the <i>Principia</i> he pictured a cannon on a very high mountain. Fire the ball faster and it lands further away, until the ground curves away beneath it as fast as it falls.</p>
+  </div>
+  <div class="ch-out"><p class="side-h">Set off</p><ul class="setoff"></ul></div>
+</section>
+
+<section class="ch" id="faraday" data-field="em" data-year="1831" data-lane="0.62" data-short="Faraday" aria-labelledby="faraday-h">
+  <div class="ch-in">
+    <p class="side-h">Arrived</p>
+    <ul class="arrived">
+      <li data-from="oersted" data-field="em" data-year="1820" data-lane="1.08" data-short="Ørsted" data-outside><span class="who">Hans Christian Ørsted, 1820</span> <span class="why">A current in a wire turns a compass needle lying beside it.</span></li>
+    </ul>
+  </div>
+  <div class="ch-main">
+    <p class="ch-meta">1831 · Royal Institution, London</p>
+    <h2 id="faraday-h" tabindex="-1">Michael Faraday</h2>
+    <p class="ch-find">A moving magnet makes an electric current.</p>
+    <figure class="exp" data-exp="faraday">
+      <p class="law"><span class="eq">ℰ = −<i>d</i>Φ ⁄ <i>dt</i></span> <span class="gloss">The current comes from the change in the magnet’s field through the coil, not the field itself.</span></p>
+      <div class="view"><canvas aria-hidden="true"></canvas></div>
+      <div class="bar">
+        <label class="slider">Magnet <input type="range" min="0" max="1000" value="80" data-in="pos"></label>
+      </div>
+      <p class="readout" aria-live="polite">Drag the magnet, or use the slider.</p>
+      <figcaption>The needle measures the current in the coil. Only movement counts.</figcaption>
+    </figure>
+    <p>Faraday left school at thirteen and learned his science from the books he bound as an apprentice. If a current could push a magnet, as Ørsted had shown, he wanted a magnet to push a current.</p>
+    <p>On 17 October 1831 he pushed a bar magnet into a coil of wire and the needle of his galvanometer kicked. Pulling it out kicked the needle the other way. With the magnet resting inside the coil, nothing happened at all.</p>
+    <p>He knew almost no mathematics. He pictured the space round a magnet filled with lines of force, and the current came whenever the wire cut through them.</p>
+  </div>
+  <div class="ch-out"><p class="side-h">Set off</p><ul class="setoff"></ul></div>
+</section>
+
+<section class="ch" id="maxwell" data-field="em" data-year="1865" data-lane="0.5" data-short="Maxwell" aria-labelledby="maxwell-h">
+  <div class="ch-in">
+    <p class="side-h">Arrived</p>
+    <ul class="arrived">
+      <li data-from="faraday"><a class="who" href="#faraday">Faraday, 1831</a> <span class="why">Lines of force filling the space round magnets and currents.</span></li>
+    </ul>
+  </div>
+  <div class="ch-main">
+    <p class="ch-meta">1865 · <i>A Dynamical Theory of the Electromagnetic Field</i>, London</p>
+    <h2 id="maxwell-h" tabindex="-1">James Clerk Maxwell</h2>
+    <p class="ch-find">Light is a wave of electricity and magnetism.</p>
+    <figure class="exp" data-exp="maxwell">
+      <p class="law"><span class="eq"><i>c</i> = 1 ⁄ √(<i>μ</i><sub>0</sub><i>ε</i><sub>0</sub>)</span> <span class="gloss">Two constants measured with coils and jars on a bench give the speed of light.</span></p>
+      <div class="view"><canvas aria-hidden="true" tabindex="-1"></canvas></div>
+      <div class="bar">
+        <button type="button" class="btn" data-act="shake" aria-pressed="false">Shake the charge</button>
+        <button type="button" class="btn" data-act="jolt">One jolt</button>
+      </div>
+      <p class="readout" aria-live="polite">Drag the charge, or give it a jolt.</p>
+      <figcaption>Each field line points back to where the charge was when the news left it. The news spreads at one fixed speed.</figcaption>
+    </figure>
+    <p>At 24, Maxwell wrote a paper called <i>On Faraday’s Lines of Force</i> that turned Faraday’s pictures into equations. Ten years later the finished equations predicted something nobody had asked for: a ripple of electric and magnetic field that travels on its own.</p>
+    <p>Its speed came out of two numbers measured with magnets and electric charge, nothing to do with light: about 310,000 km per second. Light had been measured at close to that. “We can scarcely avoid the inference,” he had written in 1862, “that light consists in the transverse undulations of the same medium which is the cause of electric and magnetic phenomena.”</p>
+  </div>
+  <div class="ch-out"><p class="side-h">Set off</p><ul class="setoff"></ul></div>
+</section>
+
+<section class="ch" id="curie" data-field="atom" data-year="1898" data-lane="0.86" data-short="Curie" aria-labelledby="curie-h">
+  <div class="ch-in">
+    <p class="side-h">Arrived</p>
+    <ul class="arrived">
+      <li data-from="becquerel" data-field="atom" data-year="1896" data-lane="1.08" data-short="Becquerel" data-outside><span class="who">Henri Becquerel, 1896</span> <span class="why">Uranium fogs a photographic plate wrapped in black paper.</span></li>
+    </ul>
+  </div>
+  <div class="ch-main">
+    <p class="ch-meta">1898 · A shed at the School of Physics and Chemistry, Paris</p>
+    <h2 id="curie-h" tabindex="-1">Marie Curie</h2>
+    <p class="ch-find">Some atoms break apart on their own.</p>
+    <figure class="exp" data-exp="curie">
+      <p class="law"><span class="eq"><i>N</i> = <i>N</i><sub>0</sub> (½)<sup><i>t</i> ⁄ <i>T</i></sup></span> <span class="gloss">Half are left after one half-life <i>T</i>, a quarter after two.</span></p>
+      <div class="view"><canvas aria-hidden="true"></canvas></div>
+      <div class="bar">
+        <button type="button" class="btn btn-go" data-act="start">Start the clock</button>
+      </div>
+      <p class="readout" aria-live="polite">400 atoms of a made-up element with a half-life of 4 seconds.</p>
+      <figcaption>Each atom breaks apart at a random moment and throws out an alpha particle. Nobody can say which atom goes next; you can say when half of them will be gone.</figcaption>
+    </figure>
+    <p>Marie Curie chose Becquerel’s uranium rays for her doctorate and measured them with an electrometer that Pierre Curie and his brother had built. The strength of the rays depended only on how much uranium there was. Wet, dry, heated or mixed into another compound, it made no difference. So the rays came from inside the atoms. She called it radioactivity.</p>
+    <p>Pitchblende ore gave off more rays than its uranium could explain. In 1898 Marie and Pierre found two new elements hidden in it, polonium and radium. It took them four more years and tonnes of ore to purify a tenth of a gram of radium.</p>
+  </div>
+  <div class="ch-out"><p class="side-h">Set off</p><ul class="setoff"></ul></div>
+</section>
+
+<section class="ch" id="einstein" data-field="motion" data-year="1905" data-lane="0.3" data-short="Einstein" aria-labelledby="einstein-h">
+  <div class="ch-in">
+    <p class="side-h">Arrived</p>
+    <ul class="arrived">
+      <li data-from="galileo" data-peak="0.03"><a class="who" href="#galileo">Galileo, 1638</a> <span class="why">Steady motion can’t be felt: below deck on a smooth ship, nothing tells you it is moving.</span></li>
+      <li data-from="newton" data-peak="0.07"><a class="who" href="#newton">Newton, 1687</a> <span class="why">Laws of motion that would have to be rewritten for speeds close to light’s.</span></li>
+      <li data-from="faraday"><a class="who" href="#faraday">Faraday, 1831</a> <span class="why">The magnet and the coil: the puzzle in Einstein’s first paragraph.</span></li>
+      <li data-from="maxwell"><a class="who" href="#maxwell">Maxwell, 1865</a> <span class="why">Light travels at one fixed speed, built into the equations.</span></li>
+    </ul>
+  </div>
+  <div class="ch-main">
+    <p class="ch-meta">1905 · <i>On the Electrodynamics of Moving Bodies</i>, written while he worked at the patent office in Bern</p>
+    <h2 id="einstein-h" tabindex="-1">Albert Einstein</h2>
+    <p class="ch-find">Moving clocks run slow.</p>
+    <figure class="exp" data-exp="einstein">
+      <p class="law"><span class="eq">Δ<i>t</i> = Δ<i>t</i><sub>0</sub> ⁄ √(1 − <i>v</i>² ⁄ <i>c</i>²)</span> <span class="gloss">At 0.6 <i>c</i> the square root is 0.8, so one tick on the moving clock takes 1.25 ticks at rest.</span></p>
+      <div class="view"><canvas aria-hidden="true"></canvas></div>
+      <div class="bar">
+        <label class="slider">Speed <input type="range" min="0" max="0.99" step="0.01" value="0.6" data-in="beta"> <output>0.60 × light</output></label>
+      </div>
+      <p class="readout" aria-live="polite">The moving clock ticks once for every 1.25 ticks of the clock at rest.</p>
+      <figcaption>Two light clocks. Each ticks when its light goes up and comes back. Seen from the platform, the moving clock’s light has further to go.</figcaption>
+    </figure>
+    <p>The paper opens with a magnet and a coil. Push the magnet into the coil, or the coil onto the magnet: Faraday gets the same current either way, yet the theory of the day explained the two cases differently. Einstein thought one explanation should do.</p>
+    <p>He kept two rules. Galileo’s: the laws of physics are the same for anyone moving steadily. Maxwell’s: light always travels at the same speed. To keep both, time itself has to stretch, and Newton’s mechanics has to change at high speed. He was 26, and checked patent applications six days a week.</p>
+  </div>
+  <div class="ch-out"><p class="side-h">Set off</p><ul class="setoff"></ul></div>
+</section>
+
+<section class="ch" id="rutherford" data-field="atom" data-year="1911" data-lane="0.72" data-short="Rutherford" aria-labelledby="rutherford-h">
+  <div class="ch-in">
+    <p class="side-h">Arrived</p>
+    <ul class="arrived">
+      <li data-from="curie"><a class="who" href="#curie">Curie, 1898</a> <span class="why">Radioactive atoms that throw out alpha particles, fast and heavy enough to use as bullets.</span></li>
+    </ul>
+  </div>
+  <div class="ch-main">
+    <p class="ch-meta">1911 · University of Manchester</p>
+    <h2 id="rutherford-h" tabindex="-1">Ernest Rutherford</h2>
+    <p class="ch-find">An atom is almost empty, with a tiny heavy nucleus.</p>
+    <figure class="exp" data-exp="rutherford">
+      <p class="law"><span class="eq"><i>N</i>(<i>θ</i>) ∝ 1 ⁄ sin⁴(<i>θ</i> ⁄ 2)</span> <span class="gloss">Large angles are rare, but with a nucleus they happen at all.</span></p>
+      <div class="view"><canvas aria-hidden="true"></canvas></div>
+      <div class="bar">
+        <div class="seg" role="group" aria-label="Model of the atom">
+          <button type="button" class="btn" data-model="pudding" aria-pressed="false">Thomson’s plum pudding</button>
+          <button type="button" class="btn" data-model="nucleus" aria-pressed="true">Rutherford’s nucleus</button>
+        </div>
+        <button type="button" class="btn btn-go" data-act="run" aria-pressed="false">Fire alpha particles</button>
+      </div>
+      <p class="readout">Fired: 0.</p>
+      <figcaption>Here about 1 in 150 bounces back, so you can see it happen. Geiger and Marsden saw about 1 in 8,000.</figcaption>
+    </figure>
+    <p>Rutherford had named two kinds of radioactive rays, alpha and beta. In 1909 his assistant Hans Geiger and Ernest Marsden, a 20-year-old student, fired alpha particles at thin gold foil and counted the flashes they made on a screen, in the dark, through a microscope. Most went straight through. About one in 8,000 bounced back.</p>
+    <p>“It was almost as incredible as if you fired a 15-inch shell at a piece of tissue paper and it came back and hit you.” The only way to throw back a heavy alpha particle was to hit something smaller and much heavier: all the atom’s positive charge, and nearly all its mass, packed into a nucleus about a hundred-thousandth of the atom’s width.</p>
+  </div>
+  <div class="ch-out"><p class="side-h">Set off</p><ul class="setoff"></ul></div>
+</section>
+
+<section class="ch" id="bohr" data-field="quantum" data-year="1913" data-lane="0.9" data-short="Bohr" aria-labelledby="bohr-h">
+  <div class="ch-in">
+    <p class="side-h">Arrived</p>
+    <ul class="arrived">
+      <li data-from="rutherford"><a class="who" href="#rutherford">Rutherford, 1911</a> <span class="why">A nucleus with electrons round it, and no reason the electrons shouldn’t crash into it.</span></li>
+    </ul>
+  </div>
+  <div class="ch-main">
+    <p class="ch-meta">1913 · Copenhagen, after a spell in Rutherford’s laboratory in Manchester</p>
+    <h2 id="bohr-h" tabindex="-1">Niels Bohr</h2>
+    <p class="ch-find">Electrons can only sit on certain levels.</p>
+    <figure class="exp" data-exp="bohr">
+      <p class="law"><span class="eq">1 ⁄ <i>λ</i> = <i>R</i> (1 ⁄ <i>m</i>² − 1 ⁄ <i>n</i>²)</span> <span class="gloss">Every line on the plate comes from one jump, from level <i>n</i> down to level <i>m</i>.</span></p>
+      <div class="view"><canvas aria-hidden="true"></canvas></div>
+      <div class="bar">
+        <div class="seg" role="group" aria-label="Move the electron to level">
+          <button type="button" class="btn" data-n="1">1</button><button type="button" class="btn" data-n="2">2</button><button type="button" class="btn" data-n="3">3</button><button type="button" class="btn" data-n="4">4</button><button type="button" class="btn" data-n="5">5</button><button type="button" class="btn" data-n="6">6</button>
+        </div>
+      </div>
+      <p class="readout" aria-live="polite">The electron is on level 3. Pick another level.</p>
+      <figcaption>Left, the orbits to scale. Middle, the energy of each level. Below, a photographic plate of visible light, from violet at 380 nm to red at 700 nm.</figcaption>
+    </figure>
+    <p>Rutherford’s atom had a flaw. An electron circling a nucleus should give off light all the time, lose energy and spiral inwards in a fraction of a second. Atoms don’t.</p>
+    <p>Bohr, 27, ruled it out by decree: an electron may only sit on certain levels, and gives out light only when it drops from one to another. The size of the drop sets the colour.</p>
+    <p>Hydrogen’s colours had been measured for decades, and in 1885 a schoolteacher, Johann Balmer, found a formula for them without knowing why it worked. Bohr’s levels gave Balmer’s formula, constant and all, from the charge and mass of the electron.</p>
+  </div>
+  <div class="ch-out"><p class="side-h">Set off</p><ul class="setoff"></ul></div>
+</section>
+
+<section class="ch" id="debroglie" data-field="quantum" data-year="1924" data-lane="0.6" data-short="de Broglie" aria-labelledby="debroglie-h">
+  <div class="ch-in">
+    <p class="side-h">Arrived</p>
+    <ul class="arrived">
+      <li data-from="einstein"><a class="who" href="#einstein">Einstein, 1905</a> <span class="why">Light, a wave, also comes as particles. And E = mc², which de Broglie used to give a particle a frequency.</span></li>
+      <li data-from="bohr"><a class="who" href="#bohr">Bohr, 1913</a> <span class="why">Allowed levels that nobody could explain.</span></li>
+    </ul>
+  </div>
+  <div class="ch-main">
+    <p class="ch-meta">1924 · Doctoral thesis, University of Paris</p>
+    <h2 id="debroglie-h" tabindex="-1">Louis de Broglie</h2>
+    <p class="ch-find">Matter is a wave too.</p>
+    <figure class="exp" data-exp="debroglie">
+      <p class="law"><span class="eq"><i>λ</i> = <i>h</i> ⁄ <i>p</i></span> <span class="gloss">Anything with momentum <i>p</i> has a wavelength. For these electrons it is far shorter than light’s.</span></p>
+      <div class="view"><canvas aria-hidden="true"></canvas></div>
+      <div class="bar">
+        <button type="button" class="btn btn-go" data-act="one">Fire one electron</button>
+        <button type="button" class="btn" data-act="stream" aria-pressed="false">Fire a stream</button>
+        <button type="button" class="btn" data-act="watch" aria-pressed="false">Watch the slits</button>
+      </div>
+      <p class="readout" aria-live="polite">Electrons on the screen: 0.</p>
+      <figcaption>Electrons go through two slits one at a time, and each lands as a single dot. Watching which slit each one uses changes the result.</figcaption>
+    </figure>
+    <p>De Broglie took a degree in history before he turned to physics. In his doctoral thesis he asked whether Einstein’s idea worked the other way round: if light, a wave, comes as particles, are electrons also waves?</p>
+    <p>It explained Bohr’s levels. An electron’s wave has to fit round its orbit a whole number of times, or it cancels itself out. So only certain orbits are allowed.</p>
+    <p>His examiners weren’t sure what to make of it and sent a copy to Einstein, who backed it. In 1927 electrons fired at a nickel crystal bounced off in the pattern only a wave makes.</p>
+  </div>
+  <div class="ch-out"><p class="side-h">Set off</p><ul class="setoff"></ul></div>
+</section>
+
+<section class="ch" id="raman" data-field="em" data-year="1928" data-lane="0.44" data-short="Raman" aria-labelledby="raman-h">
+  <div class="ch-in">
+    <p class="side-h">Arrived</p>
+    <ul class="arrived">
+      <li data-from="maxwell"><a class="who" href="#maxwell">Maxwell, 1865</a> <span class="why">Light is a wave, and waves scatter off whatever they meet.</span></li>
+      <li data-from="bohr"><a class="who" href="#bohr">Bohr, 1913</a> <span class="why">Energy comes in steps, so light can lose exactly one step to a molecule.</span></li>
+    </ul>
+  </div>
+  <div class="ch-main">
+    <p class="ch-meta">1928 · Indian Association for the Cultivation of Science, Calcutta</p>
+    <h2 id="raman-h" tabindex="-1">C. V. Raman</h2>
+    <p class="ch-find">Light can come back a different colour.</p>
+    <figure class="exp" data-exp="raman">
+      <p class="law"><span class="eq">Δ<i class="tl">ν</i> = 1 ⁄ <i>λ</i><sub>laser</sub> − 1 ⁄ <i>λ</i><sub>line</sub></span> <span class="gloss">The shift, in cm⁻¹, is a vibration of the molecule, so each substance has its own lines.</span></p>
+      <div class="view"><canvas aria-hidden="true"></canvas></div>
+      <div class="bar">
+        <div class="seg" role="group" aria-label="Sample">
+          <button type="button" class="btn" data-sample="ccl4" aria-pressed="true">Carbon tetrachloride</button>
+          <button type="button" class="btn" data-sample="benzene" aria-pressed="false">Benzene</button>
+        </div>
+        <button type="button" class="btn btn-go" data-act="expose">Expose the plate</button>
+      </div>
+      <p class="readout" aria-live="polite">A green laser at 532 nm, aimed into the sample.</p>
+      <figcaption>Almost all the light comes back unchanged and floods one line. The weak lines are drawn about a million times brighter than they are.</figcaption>
+    </figure>
+    <p>On a ship to Europe in 1921 Raman doubted the textbook reason the sea is blue, and began studying how light scatters off molecules.</p>
+    <p>In Calcutta he and K. S. Krishnan let sunlight of a single colour into a flask of liquid. A faint glow came out in a colour that had not gone in. A tiny share of the light, a few photons in ten million, had come back changed.</p>
+    <p>The change matches one step of the molecule’s vibration, so every substance leaves its own pattern of lines. He announced it on 28 February 1928. India keeps that day as National Science Day.</p>
+  </div>
+  <div class="ch-out"><p class="side-h">Set off</p><ul class="setoff"></ul></div>
+</section>
+
+<section class="ch" id="meitner" data-field="atom" data-year="1938" data-lane="0.78" data-short="Meitner" aria-labelledby="meitner-h">
+  <div class="ch-in">
+    <p class="side-h">Arrived</p>
+    <ul class="arrived">
+      <li data-from="curie" data-peak="1.0"><a class="who" href="#curie">Curie, 1898</a> <span class="why">Radioactivity, the subject of Meitner’s whole career.</span></li>
+      <li data-from="rutherford"><a class="who" href="#rutherford">Rutherford, 1911</a> <span class="why">The nucleus. Without it there is nothing to split.</span></li>
+      <li data-from="einstein"><a class="who" href="#einstein">Einstein, 1905</a> <span class="why">E = mc², which told her where the energy came from.</span></li>
+    </ul>
+  </div>
+  <div class="ch-main">
+    <p class="ch-meta">1938 · Kungälv, Sweden, in the snow</p>
+    <h2 id="meitner-h" tabindex="-1">Lise Meitner</h2>
+    <p class="ch-find">A uranium nucleus can split in two.</p>
+    <figure class="exp" data-exp="meitner">
+      <p class="law"><span class="eq"><i>E</i> = Δ<i>m</i> <i>c</i>²</span> <span class="gloss">Each split loses about a fifth of a proton’s mass and releases about 200 MeV.</span></p>
+      <div class="view"><canvas aria-hidden="true"></canvas></div>
+      <div class="bar">
+        <button type="button" class="btn btn-go" data-act="fire">Fire a neutron</button>
+        <label class="slider">Control rods <input type="range" min="0" max="100" value="0" data-in="rods"> <output>out</output></label>
+        <button type="button" class="btn" data-act="reset">New uranium</button>
+      </div>
+      <p class="readout" aria-live="polite">Fire one neutron into the uranium.</p>
+      <figcaption>Each split throws out two or three neutrons. Lower the rods to soak them up before they reach another nucleus.</figcaption>
+    </figure>
+    <p>Meitner had worked in Berlin for 31 years when she fled Nazi Germany in July 1938, with ten marks in her purse. In December her colleague Otto Hahn wrote to her: neutrons fired at uranium were making barium, an element about half as heavy. He couldn’t explain it.</p>
+    <p>Over Christmas, walking in the snow with her nephew Otto Frisch, she worked it out on scraps of paper. The nucleus is like a wobbling drop of liquid; a neutron sets it stretching until it splits. The two halves weigh about a fifth of a proton less than the uranium did, and E = mc² turns that missing mass into the energy of the split.</p>
+    <p>Within months others found that each split throws out two or three neutrons, which can split more nuclei. Hahn received the Nobel Prize alone.</p>
+  </div>
+  <div class="ch-out"><p class="side-h">Set off</p><ul class="setoff"></ul></div>
+</section>
+
+<section class="ch" id="ligo" data-field="motion" data-year="2015" data-lane="0.3" data-short="LIGO" aria-labelledby="ligo-h">
+  <div class="ch-in">
+    <p class="side-h">Arrived</p>
+    <ul class="arrived">
+      <li data-from="einstein" data-peak="0.12"><a class="who" href="#einstein">Einstein, 1905</a> <span class="why">His theory of gravity, eleven years later, predicted ripples in space itself.</span></li>
+      <li data-from="maxwell"><a class="who" href="#maxwell">Maxwell, 1865</a> <span class="why">Light is a wave, so two beams can cancel. LIGO watches for them to stop cancelling.</span></li>
+    </ul>
+  </div>
+  <div class="ch-main">
+    <p class="ch-meta">2015 · Hanford, Washington, and Livingston, Louisiana</p>
+    <h2 id="ligo-h" tabindex="-1">Weiss, Thorne, Barish and LIGO</h2>
+    <p class="ch-find">Space itself can ripple.</p>
+    <figure class="exp" data-exp="ligo">
+      <p class="law"><span class="eq"><i>h</i> = Δ<i>L</i> ⁄ <i>L</i> ≈ 10⁻²¹</span> <span class="gloss">The 4 km arms changed length by about 4 × 10⁻¹⁸ m, a few hundred times less than the width of a proton.</span></p>
+      <div class="view"><canvas aria-hidden="true"></canvas></div>
+      <div class="bar">
+        <button type="button" class="btn btn-go" data-act="play">Play the merger</button>
+        <button type="button" class="btn" data-act="sound" aria-pressed="false">Sound</button>
+      </div>
+      <p class="readout" aria-live="polite">The last fifth of a second before the black holes merge.</p>
+      <figcaption>Played 12 times slower, and the sound two octaves higher, so you can hear it. The arms are drawn stretched about 10²¹ times.</figcaption>
+    </figure>
+    <p>In 1916 Einstein’s theory of gravity predicted that heavy objects whirling round each other send out ripples in space. He expected them to be far too small ever to measure.</p>
+    <p>LIGO measures with light. Each detector splits a laser beam down two arms 4 km long and brings it back together. If a ripple stretches one arm and squeezes the other, the light waves stop cancelling. The change in length it had to catch was about 1/400 of the width of a proton.</p>
+    <p>On 14 September 2015 both detectors, 3,000 km apart, caught the same chirp 7 milliseconds apart: two black holes, 36 and 29 times the mass of the Sun, merging 1.3 billion years ago. Rainer Weiss, Kip Thorne and Barry Barish shared the 2017 Nobel Prize for it.</p>
+  </div>
+  <div class="ch-out"><p class="side-h">Set off</p><ul class="setoff"></ul></div>
+</section>
+
+<section class="after" id="now" aria-labelledby="now-h">
+  <h2 id="now-h" tabindex="-1">Still going</h2>
+  <p class="after-lede">The tracks leave the chamber at the right-hand edge, into now.</p>
+  <ul class="exits">
+    <li data-from="einstein"><a class="who" href="#einstein">Einstein</a> GPS satellites’ clocks are set slightly slow before launch. Without it, relativity would put them about 38 microseconds a day out, enough to misplace you by kilometres.</li>
+    <li data-from="debroglie"><a class="who" href="#debroglie">de Broglie</a> Electron microscopes use electron waves, far shorter than light’s, to see viruses and single atoms.</li>
+    <li data-from="raman"><a class="who" href="#raman">Raman</a> Since 2021 the Perseverance rover has been reading Martian rock with a Raman spectrometer, looking for signs of past life.</li>
+    <li data-from="meitner"><a class="who" href="#meitner">Meitner</a> Nuclear reactors split uranium to make about a tenth of the world’s electricity.</li>
+    <li data-from="ligo"><a class="who" href="#ligo">LIGO</a> By 2021 LIGO and Virgo had listed about 90 collisions of black holes and neutron stars.</li>
+  </ul>
+</section>
+
+<section class="after" id="argue" aria-labelledby="argue-h">
+  <h2 id="argue-h" tabindex="-1">To argue about</h2>
+  <ol class="questions">
+    <li>Push a rod into Faraday and half the chamber stays dark. Would someone else have found Maxwell’s equations without him? Who was working on electricity at the time?</li>
+    <li>Einstein needs four tracks before he can fire. Which one could he most easily have done without?</li>
+    <li>The longest gap in the chamber runs from 1687 to 1831. Physics didn’t stop. What was happening that none of these twelve covers?</li>
+    <li>Meitner was left out of the Nobel Prize for fission. Find out why, and whether the Nobel committee has said anything about it since.</li>
+  </ol>
+</section>
+
+<section class="after" id="sources" aria-labelledby="sources-h">
+  <h2 id="sources-h" tabindex="-1">Sources</h2>
+  <ul class="sources">
+    <li>Galileo Galilei, <i>Discorsi e dimostrazioni matematiche intorno a due nuove scienze</i>, Leiden, 1638.</li>
+    <li>Isaac Newton, <i>Philosophiæ Naturalis Principia Mathematica</i>, London, 1687; <i>A Treatise of the System of the World</i>, 1728.</li>
+    <li>Michael Faraday, “Experimental Researches in Electricity”, <i>Philosophical Transactions</i> 122 (1832).</li>
+    <li>J. C. Maxwell, “On Physical Lines of Force”, <i>Philosophical Magazine</i> (1861–62); “A Dynamical Theory of the Electromagnetic Field”, <i>Philosophical Transactions</i> 155 (1865).</li>
+    <li>P. Curie and M. Curie, “Sur une substance nouvelle radio-active, contenue dans la pechblende”, <i>Comptes rendus</i> 127 (1898).</li>
+    <li>A. Einstein, “Zur Elektrodynamik bewegter Körper”, <i>Annalen der Physik</i> 17 (1905).</li>
+    <li>H. Geiger and E. Marsden, <i>Proceedings of the Royal Society A</i> 82 (1909); E. Rutherford, <i>Philosophical Magazine</i> 21 (1911).</li>
+    <li>N. Bohr, “On the Constitution of Atoms and Molecules”, <i>Philosophical Magazine</i> 26 (1913).</li>
+    <li>L. de Broglie, <i>Recherches sur la théorie des quanta</i>, thesis, Paris, 1924.</li>
+    <li>C. V. Raman and K. S. Krishnan, “A New Type of Secondary Radiation”, <i>Nature</i> 121 (1928).</li>
+    <li>L. Meitner and O. R. Frisch, “Disintegration of Uranium by Neutrons”, <i>Nature</i> 143 (1939).</li>
+    <li>B. P. Abbott et al., “Observation of Gravitational Waves from a Binary Black Hole Merger”, <i>Physical Review Letters</i> 116 (2016).</li>
+  </ul>
+  <p class="colophon">Hand-written HTML, CSS and JavaScript. No libraries, images or video. Every track in the chamber is drawn from the links in the chapters above.</p>
+</section>
+
 </main>
 
-<script src="js/core.js"></script>
-<script src="js/mandelbrot.js"></script>
-<script src="js/fourier.js"></script>
-<script src="js/lorenz.js"></script>
-<script src="js/phyllotaxis.js"></script>
-<script src="js/primes.js"></script>
-<script src="js/buffon.js"></script>
-<script src="js/main.js"></script>
+<script src="js/ink.js"></script>
+<script src="js/chamber.js"></script>
+<script src="js/motion.js"></script>
+<script src="js/light.js"></script>
+<script src="js/atom.js"></script>
+<script>CR.start();</script>
 </body>
 </html>

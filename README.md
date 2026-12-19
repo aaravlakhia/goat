@@ -1,54 +1,64 @@
-# The Shape of Numbers
+# Chain Reaction
 
-> Also in this repository: **[Chain Reaction](chain/)**, twelve discoveries in physics set at their true distance in time, each one firing only when the ideas it needed have reached it. An earlier version is in [`physics/`](physics/).
+Twelve discoveries in physics, from Galileo in 1638 to LIGO in 2015, set at their true distance in time. Each discovery is a nucleus in a cloud chamber, and it fires only when every idea it was built on has reached it.
 
-Six live, interactive experiments in mathematics. Each one turns a short equation into a picture that is computed on your device as you watch.
+Press **Fire the first neutron** and the reaction runs through 400 years in about half a minute. Galileo and Newton are 49 years apart. Then nothing happens for 144 years. Then seven discoveries go off between 1898 and 1938. The page doesn't need to say the chain sped up: you watch it.
 
-| § | Experiment | Idea | Technique |
-|---|------------|------|-----------|
-| 1 | The Mandelbrot Set | `z ↦ z² + c` | WebGL fragment shader (GPU) |
-| 2 | Drawing with Circles | Fourier series | Discrete Fourier transform |
-| 3 | The Butterfly Effect | Lorenz equations | Runge–Kutta integration |
-| 4 | The Sunflower's Secret | Golden angle, 137.508° | Vogel's model + neighbor search |
-| 5 | Spirals of Primes | Primes at `(r, θ) = (p, p)` | Sieve of Eratosthenes |
-| 6 | Finding π by Chance | Buffon's needle | Monte Carlo simulation |
+**Control rods** let you push a rod into any discovery. A rod soaks up whatever reaches it, so nothing that needed it can fire. A rod in Faraday leaves seven of the twelve dark. That shows what these twelve leaned on, not what history would have done without them, and the page says so.
 
-Everything is hand-written HTML, CSS and JavaScript. There are no frameworks, no libraries, no images and no videos. The only external request is for the web fonts.
+## The chapters
+
+Each chapter has three parts. **Arrived** lists the ideas that had to reach the discovery first, **the story and a live experiment** come next, and **Set off** lists where it went. The tracks in the chamber are drawn from the Arrived lists, so the chamber and the text can never disagree.
+
+| Year | Discovery | Arrived from | Experiment |
+|------|-----------|--------------|------------|
+| 1638 | Galileo: everything falls the same way | Aristotle’s mistake | A strobe photograph of lead and cork falling, with and without air: 1, 3, 5, 7… |
+| 1687 | Newton: the Moon is falling | Galileo | The cannon on a 300 km mountain: land, orbit or escape |
+| 1831 | Faraday: a moving magnet makes a current | Ørsted, 1820 | Drag a magnet through a coil and watch the galvanometer |
+| 1865 | Maxwell: light is an electromagnetic wave | Faraday | Move a charge and watch the news spread at one speed |
+| 1898 | Curie: some atoms break apart on their own | Becquerel, 1896 | 400 atoms, their alpha tracks, and the half-life curve |
+| 1905 | Einstein: moving clocks run slow | Galileo, Newton, Faraday, Maxwell | Two light clocks, one moving |
+| 1911 | Rutherford: the nucleus | Curie | Alpha particles at gold foil, plum pudding or nucleus |
+| 1913 | Bohr: electrons sit on levels | Rutherford | Move the electron; its light lands on a photographic plate |
+| 1924 | de Broglie: matter is a wave | Einstein, Bohr | Electrons through two slits, one dot at a time |
+| 1928 | Raman: light comes back a new colour | Maxwell, Bohr | A laser on carbon tetrachloride or benzene, and the plate it exposes |
+| 1938 | Meitner: the nucleus can split | Curie, Rutherford, Einstein | A chain reaction you can stop with control rods |
+| 2015 | LIGO: space itself can ripple | Einstein, Maxwell | The last fifth of a second of GW150914, with sound |
+
+After the chapters: where the tracks go after 2015, four questions to argue about in class, and the sources.
+
+## The look
+
+The page is a cloud chamber: a black floor, white droplet tracks and a lamp at one side. C. T. R. Wilson built the first one in 1911, the year of Rutherford’s nucleus, to make the paths of single particles visible. Tracks are built from droplets, with the occasional delta ray curling off. When a discovery fires it leaves a star of short tracks, the mark a nucleus leaves when it breaks up in a photographic emulsion. Stray tracks from background radiation cross the chamber and fade, as they do in a real one.
+
+The chamber is printed in false colour, the way bubble-chamber photographs are, with one colour for each branch of physics: amber for motion and gravity, cyan for electricity and light, coral for the atom and violet for quantum physics. Each track takes the colour of the discovery it comes from, and each chapter and its experiment wear their branch's colour. Light keeps its own colour: the lines on Bohr's plate and Raman's laser and lines are drawn at their real wavelengths.
+
+Each chapter opens with its experiment, headed by the equation the experiment runs on and a line on what it means. The readouts come from the same physics: Galileo's flashes give 1, 3, 5, 7 because the code steps *d* = ½*gt*² exactly, Newton's ball is pulled by *GMm*/*r*², and Bohr's lines come from the Rydberg formula.
+
+## Made for everyone
+
+- Every chamber label is a button you can reach with the keyboard. With control rods on, the buttons switch rods in and out and say so.
+- The status line under the controls reports the result of each run to screen readers.
+- With reduced motion turned on, the reaction jumps straight to the finished photograph and the experiments show their results without animating.
+- The page passes an automated [axe](https://github.com/dequelabs/axe-core) check, and doesn't scroll sideways at 320 px with text at 150%.
+- Printing gives the stories, links and sources without the chamber.
 
 ## Run it
 
 Open `index.html` in any modern browser. No build step or server is needed.
 
-To publish it with GitHub Pages: in the repository go to **Settings → Pages**, choose **Deploy from a branch**, pick the branch and the `/ (root)` folder, and save. The site appears at `https://<username>.github.io/<repository>/`.
+Live at **https://aaravlakhia.github.io/goat/** once GitHub Pages is switched on: in the repository go to **Settings → Pages**, choose **Deploy from a branch**, pick `claude/loving-hamilton-52r3w2` and the `/ (root)` folder, and save.
 
 ## Files
 
 ```
-index.html          The page and all its text
-css/styles.css      Layout, typography, light and dark themes
-js/core.js          Shared helpers: canvas sizing, animation loop, formatting
-js/mandelbrot.js    Hero dive and §1 explorer (WebGL, with a CPU fallback)
-js/fourier.js       §2 epicycles and "draw your own"
-js/lorenz.js        §3 attractor and the divergence chart
-js/phyllotaxis.js   §4 sunflower and spiral detection
-js/primes.js        §5 prime spirals
-js/buffon.js        §6 needles, estimate and convergence chart
-js/main.js          Starts every experiment and the section navigation
+index.html       The page: every chapter, its links, its story and its sources
+css/style.css    The chamber and the chapters
+js/ink.js        Shared helpers: canvases, the loop, droplets and tracks
+js/chamber.js    The chain: reads the links, runs the reaction, control rods
+js/motion.js     Galileo, Newton, Einstein, LIGO
+js/light.js      Faraday, Maxwell, Bohr, Raman
+js/atom.js       Curie, Rutherford, de Broglie, Meitner
 ```
 
-## Accessibility
-
-- Works with keyboard: every control is a real button, slider or checkbox, and the Mandelbrot and Lorenz plates respond to arrow keys.
-- Respects "reduce motion": animations don't start on their own, and every one has a Play/Pause button.
-- Follows the system light or dark theme.
-- Every experiment runs only while it is on screen, to save battery.
-
-## Sources
-
-- Mandelbrot, B. B. (1980). Fractal aspects of the iteration of z ↦ λz(1 − z) for complex λ and z. *Annals of the New York Academy of Sciences*, 357, 249–259.
-- Fourier, J. (1822). *Théorie analytique de la chaleur*.
-- Lorenz, E. N. (1963). Deterministic nonperiodic flow. *Journal of the Atmospheric Sciences*, 20(2), 130–141.
-- Gleick, J. (1987). *Chaos: Making a New Science*.
-- Vogel, H. (1979). A better way to construct the sunflower head. *Mathematical Biosciences*, 44(3–4), 179–189.
-- Sanderson, G. (2019). *Why do prime numbers make these spirals?* 3Blue1Brown.
-- Buffon, G.-L. L., Comte de (1777). Essai d'arithmétique morale.
+Hand-written HTML, CSS and JavaScript, with no libraries, images or video. The only external request is for the fonts (Archivo, IBM Plex Mono and STIX Two Text).
