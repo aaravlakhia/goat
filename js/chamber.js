@@ -248,6 +248,10 @@
     /* ---------- the run ---------- */
     function onFire(n) {
       flash = CR.reduced ? 0 : 1;
+      if (CR.cosmos && n.p) {
+        const r = cv.getBoundingClientRect(), h = parseInt(n.col.slice(1), 16);
+        CR.cosmos.shock(r.left + n.p.x, r.top + n.p.y, [(h >> 16 & 255) / 255, (h >> 8 & 255) / 255, (h & 255) / 255]);
+      }
       ro.box.hidden = false;
       ro.box.style.setProperty('--accent', n.col);
       ro.year.textContent = String(n.year);

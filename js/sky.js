@@ -1,10 +1,10 @@
-/* The background is a chain reaction that never quite ends, drawn like a detector's event
+/* The fallback background, for browsers without WebGL2 or too slow for js/cosmos.js: a chain reaction that never quite ends, drawn like a detector's event
    display: black, with hairline tracks. Nuclei sit as faint points; a neutron strikes one,
    it splits into two fragments that streak apart, and two or three new neutrons fly off to
    find the next. Tracks linger and fade, so each cascade leaves its branching shape for a
    moment. Split nuclei grow back slowly, so the reaction comes in waves. Pressing "Fire the
    first neutron" sends a burst into it. */
-(() => {
+CR.startSky = () => {
   const mk = (cls) => {
     const c = document.createElement('canvas');
     c.className = 'sky ' + cls;
@@ -208,4 +208,4 @@
     for (let i = 0; i < 4; i++) neutron(x, y, -0.6 + (i / 3) * 1.2 + (R() - 0.5) * 0.2, 130 + R() * 60);
     play();
   });
-})();
+};

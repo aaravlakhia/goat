@@ -15,9 +15,15 @@
 <body>
 <a class="skip" href="#galileo">Skip to the first discovery</a>
 
-<header class="chamber" id="chamber">
+<header class="open" id="open">
+  <h1>Chain Reaction</h1>
+  <p class="open-line">Twelve discoveries. Each one set off the next.</p>
+  <p class="open-go"><button type="button" class="btn btn-fire" id="ignite">Fire the first neutron</button> <a href="#galileo">Start with Galileo</a></p>
+</header>
+
+<main>
+<div class="chamber" id="chamber" role="region" aria-label="The chamber">
   <div class="intro">
-    <h1>Chain Reaction</h1>
     <p class="lede">Twelve discoveries in physics, set at their true distance in time. Each one can only happen once every idea it needed has reached it.</p>
     <p class="spark">The first neutron is a mistake. Aristotle, about 350 BC: heavy things fall faster. Galileo set out to prove him wrong.</p>
     <div class="controls">
@@ -40,11 +46,15 @@
     <div class="readout" aria-hidden="true"><span class="ro-year"></span><span class="ro-name"></span><span class="ro-find"></span><span class="ro-next"></span></div>
     <nav class="nodes" aria-label="The twelve discoveries"></nav>
   </div>
-</header>
+</div>
 
-<main>
 
 <section class="ch" id="galileo" data-field="motion" data-year="1638" data-lane="0.34" data-short="Galileo" aria-labelledby="galileo-h">
+  <div class="ch-open">
+    <p class="ch-meta"><span class="vh">1638 · </span><i>Two New Sciences</i>, printed in Leiden while Galileo was under house arrest outside Florence</p>
+    <h2 id="galileo-h" tabindex="-1">Galileo Galilei</h2>
+    <p class="ch-find">Everything falls the same way.</p>
+  </div>
   <div class="ch-in">
     <p class="side-h">Arrived</p>
     <ul class="arrived">
@@ -52,9 +62,6 @@
     </ul>
   </div>
   <div class="ch-main">
-    <p class="ch-meta">1638 · <i>Two New Sciences</i>, printed in Leiden while Galileo was under house arrest outside Florence</p>
-    <h2 id="galileo-h" tabindex="-1">Galileo Galilei</h2>
-    <p class="ch-find">Everything falls the same way.</p>
     <figure class="exp" data-exp="galileo">
       <p class="law"><span class="eq"><i>d</i> = ½ <i>g</i> <i>t</i>²</span> <span class="gloss">Distance grows with the square of the time, so each flash adds the next odd number.</span></p>
       <div class="view"><canvas aria-hidden="true"></canvas></div>
@@ -73,6 +80,11 @@
 </section>
 
 <section class="ch" id="newton" data-field="motion" data-year="1687" data-lane="0.2" data-short="Newton" aria-labelledby="newton-h">
+  <div class="ch-open">
+    <p class="ch-meta"><span class="vh">1687 · </span><i>Principia</i>, London</p>
+    <h2 id="newton-h" tabindex="-1">Isaac Newton</h2>
+    <p class="ch-find">The Moon is falling, for the same reason as an apple.</p>
+  </div>
   <div class="ch-in">
     <p class="side-h">Arrived</p>
     <ul class="arrived">
@@ -80,9 +92,6 @@
     </ul>
   </div>
   <div class="ch-main">
-    <p class="ch-meta">1687 · <i>Principia</i>, London</p>
-    <h2 id="newton-h" tabindex="-1">Isaac Newton</h2>
-    <p class="ch-find">The Moon is falling, for the same reason as an apple.</p>
     <figure class="exp" data-exp="newton">
       <p class="law"><span class="eq"><i>F</i> = <i>G</i><i>M</i><i>m</i> ⁄ <i>r</i>²</span> <span class="gloss">One pull for the apple, the Moon and the cannonball.</span></p>
       <div class="view view-square"><canvas aria-hidden="true"></canvas></div>
@@ -100,6 +109,11 @@
 </section>
 
 <section class="ch" id="faraday" data-field="em" data-year="1831" data-lane="0.62" data-short="Faraday" aria-labelledby="faraday-h">
+  <div class="ch-open">
+    <p class="ch-meta"><span class="vh">1831 · </span>Royal Institution, London</p>
+    <h2 id="faraday-h" tabindex="-1">Michael Faraday</h2>
+    <p class="ch-find">A moving magnet makes an electric current.</p>
+  </div>
   <div class="ch-in">
     <p class="side-h">Arrived</p>
     <ul class="arrived">
@@ -107,9 +121,6 @@
     </ul>
   </div>
   <div class="ch-main">
-    <p class="ch-meta">1831 · Royal Institution, London</p>
-    <h2 id="faraday-h" tabindex="-1">Michael Faraday</h2>
-    <p class="ch-find">A moving magnet makes an electric current.</p>
     <figure class="exp" data-exp="faraday">
       <p class="law"><span class="eq">ℰ = −<i>d</i>Φ ⁄ <i>dt</i></span> <span class="gloss">The current comes from the change in the magnet’s field through the coil, not the field itself.</span></p>
       <div class="view"><canvas aria-hidden="true"></canvas></div>
@@ -127,6 +138,11 @@
 </section>
 
 <section class="ch" id="maxwell" data-field="em" data-year="1865" data-lane="0.5" data-short="Maxwell" aria-labelledby="maxwell-h">
+  <div class="ch-open">
+    <p class="ch-meta"><span class="vh">1865 · </span><i>A Dynamical Theory of the Electromagnetic Field</i>, London</p>
+    <h2 id="maxwell-h" tabindex="-1">James Clerk Maxwell</h2>
+    <p class="ch-find">Light is a wave of electricity and magnetism.</p>
+  </div>
   <div class="ch-in">
     <p class="side-h">Arrived</p>
     <ul class="arrived">
@@ -134,9 +150,6 @@
     </ul>
   </div>
   <div class="ch-main">
-    <p class="ch-meta">1865 · <i>A Dynamical Theory of the Electromagnetic Field</i>, London</p>
-    <h2 id="maxwell-h" tabindex="-1">James Clerk Maxwell</h2>
-    <p class="ch-find">Light is a wave of electricity and magnetism.</p>
     <figure class="exp" data-exp="maxwell">
       <p class="law"><span class="eq"><i>c</i> = 1 ⁄ √(<i>μ</i><sub>0</sub><i>ε</i><sub>0</sub>)</span> <span class="gloss">Two constants measured with coils and jars on a bench give the speed of light.</span></p>
       <div class="view"><canvas aria-hidden="true" tabindex="-1"></canvas></div>
@@ -154,6 +167,11 @@
 </section>
 
 <section class="ch" id="curie" data-field="atom" data-year="1898" data-lane="0.86" data-short="Curie" aria-labelledby="curie-h">
+  <div class="ch-open">
+    <p class="ch-meta"><span class="vh">1898 · </span>A shed at the School of Physics and Chemistry, Paris</p>
+    <h2 id="curie-h" tabindex="-1">Marie Curie</h2>
+    <p class="ch-find">Some atoms break apart on their own.</p>
+  </div>
   <div class="ch-in">
     <p class="side-h">Arrived</p>
     <ul class="arrived">
@@ -161,9 +179,6 @@
     </ul>
   </div>
   <div class="ch-main">
-    <p class="ch-meta">1898 · A shed at the School of Physics and Chemistry, Paris</p>
-    <h2 id="curie-h" tabindex="-1">Marie Curie</h2>
-    <p class="ch-find">Some atoms break apart on their own.</p>
     <figure class="exp" data-exp="curie">
       <p class="law"><span class="eq"><i>N</i> = <i>N</i><sub>0</sub> (½)<sup><i>t</i> ⁄ <i>T</i></sup></span> <span class="gloss">Half are left after one half-life <i>T</i>, a quarter after two.</span></p>
       <div class="view"><canvas aria-hidden="true"></canvas></div>
@@ -180,6 +195,11 @@
 </section>
 
 <section class="ch" id="einstein" data-field="motion" data-year="1905" data-lane="0.3" data-short="Einstein" aria-labelledby="einstein-h">
+  <div class="ch-open">
+    <p class="ch-meta"><span class="vh">1905 · </span><i>On the Electrodynamics of Moving Bodies</i>, written while he worked at the patent office in Bern</p>
+    <h2 id="einstein-h" tabindex="-1">Albert Einstein</h2>
+    <p class="ch-find">Moving clocks run slow.</p>
+  </div>
   <div class="ch-in">
     <p class="side-h">Arrived</p>
     <ul class="arrived">
@@ -190,9 +210,6 @@
     </ul>
   </div>
   <div class="ch-main">
-    <p class="ch-meta">1905 · <i>On the Electrodynamics of Moving Bodies</i>, written while he worked at the patent office in Bern</p>
-    <h2 id="einstein-h" tabindex="-1">Albert Einstein</h2>
-    <p class="ch-find">Moving clocks run slow.</p>
     <figure class="exp" data-exp="einstein">
       <p class="law"><span class="eq">Δ<i>t</i> = Δ<i>t</i><sub>0</sub> ⁄ √(1 − <i>v</i>² ⁄ <i>c</i>²)</span> <span class="gloss">At 0.6 <i>c</i> the square root is 0.8, so one tick on the moving clock takes 1.25 ticks at rest.</span></p>
       <div class="view"><canvas aria-hidden="true"></canvas></div>
@@ -209,6 +226,11 @@
 </section>
 
 <section class="ch" id="rutherford" data-field="atom" data-year="1911" data-lane="0.72" data-short="Rutherford" aria-labelledby="rutherford-h">
+  <div class="ch-open">
+    <p class="ch-meta"><span class="vh">1911 · </span>University of Manchester</p>
+    <h2 id="rutherford-h" tabindex="-1">Ernest Rutherford</h2>
+    <p class="ch-find">An atom is almost empty, with a tiny heavy nucleus.</p>
+  </div>
   <div class="ch-in">
     <p class="side-h">Arrived</p>
     <ul class="arrived">
@@ -216,9 +238,6 @@
     </ul>
   </div>
   <div class="ch-main">
-    <p class="ch-meta">1911 · University of Manchester</p>
-    <h2 id="rutherford-h" tabindex="-1">Ernest Rutherford</h2>
-    <p class="ch-find">An atom is almost empty, with a tiny heavy nucleus.</p>
     <figure class="exp" data-exp="rutherford">
       <p class="law"><span class="eq"><i>N</i>(<i>θ</i>) ∝ 1 ⁄ sin⁴(<i>θ</i> ⁄ 2)</span> <span class="gloss">Large angles are rare, but with a nucleus they happen at all.</span></p>
       <div class="view"><canvas aria-hidden="true"></canvas></div>
@@ -239,6 +258,11 @@
 </section>
 
 <section class="ch" id="bohr" data-field="quantum" data-year="1913" data-lane="0.9" data-short="Bohr" aria-labelledby="bohr-h">
+  <div class="ch-open">
+    <p class="ch-meta"><span class="vh">1913 · </span>Copenhagen, after a spell in Rutherford’s laboratory in Manchester</p>
+    <h2 id="bohr-h" tabindex="-1">Niels Bohr</h2>
+    <p class="ch-find">Electrons can only sit on certain levels.</p>
+  </div>
   <div class="ch-in">
     <p class="side-h">Arrived</p>
     <ul class="arrived">
@@ -246,9 +270,6 @@
     </ul>
   </div>
   <div class="ch-main">
-    <p class="ch-meta">1913 · Copenhagen, after a spell in Rutherford’s laboratory in Manchester</p>
-    <h2 id="bohr-h" tabindex="-1">Niels Bohr</h2>
-    <p class="ch-find">Electrons can only sit on certain levels.</p>
     <figure class="exp" data-exp="bohr">
       <p class="law"><span class="eq">1 ⁄ <i>λ</i> = <i>R</i> (1 ⁄ <i>m</i>² − 1 ⁄ <i>n</i>²)</span> <span class="gloss">Every line on the plate comes from one jump, from level <i>n</i> down to level <i>m</i>.</span></p>
       <div class="view"><canvas aria-hidden="true"></canvas></div>
@@ -268,6 +289,11 @@
 </section>
 
 <section class="ch" id="debroglie" data-field="quantum" data-year="1924" data-lane="0.6" data-short="de Broglie" aria-labelledby="debroglie-h">
+  <div class="ch-open">
+    <p class="ch-meta"><span class="vh">1924 · </span>Doctoral thesis, University of Paris</p>
+    <h2 id="debroglie-h" tabindex="-1">Louis de Broglie</h2>
+    <p class="ch-find">Matter is a wave too.</p>
+  </div>
   <div class="ch-in">
     <p class="side-h">Arrived</p>
     <ul class="arrived">
@@ -276,9 +302,6 @@
     </ul>
   </div>
   <div class="ch-main">
-    <p class="ch-meta">1924 · Doctoral thesis, University of Paris</p>
-    <h2 id="debroglie-h" tabindex="-1">Louis de Broglie</h2>
-    <p class="ch-find">Matter is a wave too.</p>
     <figure class="exp" data-exp="debroglie">
       <p class="law"><span class="eq"><i>λ</i> = <i>h</i> ⁄ <i>p</i></span> <span class="gloss">Anything with momentum <i>p</i> has a wavelength. For these electrons it is far shorter than light’s.</span></p>
       <div class="view"><canvas aria-hidden="true"></canvas></div>
@@ -298,6 +321,11 @@
 </section>
 
 <section class="ch" id="raman" data-field="em" data-year="1928" data-lane="0.44" data-short="Raman" aria-labelledby="raman-h">
+  <div class="ch-open">
+    <p class="ch-meta"><span class="vh">1928 · </span>Indian Association for the Cultivation of Science, Calcutta</p>
+    <h2 id="raman-h" tabindex="-1">C. V. Raman</h2>
+    <p class="ch-find">Light can come back a different colour.</p>
+  </div>
   <div class="ch-in">
     <p class="side-h">Arrived</p>
     <ul class="arrived">
@@ -306,9 +334,6 @@
     </ul>
   </div>
   <div class="ch-main">
-    <p class="ch-meta">1928 · Indian Association for the Cultivation of Science, Calcutta</p>
-    <h2 id="raman-h" tabindex="-1">C. V. Raman</h2>
-    <p class="ch-find">Light can come back a different colour.</p>
     <figure class="exp" data-exp="raman">
       <p class="law"><span class="eq">Δ<i class="tl">ν</i> = 1 ⁄ <i>λ</i><sub>laser</sub> − 1 ⁄ <i>λ</i><sub>line</sub></span> <span class="gloss">The shift, in cm⁻¹, is a vibration of the molecule, so each substance has its own lines.</span></p>
       <div class="view"><canvas aria-hidden="true"></canvas></div>
@@ -330,6 +355,11 @@
 </section>
 
 <section class="ch" id="meitner" data-field="atom" data-year="1938" data-lane="0.78" data-short="Meitner" aria-labelledby="meitner-h">
+  <div class="ch-open">
+    <p class="ch-meta"><span class="vh">1938 · </span>Kungälv, Sweden, in the snow</p>
+    <h2 id="meitner-h" tabindex="-1">Lise Meitner</h2>
+    <p class="ch-find">A uranium nucleus can split in two.</p>
+  </div>
   <div class="ch-in">
     <p class="side-h">Arrived</p>
     <ul class="arrived">
@@ -339,9 +369,6 @@
     </ul>
   </div>
   <div class="ch-main">
-    <p class="ch-meta">1938 · Kungälv, Sweden, in the snow</p>
-    <h2 id="meitner-h" tabindex="-1">Lise Meitner</h2>
-    <p class="ch-find">A uranium nucleus can split in two.</p>
     <figure class="exp" data-exp="meitner">
       <p class="law"><span class="eq"><i>E</i> = Δ<i>m</i> <i>c</i>²</span> <span class="gloss">Each split loses about a fifth of a proton’s mass and releases about 200 MeV.</span></p>
       <div class="view"><canvas aria-hidden="true"></canvas></div>
@@ -361,6 +388,11 @@
 </section>
 
 <section class="ch" id="ligo" data-field="motion" data-year="2015" data-lane="0.3" data-short="LIGO" aria-labelledby="ligo-h">
+  <div class="ch-open">
+    <p class="ch-meta"><span class="vh">2015 · </span>Hanford, Washington, and Livingston, Louisiana</p>
+    <h2 id="ligo-h" tabindex="-1">Weiss, Thorne, Barish and LIGO</h2>
+    <p class="ch-find">Space itself can ripple.</p>
+  </div>
   <div class="ch-in">
     <p class="side-h">Arrived</p>
     <ul class="arrived">
@@ -369,9 +401,6 @@
     </ul>
   </div>
   <div class="ch-main">
-    <p class="ch-meta">2015 · Hanford, Washington, and Livingston, Louisiana</p>
-    <h2 id="ligo-h" tabindex="-1">Weiss, Thorne, Barish and LIGO</h2>
-    <p class="ch-find">Space itself can ripple.</p>
     <figure class="exp" data-exp="ligo">
       <p class="law"><span class="eq"><i>h</i> = Δ<i>L</i> ⁄ <i>L</i> ≈ 10⁻²¹</span> <span class="gloss">The 4 km arms changed length by about 4 × 10⁻¹⁸ m, a few hundred times less than the width of a proton.</span></p>
       <div class="view"><canvas aria-hidden="true"></canvas></div>
@@ -427,17 +456,18 @@
     <li>L. Meitner and O. R. Frisch, “Disintegration of Uranium by Neutrons”, <i>Nature</i> 143 (1939).</li>
     <li>B. P. Abbott et al., “Observation of Gravitational Waves from a Binary Black Hole Merger”, <i>Physical Review Letters</i> 116 (2016).</li>
   </ul>
-  <p class="colophon">Hand-written HTML, CSS and JavaScript. No libraries, images or video. Every track in the chamber is drawn from the links in the chapters above.</p>
+  <p class="colophon">Hand-written HTML, CSS and JavaScript. No libraries, images or video. The 3D background is drawn live on your graphics card. Every track in the chamber is drawn from the links in the chapters above.</p>
 </section>
 
 </main>
 
-<script src="js/sky.js"></script>
 <script src="js/ink.js"></script>
 <script src="js/chamber.js"></script>
 <script src="js/motion.js"></script>
 <script src="js/light.js"></script>
 <script src="js/atom.js"></script>
 <script>CR.start();</script>
+<script src="js/sky.js"></script>
+<script src="js/cosmos.js"></script>
 </body>
 </html>

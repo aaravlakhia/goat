@@ -183,7 +183,7 @@
 
     // The year of each discovery, large, at the head of its chapter.
     document.querySelectorAll('section.ch[data-year]').forEach((sec) => {
-      const side = sec.querySelector('.ch-in');
+      const side = sec.querySelector('.ch-open');
       if (!side || side.querySelector('.ch-year')) return;
       const y = document.createElement('p');
       y.className = 'ch-year'; y.setAttribute('aria-hidden', 'true'); y.textContent = sec.dataset.year;
@@ -242,7 +242,7 @@
     addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; pick(); }); } }, { passive: true });
     pick();
     if (window.IntersectionObserver) {
-      new IntersectionObserver((es) => nav.classList.toggle('is-on', !es[0].isIntersecting), { threshold: 0 }).observe(ch);
+      new IntersectionObserver((es) => { const e = es[es.length - 1]; nav.classList.toggle('is-on', !e.isIntersecting && e.boundingClientRect.top < 0); }, { threshold: 0 }).observe(ch);
     } else nav.classList.add('is-on');
   }
 

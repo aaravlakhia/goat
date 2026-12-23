@@ -110,7 +110,7 @@ i { font-style: italic; }
   background:
     linear-gradient(rgba(220, 225, 245, 0.035) 1px, transparent 1px) 0 0 / 56px 56px,
     linear-gradient(90deg, rgba(220, 225, 245, 0.035) 1px, transparent 1px) 0 0 / 56px 56px,
-    rgba(0, 0, 0, 0.6);
+    rgba(0, 0, 0, 0.5);
   overflow: hidden;
   border-top: 1px solid var(--line);
 }
@@ -127,8 +127,7 @@ i { font-style: italic; }
   padding: clamp(28px, 4vh, 56px) clamp(24px, 2.6vw, 44px);
   overflow: hidden;
 }
-.chamber.is-h .intro h1 { font-size: clamp(3.6rem, 6.4vw, 6rem); margin-bottom: 0.3em; }
-.chamber.is-h .lede { font-size: 1.0625rem; }
+.chamber.is-h .lede { font-size: clamp(1.3rem, 1.75vw, 1.6rem); line-height: 1.3; font-weight: 500; }
 .chamber.is-h .stage {
   height: auto; margin: 16px 16px 16px 0;
   border: 1px solid var(--line); border-radius: 18px;
@@ -226,23 +225,17 @@ main { position: relative; }
 .setoff li { font: 400 0.8125rem/1.4 var(--mono); }
 .ch-out:has(.setoff:empty) { display: none; }
 
-/* The year, large and outlined, heading the left column on wide screens. */
-.ch-year { display: none; }
-@media (min-width: 1100px) {
-  .ch-year {
-    display: block; margin: 0 0 22px;
-    font-weight: 800; font-stretch: 125%; font-size: 4.4rem; line-height: 0.85; letter-spacing: -0.02em;
-    color: transparent; -webkit-text-stroke: 1.5px var(--accent);
-    font-variant-numeric: tabular-nums;
-  }
-  @supports not (-webkit-text-stroke: 1px black) { .ch-year { color: var(--faint); } }
+/* The year, large and outlined, at the head of the chapter. */
+.ch-year {
+  margin: 0 0 0.12em; font-weight: 800; font-stretch: 125%; font-size: clamp(3.4rem, 9vw, 8rem); line-height: 0.85; letter-spacing: -0.02em;
+  color: transparent; -webkit-text-stroke: 1.5px var(--accent); text-shadow: none;
+  font-variant-numeric: tabular-nums;
 }
+@supports not (-webkit-text-stroke: 1px black) { .ch-year { color: var(--faint); } }
 @media (min-width: 1100px) {
   .ch { grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) minmax(0, 12rem); gap: 48px; align-items: start; }
   .ch-in, .ch-out { position: sticky; top: 32px; }
-  .ch-in { padding-top: 40px; }
   .ch-in, .ch-out { top: 84px; }
-  .ch-out { padding-top: 120px; }
 }
 @media (max-width: 1099px) {
   .ch-main { order: 1; }
@@ -253,7 +246,7 @@ main { position: relative; }
 /* ---------- experiments ---------- */
 /* Each one is a small chamber of its own: a lamp in the top corner, a dark glass, a control strip. */
 .exp {
-  margin: 40px 0 0; padding: 0;
+  margin: 0 0 36px; padding: 0;
   border: 1px solid var(--line); border-radius: 8px; overflow: hidden;
   background: var(--panel);
   border-color: color-mix(in srgb, var(--accent) 28%, transparent);
@@ -476,13 +469,56 @@ html:not(.js) .stage, html:not(.js) .exp, html:not(.js) .controls { display: non
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 @keyframes appear { from { opacity: 0; } }
 
-/* ---------- the reaction behind everything ---------- */
-/* A chain reaction of particles in deep space, drawn by js/sky.js on two fixed canvases. */
-.sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; display: block; }
+/* ---------- the 3D background ---------- */
+/* js/cosmos.js draws it on one fixed canvas; js/sky.js is the 2D fallback. */
+.cosmos, .sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; display: block; }
 .sky-live { opacity: 0.85; transition: opacity 0.8s ease; }
-/* Quieter while a chapter is being read. */
 html:has(.rail.is-on) .sky-live { opacity: 0.4; }
-.chamber.is-v .intro { background: linear-gradient(180deg, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.35)); }
-/* A soft shade behind the opening words so the reaction stays behind them. */
-.chamber.is-h .intro { background: linear-gradient(90deg, rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.3) 85%, rgba(0, 0, 0, 0)); }
-@media print { .sky { display: none; } }
+
+/* The title: one full screen, the core on the right. */
+.open {
+  min-height: 100svh; padding: 64px var(--gut); position: relative;
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+}
+.open h1 {
+  margin: 0; font-weight: 800; font-stretch: 75%;
+  font-size: clamp(4.4rem, min(13.5vw, 30svh), 15rem); line-height: 0.84; letter-spacing: -0.02em; text-transform: uppercase;
+  max-width: 6ch; text-shadow: 0 0 40px rgba(0, 0, 0, 0.75);
+}
+.open-line { margin: 0.9em 0 1.4em; font-size: clamp(1.15rem, 1.9vw, 1.6rem); line-height: 1.3; font-weight: 500; text-shadow: 0 0 16px #000, 0 0 4px #000; }
+.open-go { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.open-go .btn { font-size: 1.0625rem; padding: 0.95em 1.4em; }
+.open-go a { padding: 10px 0; text-shadow: 0 0 10px #000, 0 0 3px #000; }
+
+/* Each discovery opens on its own formation. */
+.ch-open { grid-column: 1 / -1; order: -1; position: relative; min-width: 0; text-shadow: 0 0 22px rgba(0, 0, 0, 0.9), 0 0 5px rgba(0, 0, 0, 0.8); }
+.has-cosmos .ch-open { min-height: 92svh; display: flex; flex-direction: column; justify-content: center; padding-top: 40px; }
+.has-cosmos .ch { background: none; padding-top: 0; border-top: 0; }
+.ch-open .ch-meta { max-width: 34em; }
+.ch-open h2 { max-width: 9ch; }
+.ch-open .ch-find { margin-bottom: 0; }
+
+/* The year is already there in large figures; the line under it keeps it for screen readers. */
+.js .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.lede, .open-line { text-wrap: balance; }
+
+.motion {
+  position: fixed; top: calc(4px + env(safe-area-inset-top, 0px)); right: calc(var(--gut) - 12px); z-index: 11;
+  width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; background: none; color: var(--dim);
+}
+.has-cosmos .rail { padding-right: calc(var(--gut) + 42px); }
+.motion:hover { color: var(--ink); }
+.motion::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 4px; height: 14px; margin: -7px 0 0 -6px;
+  border: solid currentColor; border-width: 0 4px; box-sizing: content-box;
+}
+.motion.is-paused::before { width: 0; height: 0; margin: -7px 0 0 -4px; border-width: 7px 0 7px 12px; border-color: transparent transparent transparent currentColor; }
+@media (max-width: 760px) {
+  .motion { top: calc(1px + env(safe-area-inset-top, 0px)); }
+}
+/* On a tall, narrow screen the formation sits above the words instead of beside them. */
+@media (max-width: 800px), (max-aspect-ratio: 1/1) {
+  .open { justify-content: flex-end; padding-bottom: 11svh; }
+  .has-cosmos .ch-open { justify-content: flex-end; padding-bottom: 9svh; }
+}
+@media print { .sky, .cosmos, .motion { display: none; } }

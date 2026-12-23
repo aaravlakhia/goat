@@ -31,7 +31,9 @@ After the chapters: where the tracks go after 2015, four questions to argue abou
 
 The page is a cloud chamber: a black floor, white droplet tracks and a lamp at one side. C. T. R. Wilson built the first one in 1911, the year of Rutherford’s nucleus, to make the paths of single particles visible. Tracks are built from droplets, with the occasional delta ray curling off. When a discovery fires it leaves a star of short tracks, the mark a nucleus leaves when it breaks up in a photographic emulsion. Stray tracks from background radiation cross the chamber and fade, as they do in a real one.
 
-Behind everything runs a chain reaction that never quite ends (`js/sky.js`), drawn like a detector's event display: black, with hairline white tracks. Nuclei sit as faint points; a neutron strikes one, it flashes and splits into two heavier fragment tracks, and two or three new neutrons fly off to find the next. Tracks fade over a second and a half, so each cascade leaves its branching shape for a moment. Split nuclei grow back slowly, so the reaction comes in waves, and it goes quieter while a chapter is being read. Pressing *Fire the first neutron* sends a burst into it. With reduced motion on, it holds still on one moment of a reaction.
+Behind everything is one live 3D scene (`js/cosmos.js`), up to thirty thousand particles on black. The page opens on a uranium core with a chain reaction running through it. *Fire the first neutron* sets it off, throws the particles past the camera and drops you into the chamber, where each discovery that fires sends out a ring in its branch's colour. Scrolling flies you on through the stars, and every chapter opens on its own formation, built from the same particles: Galileo's parabolas, Newton's orbits, Faraday's field lines, Maxwell's light wave, radium decaying, bent space, the gold foil, Bohr's atom, two-slit waves, a ringing benzene molecule, a nucleus splitting and two black holes merging. It dims behind the text while you read. The particles move aside for the pointer, and a click on empty space sends out a ripple.
+
+It is plain WebGL2 with no library. Each formation is worked out on the graphics card, which also remembers where every particle was so it can fly to the next one. It lowers its own quality on a slow machine, stops when the tab is hidden, and has a pause button in the top corner. Without WebGL2, or if it is still too slow, a quiet 2D chain reaction (`js/sky.js`) takes over. With reduced motion on, it starts paused, as a still picture of each scene.
 
 The chamber is printed in false colour, the way bubble-chamber photographs are, with one colour for each branch of physics: amber for motion and gravity, cyan for electricity and light, coral for the atom and violet for quantum physics. Each track takes the colour of the discovery it comes from, and each chapter and its experiment wear their branch's colour. Light keeps its own colour: the lines on Bohr's plate and Raman's laser and lines are drawn at their real wavelengths.
 
@@ -56,6 +58,8 @@ Live at **https://aaravlakhia.github.io/goat/** once GitHub Pages is switched on
 ```
 index.html       The page: every chapter, its links, its story and its sources
 css/style.css    The chamber and the chapters
+js/cosmos.js     The 3D background and the title's ignition
+js/sky.js        The 2D background used when 3D is not available
 js/ink.js        Shared helpers: canvases, the loop, droplets and tracks
 js/chamber.js    The chain: reads the links, runs the reaction, control rods
 js/motion.js     Galileo, Newton, Einstein, LIGO
